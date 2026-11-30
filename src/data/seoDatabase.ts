@@ -67,7 +67,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "bmi-calculator": {
     "en": {
       "eyebrow": "WHO Health Standards",
-      "title": "BMI Calculator – Free Body Mass Index Calculator Online",
+      "title": "BMI Calculator – Free, Accurate Body Mass Index (WHO Standards)",
       "intro": "Calculate your Body Mass Index (BMI) instantly with our free calculator. BMI compares your weight to your height using official World Health Organization (WHO) and CDC standards. Find your category and healthy weight range in seconds.",
       "formulaTitle": "Standard WHO BMI Calculator Formula",
       "formulaDesc": "Metric: BMI = Weight (kg) / [Height (m)]² | Imperial: BMI = [Weight (lbs) / Height (inches)²] × 703",
@@ -447,7 +447,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "3d-bmi-calculator": {
     "en": {
       "eyebrow": "Oxford 2.5-Power BMI Formula & Mathematical Analysis",
-      "title": "3D BMI Calculator – Oxford Height-Adjusted 2.5 Formula",
+      "title": "3D BMI Calculator & Body Visualizer – Free Visual 3D Avatar",
       "intro": "Our free 3D BMI Calculator uses the Oxford 2.5 formula created by Prof. Nick Trefethen. This formula adjusts for height differences in tall and short adults. Compare standard 2D BMI with 3D curves to see how height shapes body size. You can also view a 3D avatar in your browser. Rotate the model 360 degrees in mesh, wireframe, or heatmap mode.",
       "formulaTitle": "Oxford 2.5-Power Height-Adjusted 3D BMI Formula",
       "formulaDesc": "3D BMI = 1.3 × Weight (kg) / [Height (m)]²·⁵. Oxford mathematician Prof. Nick Trefethen created this formula as a better alternative to standard BMI height scaling.",
@@ -1225,7 +1225,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "bmi-calculator-for-indians": {
     "en": {
       "eyebrow": "ICMR & WHO South Asian Standards",
-      "title": "BMI Calculator for Indians – ICMR Healthy Weight Chart",
+      "title": "BMI Calculator for Indians – Official ICMR Cutoffs & Waist Risk Guide",
       "intro": "Check your BMI with official ICMR standards for Indian adults. Enter your weight in kg and height in cm. See if your weight is in the healthy range of 18.5 to 22.9 kg/m².",
       "formulaTitle": "Official ICMR Indian BMI Formula (kg & cm)",
       "formulaDesc": "BMI = Weight (kg) / [Height (m)]² | Healthy Range for Indians: 18.5 – 22.9 kg/m² | Overweight Cutoff: ≥ 23.0 kg/m²",
@@ -4116,7 +4116,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "ideal-weight-calculator": {
     "en": {
       "eyebrow": "Ideal Body Weight Reference",
-      "title": "Ideal Weight Calculator – Free Ideal Body Weight (IBW)",
+      "title": "Ideal Body Weight Calculator – Devine, Robinson & Hamwi (IBW)",
       "intro": "Find your ideal body weight with our free calculator. It estimates healthy weight ranges based on your height and gender profile. Compare four classic formulas: Devine, Robinson, Miller, and Hamwi. View your target weight and WHO healthy range in seconds.",
       "formulaTitle": "Standard IBW Formulas (Devine, Robinson, Miller & Hamwi)",
       "formulaDesc": "Each formula calculates a healthy baseline starting at 5 feet tall. These numbers are reference guides, not strict rules. Frame size, muscle mass, and bone density all shape your healthy weight.",
