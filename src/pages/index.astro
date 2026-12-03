@@ -1,148 +1,555 @@
 ---
-// Root Homepage — Primary Interactive Health Suite & Global Gateway
+// Root Homepage — x-default Global Multilingual Gateway & Fast Metric Screener
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
-import HomepageHubWrapper from '../components/HomepageHubWrapper.astro';
-import LatestArticles from '../components/LatestArticles.astro';
-import HealthContent from '../components/HealthContent.astro';
-import EmbedWidgetBox from '../components/EmbedWidgetBox.astro';
-import MedicalEEATBanner from '../components/MedicalEEATBanner.astro';
+
+const languageEditions = [
+	{
+		code: 'EN',
+		flag: '🇬🇧',
+		native: 'English Edition',
+		region: 'Global, USA, UK, Canada & Australia',
+		summary: 'Access all 23 screening tools, imperial and metric presets, and 37 detailed health guides.',
+		href: '/en/',
+		cta: 'Enter English Suite →'
+	},
+	{
+		code: 'ES',
+		flag: '🇪🇸',
+		native: 'Edición en Español',
+		region: 'España y Latinoamérica',
+		summary: 'Calculadoras de IMC, peso ideal, calorías diarias y visualización corporal en 3D en español.',
+		href: '/es/',
+		cta: 'Abrir en Español →'
+	},
+	{
+		code: 'FR',
+		flag: '🇫🇷',
+		native: 'Édition Française',
+		region: 'France, Canada & Francophonie',
+		summary: 'Calculateurs d’IMC, métabolisme de base, masse grasse et repères officiels de l’OMS.',
+		href: '/fr/',
+		cta: 'Ouvrir en Français →'
+	},
+	{
+		code: 'DE',
+		flag: '🇩🇪',
+		native: 'Deutsche Ausgabe',
+		region: 'Deutschland, Österreich & Schweiz',
+		summary: 'Präzise Rechner für BMI, 3D-Körperform, Kalorienbedarf und Herzfrequenzzonen auf Deutsch.',
+		href: '/de/',
+		cta: 'Auf Deutsch Öffnen →'
+	},
+	{
+		code: 'KO',
+		flag: '🇰🇷',
+		native: '한국어 에디션',
+		region: '대한민국 표준 및 아시아 기준',
+		summary: '체질량지수(BMI), 기초대사량, 체지방률 및 아시아 표준 비만도 기준을 바로 확인하세요.',
+		href: '/ko/',
+		cta: '한국어로 이동 →'
+	},
+	{
+		code: 'HI',
+		flag: '🇮🇳',
+		native: 'हिन्दी संस्करण',
+		region: 'भारत (ICMR मानक और मीट्रिक)',
+		summary: 'भारतीय वयस्कों के लिए ICMR मानकों, 3D बॉडी व्यू और कैलोरी के 23 निःशुल्क टूल्स।',
+		href: '/hi/',
+		cta: 'हिन्दी में खोलें →'
+	}
+];
+
+const directoryClusters = [
+	{
+		tag: 'Weight Screening',
+		title: 'Body Mass & Target Ranges',
+		desc: 'Check standard Quetelet scores, height-adjusted 3D curves, and ethnic thresholds.',
+		links: [
+			{ label: 'BMI Calculator', href: '/en/bmi-calculator/' },
+			{ label: '3D Body Visualizer', href: '/en/3d-bmi-calculator/' },
+			{ label: 'BMI Calculator for Indians', href: '/en/bmi-calculator-for-indians/' },
+			{ label: 'Ideal Weight Formulas', href: '/en/ideal-weight-calculator/' }
+		]
+	},
+	{
+		tag: 'Body Frame',
+		title: 'Fat, Muscle & Surface Area',
+		desc: 'Look past total scale weight by tracking waist balance, lean tissue, and skin area.',
+		links: [
+			{ label: 'Body Fat Percentage', href: '/en/body-fat-calculator/' },
+			{ label: 'Waist to Hip Ratio', href: '/en/waist-to-hip-ratio-calculator/' },
+			{ label: 'Lean Body Mass', href: '/en/lean-body-mass-calculator/' },
+			{ label: 'Body Surface Area', href: '/en/body-surface-area-calculator/' }
+		]
+	},
+	{
+		tag: 'Energy & Diet',
+		title: 'Daily Burn & Macro Targets',
+		desc: 'Plan daily meals with resting burn, activity multipliers, protein goals, and hydration.',
+		links: [
+			{ label: 'BMR Metabolic Rate', href: '/en/bmr-calculator/' },
+			{ label: 'TDEE Daily Burn', href: '/en/tdee-calculator/' },
+			{ label: 'Macro Nutrition Split', href: '/en/macro-calculator/' },
+			{ label: 'Maintenance Calories', href: '/en/maintenance-calorie-calculator/' }
+		]
+	},
+	{
+		tag: 'Cardio & Fitness',
+		title: 'Training Zones & Maternal Care',
+		desc: 'Track safe heart rate limits, strength ceilings, diabetes screening, and prenatal weight.',
+		links: [
+			{ label: 'Karvonen Heart Rate', href: '/en/karvonen-heart-rate-calculator/' },
+			{ label: 'One-Rep Max (1RM)', href: '/en/1rm-calculator/' },
+			{ label: 'Diabetes Risk Screen', href: '/en/diabetes-risk-calculator/' },
+			{ label: 'Pregnancy Weight Gain', href: '/en/pregnancy-weight-gain-calculator/' }
+		]
+	}
+];
+
+const regionalBenchmarks = [
+	{
+		category: 'Underweight',
+		who: 'Below 18.5 kg/m²',
+		asia: 'Below 18.5 kg/m²',
+		icmr: 'Below 18.5 kg/m²'
+	},
+	{
+		category: 'Healthy Weight',
+		who: '18.5 to 24.9 kg/m²',
+		asia: '18.5 to 22.9 kg/m²',
+		icmr: '18.5 to 22.9 kg/m²'
+	},
+	{
+		category: 'Overweight Risk',
+		who: '25.0 to 29.9 kg/m²',
+		asia: '23.0 to 24.9 kg/m²',
+		icmr: '23.0 to 24.9 kg/m²'
+	},
+	{
+		category: 'Obesity Threshold',
+		who: '30.0 kg/m² and above',
+		asia: '25.0 kg/m² and above',
+		icmr: '25.0 kg/m² and above'
+	}
+];
+
+const gatewayFaqs = [
+	{
+		q: 'Which edition should I open first?',
+		a: 'Select your preferred language card above to browse every tool and chart in your native language. English users can also start directly on the English hub.'
+	},
+	{
+		q: 'Why does the gateway separate WHO Global and ICMR thresholds?',
+		a: 'South Asian adults often carry higher visceral fat at lower body weights. Showing both global and regional cutoffs keeps health screening fair across populations.'
+	},
+	{
+		q: 'Does this portal store my height or weight inputs?',
+		a: 'No personal inputs ever leave your browser. Every formula runs locally on your screen with zero account sign-ups or health tracking.'
+	},
+	{
+		q: 'Where can I inspect the exact math behind each score?',
+		a: 'Visit our Methodology page or Sources index. Each page lists the peer-reviewed equations, units, and clinical limits used across the site.'
+	}
+];
 ---
 
-<Layout 
-	title="Real BMI – Free Online Body Mass Index & Health Tools"
-	description="Free online BMI Calculator. Calculate your Body Mass Index (BMI), healthy weight range, and category instantly based on WHO & CDC standards. 100% private."
-	keywords="bmi calculator, calculate bmi, body mass index, free bmi calculator online, real bmi calculator, bmi chart, healthy weight calculator, bmr calculator, calorie calculator"
-	canonicalURL="https://realbmicalculator.com/en/"
+<Layout
+	title="Real BMI – Global Health Calculator Portal in 6 Languages"
+	description="Global portal for 23 free health calculators in 6 languages. Select your language edition or run a fast metric and imperial BMI check."
+	keywords="real bmi portal, multilingual bmi calculator, global health calculators, who bmi cutoffs, icmr bmi standards, 3d bmi visualizer"
+	canonicalURL="https://realbmicalculator.com/"
 >
 	<Navbar />
-	
-	<main class="pb-4 relative overflow-x-hidden">
 
-		<!-- ═══════════════════  1. HERO & MAIN HEADLINE  ═══════════════════ -->
-		<section class="pt-20 md:pt-24 pb-6 px-4 sm:px-6 lg:px-8 xl:px-12">
+	<main class="pb-10 relative overflow-x-hidden">
+		<!-- ═══════════════════  1. GLOBAL PORTAL HERO  ═══════════════════ -->
+		<section class="pt-20 md:pt-24 pb-8 px-4 sm:px-6 lg:px-8 xl:px-12">
 			<div class="w-full max-w-[1600px] mx-auto space-y-6">
-
-				<!-- Main H1 & Hero Header -->
-				<div class="text-center space-y-3.5 max-w-4xl mx-auto">
-					<!-- Eyebrow Tag / Pill -->
+				<div class="text-center space-y-4 max-w-4xl mx-auto">
 					<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--accent)]/20 bg-[var(--accent)]/5 text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--accent)] shadow-xs">
 						<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)] animate-pulse"></span>
-						GLOBAL HEALTH CALCULATOR SUITE<span class="sr-only">. </span>
+						GLOBAL PORTAL • 6 LANGUAGE EDITIONS<span class="sr-only">. </span>
 					</div>
 
-					<!-- Main H1 headline -->
 					<h1 class="text-2xl sm:text-4xl md:text-5xl font-display font-bold tracking-tight leading-[1.1] text-[var(--foreground)]">
-						Scientific Body Mass Index & Health Suite<span class="sr-only">. </span>
+						Global Body Metrics Portal &amp; Quick Screener<span class="sr-only">. </span>
 					</h1>
 
-					<!-- Supporting H2 Subtitle & Intro -->
 					<p class="text-base sm:text-xl text-[var(--accent)] font-semibold tracking-tight font-display">
-						Explore 23 clinical screening tools, ideal weight formulas, and metabolic estimators.<span class="sr-only">. </span>
+						Pick your regional edition or run a fast screen across 23 Tools.<span class="sr-only">. </span>
 					</p>
+
 					<p class="text-sm sm:text-base text-[var(--muted-foreground)] font-medium max-w-2xl mx-auto leading-relaxed">
-						Access verified health benchmarks directly from your browser. All calculations run locally on your device using verified WHO and CDC equations. We never store or track your private numbers.
+						Welcome to the international gateway for Real BMI. Choose one of six native languages below or test your numbers right away in your browser.
 					</p>
-				</div>
 
-				<!-- Stats Strip -->
-				<div class="flex flex-wrap justify-center gap-2.5 sm:gap-3 pt-1">
-					{[
-						'Free to use',
-						'kg & lbs',
-						'Private calculations',
-						'WHO & CDC guidelines'
-					].map(badge => (
-						<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] shadow-xs">
-							<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
-							{badge}<span class="sr-only">. </span>
-						</div>
-					))}
+					<div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+						<a href="/en/" class="min-h-[48px] px-6 py-3 rounded-xl bg-[var(--accent)] text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:opacity-95 transition-all shadow-sm inline-flex items-center justify-center">
+							Open English Hub →
+						</a>
+						<a href="/en/3d-bmi-calculator/" class="min-h-[48px] px-6 py-3 rounded-xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:border-[var(--accent)] hover:text-[var(--accent)] transition-all shadow-xs inline-flex items-center justify-center">
+							Launch 3D Visualizer
+						</a>
+					</div>
 				</div>
-
 			</div>
 		</section>
 
-		<!-- ═══════════════════  2. HEALTH & FITNESS CALCULATORS  ═══════════════════ -->
-		<section id="calculators" class="px-4 sm:px-6 lg:px-8 xl:px-12 pt-0 pb-8 md:pb-10 scroll-mt-20">
-			<div class="w-full max-w-[1600px] mx-auto space-y-6">
-				<header class="flex items-center justify-between gap-4 pb-2">
-					<h2 class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
-						Health & Fitness Calculators<span class="sr-only">. </span>
-					</h2>
+		<!-- ═══════════════════  2. MULTILINGUAL EDITION SELECTOR  ═══════════════════ -->
+		<section id="languages" class="px-4 sm:px-6 lg:px-8 xl:px-12 py-6 md:py-8 scroll-mt-20">
+			<div class="w-full max-w-[1600px] mx-auto space-y-5">
+				<header class="flex flex-wrap items-center justify-between gap-3">
+					<div>
+						<h2 class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+							Select Language Edition<span class="sr-only">. </span>
+						</h2>
+						<p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+							Every edition includes localized equations, regional reference standards, and private browser math.
+						</p>
+					</div>
 					<span class="text-xs font-mono text-[var(--accent)] font-bold px-3 py-1 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 shrink-0">
-						23 Tools
+						6 Languages
 					</span>
 				</header>
 
-				<HomepageHubWrapper lang="en" />
-			</div>
-		</section>
-
-		<!-- ═══════════════════  6. 📖 LATEST ARTICLES  ═══════════════════ -->
-		<section id="latest-articles" class="px-4 sm:px-6 lg:px-8 xl:px-12 pt-8 md:pt-10 pb-10 md:pb-14 scroll-mt-20">
-			<div class="w-full max-w-[1600px] mx-auto">
-				<LatestArticles lang="en" limit={6} />
-			</div>
-		</section>
-
-		<!-- ═══════════════════  3. ⭐ TRUST SIGNALS & STANDARDS  ═══════════════════ -->
-		<!-- WHY PEOPLE CHOOSE REAL BMI -->
-		<section class="px-4 sm:px-6 lg:px-8 xl:px-12 py-8 md:py-10">
-			<div class="w-full max-w-[1600px] mx-auto space-y-6">
-				<div class="space-y-2 text-center sm:text-left max-w-3xl">
-					<p class="text-xs font-display font-semibold uppercase tracking-[0.25em] text-[var(--accent)]">Transparent Calculator Features<span class="sr-only">. </span></p>
-					<h2 class="text-2xl sm:text-3xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
-						Scientific Accuracy & Data Privacy<span class="sr-only">. </span>
-					</h2>
-					<p class="text-xs sm:text-sm text-[var(--muted-foreground)] font-normal leading-relaxed">
-						Real BMI delivers verified health formulas. Every tool runs in your browser to protect your personal privacy.
-					</p>
+				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+					{languageEditions.map(ed => (
+						<a href={ed.href} class="group p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)] transition-all duration-200 flex flex-col justify-between gap-4 shadow-xs no-underline">
+							<div class="space-y-2">
+								<div class="flex items-center justify-between gap-2">
+									<span class="text-lg font-display font-bold text-[var(--foreground)] group-hover:text-[var(--accent)] transition-colors">
+										{ed.flag} {ed.native}
+									</span>
+									<span class="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-md bg-[var(--muted)] text-[var(--muted-foreground)]">
+										{ed.code}
+									</span>
+								</div>
+								<p class="text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
+									{ed.region}
+								</p>
+								<p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+									{ed.summary}
+								</p>
+							</div>
+							<span class="text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] group-hover:text-[var(--accent)]">
+								{ed.cta}
+							</span>
+						</a>
+					))}
 				</div>
+			</div>
+		</section>
 
-				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-					{[
-						{ title: 'Clear Math Formulas', description: 'Every tool uses published formulas such as Mifflin-St Jeor, Devine, and Karvonen.' },
-						{ title: 'Zero Data Collection', description: 'Your health numbers stay on your device. We do not store or track your private inputs.' },
-						{ title: 'Multiple Body Checks', description: 'Compare your BMI with your body fat percentage and waist size for a better view.' },
-						{ title: 'Official Health Cutoffs', description: 'All results are shown next to standard health ranges from the WHO and CDC.' },
-					].map(item => (
-						<div class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1.5 transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-xs">
-							<h3 class="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">{item.title}<span class="sr-only">. </span></h3>
-							<p class="text-xs sm:text-sm text-[var(--muted-foreground)] font-normal leading-relaxed">
-								{item.description}
+		<!-- ═══════════════════  3. INSTANT QUICK-CHECK SCREENER  ═══════════════════ -->
+		<section id="quick-check" class="px-4 sm:px-6 lg:px-8 xl:px-12 py-6 md:py-8 scroll-mt-20">
+			<div class="w-full max-w-[1600px] mx-auto">
+				<div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-8 shadow-[var(--shadow-card)] grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+					<div class="lg:col-span-5 space-y-3">
+						<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent)]/10 border border-[var(--accent)]/20 text-[11px] font-display font-bold uppercase tracking-wider text-[var(--accent)]">
+							Instant Screener<span class="sr-only">. </span>
+						</span>
+						<h2 class="text-xl sm:text-2xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+							Fast Adult BMI Check<span class="sr-only">. </span>
+						</h2>
+						<p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+							Enter height and weight below for an instant score. Switch units freely between kilograms and pounds. Open full tools for 3D body models, Asian cutoffs, or daily calorie plans.
+						</p>
+						<div class="flex flex-wrap gap-2 pt-1">
+							<a href="/en/bmi-calculator/" class="text-xs font-semibold text-[var(--accent)] hover:underline">Full Adult BMI Tool →</a>
+							<span class="text-[var(--border)]">|</span>
+							<a href="/en/bmi-calculator-for-indians/" class="text-xs font-semibold text-[var(--accent)] hover:underline">Indian ICMR Tool →</a>
+						</div>
+					</div>
+
+					<div class="lg:col-span-7 space-y-4">
+						<div class="flex gap-2" role="group" aria-label="Unit system">
+							<button type="button" id="portalUnitMetric" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider bg-[var(--accent)] text-white cursor-pointer transition-colors">
+								Metric (cm / kg)
+							</button>
+							<button type="button" id="portalUnitImperial" class="min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer transition-colors">
+								Imperial (ft-in / lbs)
+							</button>
+						</div>
+
+						<form id="portalQuickBmiForm" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+							<div id="portalMetricHeightWrap" class="space-y-1.5">
+								<label for="portalHeightCm" class="block text-xs font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+									Height (cm)
+								</label>
+								<input id="portalHeightCm" type="number" min="90" max="250" step="0.5" value="172" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-sm" />
+							</div>
+
+							<div id="portalImperialHeightWrap" class="hidden grid grid-cols-2 gap-2">
+								<div class="space-y-1.5">
+									<label for="portalHeightFt" class="block text-xs font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+										Feet
+									</label>
+									<input id="portalHeightFt" type="number" min="3" max="8" step="1" value="5" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-sm" />
+								</div>
+								<div class="space-y-1.5">
+									<label for="portalHeightIn" class="block text-xs font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+										Inches
+									</label>
+									<input id="portalHeightIn" type="number" min="0" max="11" step="0.5" value="8" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-sm" />
+								</div>
+							</div>
+
+							<div class="space-y-1.5">
+								<label id="portalWeightLabel" for="portalWeightInput" class="block text-xs font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+									Weight (kg)
+								</label>
+								<input id="portalWeightInput" type="number" min="25" max="450" step="0.5" value="68" class="w-full min-h-[48px] px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-sm" />
+							</div>
+
+							<button type="submit" class="w-full min-h-[48px] px-5 py-3 rounded-xl bg-[var(--accent)] text-white font-display text-xs font-bold uppercase tracking-wider hover:opacity-95 transition-all cursor-pointer shadow-xs">
+								Check BMI Now
+							</button>
+						</form>
+
+						<div id="portalQuickResult" role="status" aria-live="polite" class="p-4 rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 flex flex-wrap items-center justify-between gap-3">
+							<div>
+								<p class="text-xs font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">
+									Screening Output
+								</p>
+								<p id="portalResultScore" class="text-lg sm:text-xl font-display font-bold text-[var(--foreground)]">
+									Enter values and press Check BMI Now
+								</p>
+							</div>
+							<p id="portalResultRange" class="text-xs sm:text-sm text-[var(--muted-foreground)] font-medium">
+								Standard adult healthy window: 18.5 – 24.9 kg/m²
 							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- ═══════════════════  4. SUITE DISCIPLINE DIRECTORY  ═══════════════════ -->
+		<section id="calculators" class="px-4 sm:px-6 lg:px-8 xl:px-12 py-6 md:py-8 scroll-mt-20">
+			<div class="w-full max-w-[1600px] mx-auto space-y-5">
+				<header class="flex flex-wrap items-center justify-between gap-3">
+					<div>
+						<h2 class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+							Four Health Disciplines Across 23 Tools<span class="sr-only">. </span>
+						</h2>
+						<p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+							Jump straight to a specialized equation group or explore the complete hub directory.
+						</p>
+					</div>
+					<a href="/en/#calculators" class="text-xs font-display font-bold uppercase tracking-wider text-[var(--accent)] hover:underline shrink-0">
+						Browse All 23 Tools →
+					</a>
+				</header>
+
+				<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+					{directoryClusters.map(cluster => (
+						<div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-3 flex flex-col justify-between">
+							<div class="space-y-1.5">
+								<span class="text-[11px] font-display font-bold uppercase tracking-wider text-[var(--accent)]">
+									{cluster.tag}<span class="sr-only">. </span>
+								</span>
+								<h3 class="text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+									{cluster.title}<span class="sr-only">. </span>
+								</h3>
+								<p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+									{cluster.desc}
+								</p>
+							</div>
+							<ul class="space-y-1.5 pt-2 border-t border-[var(--border)]/60">
+								{cluster.links.map(link => (
+									<li>
+										<a href={link.href} class="text-xs font-semibold text-[var(--foreground)] hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1.5 py-0.5">
+											<span>• {link.label}</span>
+										</a>
+									</li>
+								))}
+							</ul>
 						</div>
 					))}
 				</div>
+			</div>
+		</section>
 
-				<!-- Transparent Methodology Strip -->
-				<div class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-200 hover:border-[var(--accent)]/40">
-					<div class="space-y-1">
-						<div class="flex items-center gap-2">
-							<span class="w-2 h-2 rounded-full bg-[var(--accent)]"></span>
-							<span class="text-[11px] font-display font-bold uppercase tracking-wider text-[var(--accent)]">Transparent Methodology<span class="sr-only">. </span></span>
-						</div>
-						<h3 class="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">How Our 23 Calculators Work<span class="sr-only">. </span></h3>
-						<p class="text-xs sm:text-sm text-[var(--muted-foreground)] font-normal">Explore published formulas, reference standards, inputs, and limitations for all tools.</p>
-					</div>
-					<a href="/en/methodology/" class="px-4 py-2.5 rounded-xl bg-[var(--accent)] text-white font-display text-xs font-bold uppercase tracking-wider hover:opacity-95 transition-all shadow-xs inline-flex items-center gap-1.5 shrink-0 self-start sm:self-auto">
-						<span>View Calculator Methodology →</span>
-					</a>
+		<!-- ═══════════════════  5. REGIONAL CUTOFFS COMPARISON  ═══════════════════ -->
+		<section id="benchmarks" class="px-4 sm:px-6 lg:px-8 xl:px-12 py-6 md:py-8">
+			<div class="w-full max-w-[1600px] mx-auto space-y-4">
+				<div class="space-y-1.5 max-w-3xl">
+					<h2 class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+						Global vs. Regional Cutoff Comparison<span class="sr-only">. </span>
+					</h2>
+					<p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+						Health bodies adapt screening limits for regional body frames. Compare standard adult brackets alongside Asia-Pacific and Indian ICMR guidance.
+					</p>
 				</div>
 
-				<!-- Editorial & Research Verification Banner -->
-				<MedicalEEATBanner lang="en" />
+				<div class="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-x-auto">
+					<table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[34rem]">
+						<thead>
+							<tr class="border-b border-[var(--border)] bg-[var(--muted)]/50">
+								<th class="p-3.5 font-display font-bold uppercase tracking-wider text-[var(--foreground)]">Category</th>
+								<th class="p-3.5 font-display font-bold uppercase tracking-wider text-[var(--foreground)]">WHO Global</th>
+								<th class="p-3.5 font-display font-bold uppercase tracking-wider text-[var(--foreground)]">Asia-Pacific (WPRO)</th>
+								<th class="p-3.5 font-display font-bold uppercase tracking-wider text-[var(--foreground)]">India (ICMR)</th>
+							</tr>
+						</thead>
+						<tbody>
+							{regionalBenchmarks.map(row => (
+								<tr class="border-b border-[var(--border)]/50 last:border-b-0">
+									<td class="p-3.5 font-semibold text-[var(--foreground)]">{row.category}</td>
+									<td class="p-3.5 text-[var(--muted-foreground)] font-mono">{row.who}</td>
+									<td class="p-3.5 text-[var(--muted-foreground)] font-mono">{row.asia}</td>
+									<td class="p-3.5 text-[var(--accent)] font-mono font-semibold">{row.icmr}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+
+				<div class="flex flex-wrap gap-4 text-xs font-semibold">
+					<a href="/en/bmi-chart/" class="text-[var(--accent)] hover:underline">View Height-by-Weight Chart →</a>
+					<a href="/en/methodology/" class="text-[var(--accent)] hover:underline">Read Full Methodology →</a>
+					<a href="/en/sources/" class="text-[var(--accent)] hover:underline">Inspect Clinical Sources →</a>
+				</div>
 			</div>
 		</section>
 
-		<!-- ═══════════════════  7. ❓ REFERENCE STANDARDS & FAQ  ═══════════════════ -->
-		<section id="faq-standards" class="px-4 sm:px-6 lg:px-8 xl:px-12 py-10 md:py-14 scroll-mt-20">
-			<div class="w-full max-w-[1600px] mx-auto space-y-12">
-				<HealthContent lang="en" />
-				<EmbedWidgetBox lang="en" />
+		<!-- ═══════════════════  6. PRIVACY, AUTHORSHIP & PORTAL FAQ  ═══════════════════ -->
+		<section id="faq" class="px-4 sm:px-6 lg:px-8 xl:px-12 py-6 md:py-8 scroll-mt-20">
+			<div class="w-full max-w-[1600px] mx-auto space-y-6">
+				<div class="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] flex flex-col md:flex-row md:items-center justify-between gap-4">
+					<div class="space-y-1.5 max-w-3xl">
+						<span class="text-[11px] font-display font-bold uppercase tracking-wider text-[var(--accent)]">
+							Independent Open Health Project<span class="sr-only">. </span>
+						</span>
+						<h2 class="text-lg sm:text-xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+							Built &amp; Maintained by Bhawanshi Dosi<span class="sr-only">. </span>
+						</h2>
+						<p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+							Real BMI is an educational project built in Banswara, India. Every formula is checked by automated tests and clearly cites public guidelines. Calculations run in your browser and are not medical diagnoses.
+						</p>
+					</div>
+					<div class="flex flex-wrap gap-2.5 shrink-0">
+						<a href="/en/about/" class="min-h-[44px] px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:border-[var(--accent)] inline-flex items-center">
+							About Creator
+						</a>
+						<a href="/en/editorial-policy/" class="min-h-[44px] px-4 py-2 rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:border-[var(--accent)] inline-flex items-center">
+							Editorial Policy
+						</a>
+					</div>
+				</div>
+
+				<div class="space-y-4">
+					<h2 class="text-xl md:text-2xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+						Portal Questions &amp; Navigation<span class="sr-only">. </span>
+					</h2>
+					<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+						{gatewayFaqs.map(item => (
+							<div class="p-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-2">
+								<h3 class="text-sm sm:text-base font-display font-bold text-[var(--foreground)]">
+									{item.q}<span class="sr-only">. </span>
+								</h3>
+								<p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+									{item.a}
+								</p>
+							</div>
+						))}
+					</div>
+				</div>
 			</div>
 		</section>
-
 	</main>
+
+	<script is:inline>
+		(function () {
+			const btnMetric = document.getElementById('portalUnitMetric');
+			const btnImperial = document.getElementById('portalUnitImperial');
+			const metricHeightWrap = document.getElementById('portalMetricHeightWrap');
+			const imperialHeightWrap = document.getElementById('portalImperialHeightWrap');
+			const weightLabel = document.getElementById('portalWeightLabel');
+			const weightInput = document.getElementById('portalWeightInput');
+			const heightCmInput = document.getElementById('portalHeightCm');
+			const heightFtInput = document.getElementById('portalHeightFt');
+			const heightInInput = document.getElementById('portalHeightIn');
+			const form = document.getElementById('portalQuickBmiForm');
+			const scoreEl = document.getElementById('portalResultScore');
+			const rangeEl = document.getElementById('portalResultRange');
+
+			if (!form || !btnMetric || !btnImperial || !scoreEl || !rangeEl) return;
+
+			let unitMode = 'metric';
+
+			function setMode(mode) {
+				unitMode = mode;
+				if (mode === 'metric') {
+					btnMetric.className = 'min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider bg-[var(--accent)] text-white cursor-pointer transition-colors';
+					btnImperial.className = 'min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer transition-colors';
+					metricHeightWrap.classList.remove('hidden');
+					imperialHeightWrap.classList.add('hidden');
+					weightLabel.textContent = 'Weight (kg)';
+					weightInput.value = '68';
+				} else {
+					btnImperial.className = 'min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider bg-[var(--accent)] text-white cursor-pointer transition-colors';
+					btnMetric.className = 'min-h-[44px] px-4 py-2 rounded-xl text-xs font-display font-bold uppercase tracking-wider bg-[var(--muted)] text-[var(--foreground)] border border-[var(--border)] cursor-pointer transition-colors';
+					metricHeightWrap.classList.add('hidden');
+					imperialHeightWrap.classList.remove('hidden');
+					weightLabel.textContent = 'Weight (lbs)';
+					weightInput.value = '150';
+				}
+			}
+
+			function classifyWho(bmi) {
+				if (bmi < 18.5) return 'Underweight';
+				if (bmi < 25) return 'Healthy Weight';
+				if (bmi < 30) return 'Overweight';
+				return 'Obesity Range';
+			}
+
+			function calculateQuickBmi(e) {
+				if (e) e.preventDefault();
+				let heightMeters = 0;
+				let weightKg = 0;
+
+				if (unitMode === 'metric') {
+					const cm = parseFloat(heightCmInput.value);
+					const kg = parseFloat(weightInput.value);
+					if (!(cm > 0 && kg > 0)) {
+						scoreEl.textContent = 'Enter a valid height and weight.';
+						return;
+					}
+					heightMeters = cm / 100;
+					weightKg = kg;
+				} else {
+					const ft = parseFloat(heightFtInput.value) || 0;
+					const inches = parseFloat(heightInInput.value) || 0;
+					const lbs = parseFloat(weightInput.value);
+					const totalInches = ft * 12 + inches;
+					if (!(totalInches > 0 && lbs > 0)) {
+						scoreEl.textContent = 'Enter a valid height and weight.';
+						return;
+					}
+					heightMeters = totalInches * 0.0254;
+					weightKg = lbs * 0.45359237;
+				}
+
+				const bmi = weightKg / (heightMeters * heightMeters);
+				const cat = classifyWho(bmi);
+				const minKg = (18.5 * heightMeters * heightMeters).toFixed(1);
+				const maxKg = (24.9 * heightMeters * heightMeters).toFixed(1);
+
+				scoreEl.textContent = `BMI ${bmi.toFixed(1)} kg/m² — ${cat}`;
+				if (unitMode === 'metric') {
+					rangeEl.textContent = `WHO healthy range for your height: ${minKg} – ${maxKg} kg`;
+				} else {
+					const minLbs = (parseFloat(minKg) * 2.20462).toFixed(0);
+					const maxLbs = (parseFloat(maxKg) * 2.20462).toFixed(0);
+					rangeEl.textContent = `WHO healthy range for your height: ${minLbs} – ${maxLbs} lbs`;
+				}
+			}
+
+			btnMetric.addEventListener('click', () => setMode('metric'));
+			btnImperial.addEventListener('click', () => setMode('imperial'));
+			form.addEventListener('submit', calculateQuickBmi);
+		})();
+	</script>
 </Layout>

@@ -699,7 +699,7 @@ const howToSchema = isCalculatorPage ? {
 				) : null
 			) : (
 				<>
-					<link rel="alternate" hreflang="en" href={normalizedPath === '/' ? 'https://realbmicalculator.com/' : `https://realbmicalculator.com/en${(normalizedPath === '/terms/' || normalizedPath === '/terms-of-service/') ? '/terms-conditions/' : normalizedPath}`} />
+					<link rel="alternate" hreflang="en" href={`https://realbmicalculator.com/en${(normalizedPath === '/terms/' || normalizedPath === '/terms-of-service/') ? '/terms-conditions/' : normalizedPath}`} />
 					<link rel="alternate" hreflang="es" href={`https://realbmicalculator.com/es${(normalizedPath === '/terms/' || normalizedPath === '/terms-of-service/') ? '/terms-conditions/' : normalizedPath}`} />
 					<link rel="alternate" hreflang="fr" href={`https://realbmicalculator.com/fr${(normalizedPath === '/terms/' || normalizedPath === '/terms-of-service/') ? '/terms-conditions/' : normalizedPath}`} />
 					<link rel="alternate" hreflang="de" href={`https://realbmicalculator.com/de${(normalizedPath === '/terms/' || normalizedPath === '/terms-of-service/') ? '/terms-conditions/' : normalizedPath}`} />

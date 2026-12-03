@@ -74,9 +74,7 @@ const faqUrl = `/${lang}/#faq`;
             const cleanPath = pathWithoutLang.startsWith('/') ? pathWithoutLang : `/${pathWithoutLang}`;
             
             let targetPath = `/${code}${cleanPath}`.replace(/\/+/g, '/');
-            if (code === 'en' && cleanPath === '/') {
-              targetPath = '/';
-            } else if (cleanPath.startsWith('/404') || cleanPath.startsWith('/500')) {
+            if (cleanPath.startsWith('/404') || cleanPath.startsWith('/500')) {
               targetPath = `/${code}/`;
             } else if (cleanPath.startsWith('/search')) {
               targetPath = '/search/';
