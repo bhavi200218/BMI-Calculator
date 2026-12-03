@@ -196,25 +196,21 @@ const faqUrl = `/${lang}/#faq`;
 </style>
 
 <script>
-  function applyTheme(isDark) {
+  function applyTheme(isDark: boolean) {
     const sun = document.getElementById('sunIcon');
     const moon = document.getElementById('moonIcon');
     const mobileSun = document.getElementById('mobileSunIcon');
     const mobileMoon = document.getElementById('mobileMoonIcon');
-    const setState = (elOn, elOff) => {
+    const setState = (elOn: HTMLElement | null, elOff: HTMLElement | null, offDeg: number) => {
       if (elOn) { elOn.style.opacity = '1'; elOn.style.transform = 'scale(1) rotate(0deg)'; }
-      if (elOff) { elOff.style.opacity = '0'; elOff.style.transform = 'scale(0.5) rotate(90deg)'; }
-    };
-    const setInverse = (elOn, elOff) => {
-      if (elOn) { elOn.style.opacity = '1'; elOn.style.transform = 'scale(1) rotate(0deg)'; }
-      if (elOff) { elOff.style.opacity = '0'; elOff.style.transform = 'scale(0.5) rotate(-90deg)'; }
+      if (elOff) { elOff.style.opacity = '0'; elOff.style.transform = `scale(0.5) rotate(${offDeg}deg)`; }
     };
     if (isDark) {
-      setState(sun, moon);
-      setState(mobileSun, mobileMoon);
+      setState(sun, moon, 90);
+      setState(mobileSun, mobileMoon, 90);
     } else {
-      setInverse(moon, sun);
-      setInverse(mobileMoon, mobileSun);
+      setState(moon, sun, -90);
+      setState(mobileMoon, mobileSun, -90);
     }
   }
 
@@ -247,7 +243,7 @@ const faqUrl = `/${lang}/#faq`;
     const open = () => { isOpen = true; menu.classList.remove('hidden'); chevron && (chevron.style.transform = 'rotate(180deg)'); btn.setAttribute('aria-expanded', 'true'); };
     const close = () => { isOpen = false; menu.classList.add('hidden'); chevron && (chevron.style.transform = 'rotate(0deg)'); btn.setAttribute('aria-expanded', 'false'); };
     btn.addEventListener('click', (e) => { e.stopPropagation(); isOpen ? close() : open(); });
-    document.addEventListener('click', (e) => { if (!btn.contains(e.target) && !menu.contains(e.target)) close(); });
+    document.addEventListener('click', (e) => { const target = e.target as Node | null; if (!btn.contains(target) && !menu.contains(target)) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
     menu.querySelectorAll('a').forEach((link) => {
       link.addEventListener('click', () => {
@@ -288,7 +284,7 @@ const faqUrl = `/${lang}/#faq`;
     
     btn.addEventListener('click', (e) => { e.stopPropagation(); isOpen ? close() : open(); });
     closeBtn.addEventListener('click', (e) => { e.stopPropagation(); close(); });
-    document.addEventListener('click', (e) => { if (!btn.contains(e.target) && !mobileMenu.contains(e.target)) close(); });
+    document.addEventListener('click', (e) => { const target = e.target as Node | null; if (!btn.contains(target) && !mobileMenu.contains(target)) close(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen) close(); });
 
     mobileMenu.querySelectorAll('a').forEach((link) => {
