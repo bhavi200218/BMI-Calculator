@@ -51,17 +51,7 @@ export async function onRequest(context: EventContext): Promise<Response> {
     headers.set('X-Robots-Tag', 'noindex, nofollow');
   }
 
-  // 4. Ensure 404 pages always return true HTTP 404 status with noindex to prevent soft 404s
-  if (response.status === 404 || url.pathname === '/404' || url.pathname === '/404/' || url.pathname === '/404.html') {
-    headers.set('X-Robots-Tag', 'noindex, nofollow');
-    return new Response(response.body, {
-      status: 404,
-      statusText: 'Not Found',
-      headers
-    });
-  }
-
-  // 5. Standard Hardened Security Headers
+  // 4. Standard Hardened Security Headers (applied uniformly across all responses)
   headers.set('X-Content-Type-Options', 'nosniff');
   headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   headers.set('Permissions-Policy', 'accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()');
@@ -70,13 +60,36 @@ export async function onRequest(context: EventContext): Promise<Response> {
   // Hardened, zero-wildcard CSP: prevents JSONP/script injection bypasses while permitting AdSense & Analytics
   const CSP_BASE = "default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.googletagmanager.com https://ep2.adtrafficquality.google https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.doubleclick.net https://*.google-analytics.com https://*.googlesyndication.com https://www.google.com https://www.gstatic.com; connect-src 'self' https://pagead2.googlesyndication.com https://fundingchoicesmessages.google.com https://www.google-analytics.com https://analytics.google.com https://*.google-analytics.com https://www.googletagmanager.com https://ep2.adtrafficquality.google https://googleads.g.doubleclick.net https://tpc.googlesyndication.com https://www.google.com https://cloudflareinsights.com; frame-src 'self' https://googleads.g.doubleclick.net https://fundingchoicesmessages.google.com https://tpc.googlesyndication.com https://www.google.com; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;";
 
-  // 6. Embed routes allow framing from any host; standard routes strictly enforce frame-ancestors 'none'
+  // 5. Embed routes allow framing from any host; standard routes strictly enforce frame-ancestors 'none'
   if (url.pathname.startsWith('/embed/')) {
     headers.delete('x-frame-options');
     headers.set('Content-Security-Policy', `${CSP_BASE} frame-ancestors *;`);
   } else {
     headers.set('X-Frame-Options', 'DENY');
     headers.set('Content-Security-Policy', `${CSP_BASE} frame-ancestors 'none';`);
+  }
+
+  // 6. Ensure 404/500 pages always return true HTTP status with noindex, no-store, and no stray Location redirect header
+  if (response.status === 404 || url.pathname === '/404' || url.pathname === '/404/' || url.pathname === '/404.html') {
+    headers.delete('location');
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return new Response(response.body, {
+      status: 404,
+      statusText: 'Not Found',
+      headers
+    });
+  }
+
+  if (response.status === 500 || url.pathname === '/500' || url.pathname === '/500/' || url.pathname === '/500.html') {
+    headers.delete('location');
+    headers.set('X-Robots-Tag', 'noindex, nofollow');
+    headers.set('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return new Response(response.body, {
+      status: 500,
+      statusText: 'Internal Server Error',
+      headers
+    });
   }
 
   return new Response(response.body, {
