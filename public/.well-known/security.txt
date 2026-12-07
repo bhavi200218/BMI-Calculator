@@ -1,0 +1,5 @@
+Contact: mailto:support@realbmicalculator.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en, es, fr, de, ko, hi
+Canonical: https://realbmicalculator.com/.well-known/security.txt
+Policy: https://realbmicalculator.com/en/editorial-policy/

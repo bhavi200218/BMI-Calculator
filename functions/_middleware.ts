@@ -6,10 +6,17 @@ interface EventContext {
 export async function onRequest(context: EventContext): Promise<Response> {
   const url = new URL(context.request.url);
 
-  // 1. Enforce canonical non-www hostname: 301 redirect www -> non-www
+  // 1. Enforce canonical non-www hostname: 301 redirect www -> non-www (with HSTS header)
   if (url.hostname === 'www.realbmicalculator.com') {
     url.hostname = 'realbmicalculator.com';
-    return Response.redirect(url.toString(), 301);
+    return new Response(null, {
+      status: 301,
+      headers: {
+        Location: url.toString(),
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+        'X-Content-Type-Options': 'nosniff'
+      }
+    });
   }
 
   // 1b. Handle legacy Cloudflare email protection crawler probes with 301 to /en/contact/
