@@ -2778,7 +2778,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       "fr": "Santé des Adolescents"
     },
     "description": {
-      "en": "Evidence-based guide to adolescent BMI evaluation: why static adult cutoffs fail during puberty, how to read CDC growth percentiles, and pubertal development dynamics.",
+      "en": "Learn how teen BMI works during growth spurts. Read CDC age growth charts instead of adult limits.",
       "hi": "किशोरों (13-19 वर्ष) के बीएमआई की संपूर्ण प्रमाण-आधारित गाइड। जानें कि वयस्कों के कट-ऑफ किशोरों पर क्यों लागू नहीं होते, सीडीसी पर्सेंटाइल चार्ट कैसे देखें और स्वस्थ खानपान के नियम।",
       "ko": "청소년(13~19세) 체질량지수 평가를 위한 가이드. 성인 고정 기준 대신 연령별 백분위수를 사용하는 이유와 탠너(Tanner) 사춘기 성숙도 단계의 중요성을 안내합니다.",
       "de": "Evidenzbasierter Leitfaden zum BMI bei Jugendlichen. Warum feste Erwachsenen-Grenzwerte ungeeignet sind und wie CDC-Perzentilkurven Wachstumsphasen berücksichtigen.",

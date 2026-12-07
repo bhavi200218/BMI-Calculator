@@ -4465,33 +4465,33 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "calorie-calculator": {
     "en": {
-      "eyebrow": "Calorie Planning Reference",
+      "eyebrow": "Daily Calorie Guide",
       "title": "Calorie Calculator – Daily Calorie Needs & Deficit Tool",
-      "intro": "Use our free Calorie Calculator to plan your daily meals and weight goals. It estimates how many calories you burn each day based on your body and workouts. You can easily see how small calorie changes affect your weight over time.",
-      "formulaTitle": "Calorie Deficit Math & Daily Targets",
-      "formulaDesc": "Daily Target = Maintenance Calories - Planned Deficit. Eating 500 calories below maintenance creates a 3,500-calorie deficit each week. This equals about one pound of fat loss.",
+      "intro": "Use our free Calorie Calculator to plan daily meals and weight goals. It estimates how many calories you burn each day based on your body and workouts. See how small food changes shape your weight over time.",
+      "formulaTitle": "Calorie Deficit Math & Daily Goals",
+      "formulaDesc": "Daily Goal = Maintenance Calories - Planned Deficit. Eating 500 fewer calories each day adds up to 3,500 calories per week. That equals about one pound of body fat.",
       "formulaCode": "Target Calories = Maintenance - Daily Deficit",
-      "tableTitle": "Example Calorie Differences & Weight-Change Math",
+      "tableTitle": "Daily Calorie Gaps & Weekly Weight Change",
       "tableRows": [
         {
-          "col1": "Mild Deficit (-250 kcal/day)",
-          "col2": "1,750 kcal weekly difference",
-          "col3": "Gradual fat loss of about half a pound per week."
+          "col1": "Mild Cut (-250 kcal/day)",
+          "col2": "1,750 kcal weekly gap",
+          "col3": "Steady fat loss of about half a pound each week."
         },
         {
-          "col1": "Standard Deficit (-500 kcal/day)",
-          "col2": "3,500 kcal weekly difference",
-          "col3": "Standard target for losing about one pound per week."
+          "col1": "Standard Cut (-500 kcal/day)",
+          "col2": "3,500 kcal weekly gap",
+          "col3": "Common goal to lose about one pound each week."
         },
         {
-          "col1": "Moderate Deficit (-750 kcal/day)",
-          "col2": "5,250 kcal weekly difference",
-          "col3": "Faster fat loss for people with higher calorie needs."
+          "col1": "Larger Cut (-750 kcal/day)",
+          "col2": "5,250 kcal weekly gap",
+          "col3": "Faster loss best suited for people with high burn rates."
         },
         {
           "col1": "Maintenance (0 kcal/day)",
-          "col2": "0 kcal weekly difference",
-          "col3": "Balances calories in and out to keep your weight steady."
+          "col2": "0 kcal weekly gap",
+          "col3": "Matches calories in and out to hold your weight steady."
         }
       ],
       "faqs": [
@@ -5033,70 +5033,70 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "water-intake-calculator": {
     "en": {
-      "eyebrow": "Hydration Guidelines",
+      "eyebrow": "Daily Water Guide",
       "title": "Water Intake Calculator & Daily Hydration Target Tool",
-      "intro": "Find your daily water goal with our free Water Intake Calculator. Enter your weight and activity level to see how much fluid you need each day. Use the simple urine color chart to stay healthy and hydrated.",
-      "formulaTitle": "Fluid Estimation & Exercise Adjustment",
-      "formulaDesc": "Daily Water Goal (L) = [Body Weight (kg) × 35 mL] / 1,000. Add about 0.75 L if you work out. This rule gives a helpful estimate for healthy adults. Your real fluid needs depend on heat, sweating, and daily movement. National standards recommend about 2.7 liters per day for women and 3.7 liters per day for men. This includes drinking water, beverages, and moisture in food.",
+      "intro": "Find your daily water goal with this free Water Intake Calculator. Enter your weight and workout days to check how much fluid you need. Use the urine color chart below to stay hydrated.",
+      "formulaTitle": "Daily Water Math & Workout Extra",
+      "formulaDesc": "Daily Water (L) = [Weight (kg) × 35 mL] / 1,000. Add 0.75 L on active workout days. This simple rule fits most healthy adults. Your needs rise in hot weather or heavy sweat. Health guides suggest 2.7 liters per day for women and 3.7 liters for men from drinks and food.",
       "formulaCode": "Water (L) = (Weight_kg × 0.035) + Optional_Exercise_Offset",
-      "tableTitle": "Daily Hydration Benchmarks & Urine Color Guide",
+      "tableTitle": "Daily Water Benchmarks & Urine Color Chart",
       "tableRows": [
         {
-          "col1": "Base Water Estimate",
-          "col2": "35 mL per kg each day",
-          "col3": "A simple baseline formula to estimate your daily fluid goal."
+          "col1": "Base Water Rule",
+          "col2": "35 mL per kg per day",
+          "col3": "A simple starting rule to size your daily fluid goal."
         },
         {
-          "col1": "Workout Adjustment",
-          "col2": "+750 mL for active days",
-          "col3": "Extra water to replace fluid lost through sweating during exercise."
+          "col1": "Workout Extra",
+          "col2": "+750 mL on active days",
+          "col3": "Extra water to replace fluid lost in sweat."
         },
         {
-          "col1": "Target for Women",
+          "col1": "Goal for Women",
           "col2": "2.7 Liters per day",
-          "col3": "Total daily water goal for adult women from all drinks and food."
+          "col3": "Total water goal for women from drinks and meals."
         },
         {
-          "col1": "Target for Men",
+          "col1": "Goal for Men",
           "col2": "3.7 Liters per day",
-          "col3": "Total daily water goal for adult men from all drinks and food."
+          "col3": "Total water goal for men from drinks and meals."
         },
         {
-          "col1": "Light Straw Yellow",
+          "col1": "Pale Yellow",
           "col2": "Levels 1 to 3",
-          "col3": "Shows good fluid balance. Drink when you feel thirsty."
+          "col3": "Good fluid balance. Drink when thirsty."
         },
         {
           "col1": "Dark Yellow",
           "col2": "Levels 4 to 5",
-          "col3": "Shows mild fluid loss. Drink a glass of water soon."
+          "col3": "Mild fluid loss. Drink a glass of water soon."
         },
         {
-          "col1": "Amber or Tea Brown",
+          "col1": "Amber or Brown",
           "col2": "Levels 6 to 8",
-          "col3": "Shows high fluid loss. Drink water with electrolytes right away."
+          "col3": "Low fluid state. Drink water with salts right away."
         }
       ],
       "faqs": [
         {
-          "question": "How does the calculator estimate my daily water needs?",
-          "answer": "The calculator multiplies your body weight in kilograms by 35 milliliters. This gives a simple baseline water target for normal indoor days."
+          "question": "How does this tool estimate daily water needs?",
+          "answer": "It multiplies your weight in kg by 35 mL. That gives a clear daily water base for mild weather."
         },
         {
-          "question": "How does exercise change my water target?",
-          "answer": "Workouts make you sweat. The calculator adds about 750 milliliters to replace lost fluids during active days."
+          "question": "How do workouts change my water goal?",
+          "answer": "Exercise makes you sweat out water. Adding 750 mL helps replace lost fluids on active days."
         },
         {
-          "question": "What are standard daily water guidelines?",
-          "answer": "Health guidelines recommend about 2.7 liters per day for women and 3.7 liters per day for men. This counts plain water, tea, and water in food."
+          "question": "What are standard daily water limits?",
+          "answer": "Public health rules suggest 2.7 liters per day for women and 3.7 liters for men. That counts water, tea, and juicy foods."
         },
         {
-          "question": "How can I tell if I am drinking enough water?",
-          "answer": "Check your urine color. Pale straw yellow shows good fluid balance. Dark yellow or brown means you need to drink more water."
+          "question": "How do I know if I drink enough water?",
+          "answer": "Check your urine shade. Pale yellow shows good water balance. Dark yellow means drink more water."
         },
         {
-          "question": "Who needs custom medical water limits?",
-          "answer": "People with heart failure or kidney disease must follow specific fluid limits from their doctor. General formulas do not apply to these conditions."
+          "question": "Who needs strict doctor fluid limits?",
+          "answer": "People with kidney illness or heart failure must follow doctor limits. General rules do not fit those conditions."
         }
       ]
     },
@@ -6573,48 +6573,48 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "karvonen-heart-rate-calculator": {
     "en": {
-      "eyebrow": "Cardiovascular Physiology",
+      "eyebrow": "Heart Rate Zones",
       "title": "Karvonen Calculator – Heart Rate Reserve & Cardio Zones",
-      "intro": "Find your personal heart rate zones using the Karvonen formula. The tool combines your age with your resting heart rate. You get custom targets for fat burn, endurance, and cardio workouts.",
-      "formulaTitle": "Heart Rate Reserve Equation",
-      "formulaDesc": "Target Exertion = [(Max Pulse - Resting Pulse) × % Intensity] + Resting Pulse. Maximum rate is estimated as 220 minus age, with reserve representing the span between baseline rest and peak effort.",
+      "intro": "Find your target heart rate zones with the Karvonen rule. It blends your age with your resting pulse. You get clear bpm goals for fat burn, steady cardio, and speed work.",
+      "formulaTitle": "Heart Rate Reserve Math",
+      "formulaDesc": "Target Pulse = [(Peak Pulse - Resting Pulse) × % Effort] + Resting Pulse. Peak pulse starts at 220 minus your age. The gap between rest and peak is your Heart Rate Reserve.",
       "formulaCode": "THR = (HRR × Intensity%) + Resting HR",
-      "tableTitle": "Karvonen Heart Rate Reserve (HRR) Intensity Matrix",
+      "tableTitle": "Karvonen 5-Zone Heart Rate Chart",
       "tableRows": [
         {
-          "col1": "Zone 1: Active Recovery",
+          "col1": "Zone 1: Warm-Up",
           "col2": "50% – 60% HRR",
-          "col3": "Warm-up, cooldown, and active recovery"
+          "col3": "Easy warm-up, cool-down, and light recovery walks."
         },
         {
-          "col1": "Zone 2: Endurance & Fat Loss",
+          "col1": "Zone 2: Fat Burn & Base",
           "col2": "60% – 70% HRR",
-          "col3": "Optimal zone for sustainable fat burning and aerobic base building"
+          "col3": "Best zone for steady fat burn and building stamina."
         },
         {
-          "col1": "Zone 3: Aerobic Fitness",
+          "col1": "Zone 3: Aerobic Tempo",
           "col2": "70% – 80% HRR",
-          "col3": "Improves cardiovascular capacity and stamina"
+          "col3": "Boosts heart and lung strength during brisk cardio."
         },
         {
-          "col1": "Zone 4: Anaerobic Threshold",
+          "col1": "Zone 4: Hard Push",
           "col2": "80% – 90% HRR",
-          "col3": "Increases high-intensity exercise tolerance and power output"
+          "col3": "Builds speed and hard-effort power."
         },
         {
-          "col1": "Zone 5: VO2 Max Peak",
+          "col1": "Zone 5: Peak Sprint",
           "col2": "90% – 100% HRR",
-          "col3": "Maximal speed and interval training"
+          "col3": "Short all-out bursts and interval sprints."
         }
       ],
       "faqs": [
         {
-          "question": "How does the Karvonen formula determine target training ranges?",
-          "answer": "This physiological model calculates workout zones by subtracting resting pulse from maximum pulse to determine Heart Rate Reserve (HRR). It then scales your workout intensity to that individual baseline rather than relying on population averages alone."
+          "question": "How does the Karvonen rule set workout zones?",
+          "answer": "It subtracts your resting pulse from your peak pulse to get Heart Rate Reserve (HRR). Then it sets each workout zone based on your own fitness level."
         },
         {
-          "question": "Why is this method more accurate than simple age-based formulas?",
-          "answer": "Traditional 220-minus-age formulas ignore individual aerobic conditioning. Incorporating baseline resting pulse rewards higher cardiovascular fitness with customized zones that reflect true physiological capacity."
+          "question": "Why is this better than simple age-only charts?",
+          "answer": "Age-only charts miss how fit your heart really is. Adding your resting pulse rewards good fitness with tailored, safer target beats per minute."
         }
       ]
     },
@@ -6851,73 +6851,73 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "1rm-calculator": {
     "en": {
-      "eyebrow": "Strength Conditioning Science",
+      "eyebrow": "Strength & Lifting Guide",
       "title": "1RM Calculator – One Rep Max Bench, Squat & Deadlift",
-      "intro": "Find your one-rep max with our free 1RM Calculator. It estimates your top lift on the bench press, squat, or deadlift. The tool uses trusted formulas like Epley, Brzycki, and Lander. You also get a complete training percentage chart.",
-      "formulaTitle": "One-Rep Max Calculation Formulas: Epley, Brzycki & Lander",
-      "formulaDesc": "Predict your true maximal single lift safely from repetition testing using three established mathematical models:\\n• Epley Formula (1985): 1RM = Weight × (1 + Reps / 30)\\n• Brzycki Formula (1993): 1RM = Weight × [36 / (37 - Reps)]\\n• Lander Formula (1985): 1RM = (100 × Weight) / (101.3 - 2.67123 × Reps)\\nThese submaximal formulas protect joints and ligaments by preventing dangerous single-rep maximum attempts to failure.",
+      "intro": "Find your one-rep max safely with this free 1RM Calculator. Estimate your top lift on bench press, squat, or deadlift. Compare Epley, Brzycki, and Lander formulas with a clear weight percent chart.",
+      "formulaTitle": "One-Rep Max Math: Epley, Brzycki & Lander",
+      "formulaDesc": "Estimate your top single lift safely using lighter rep sets:\\n• Epley (1985): 1RM = Weight × (1 + Reps / 30)\\n• Brzycki (1993): 1RM = Weight × [36 / (37 - Reps)]\\n• Lander (1985): 1RM = (100 × Weight) / (101.3 - 2.67123 × Reps)\\nThese rules guard your joints because you do not need risky max tests.",
       "formulaCode": "Epley: W×(1+R/30) | Brzycki: W×(36/(37-R)) | Lander: (100×W)/(101.3-2.67123×R)",
-      "tableTitle": "1RM Training Percentages & Repetition Maximum Continuum Table",
+      "tableTitle": "1RM Training Weights & Rep Chart",
       "tableRows": [
         {
           "col1": "100% 1RM",
-          "col2": "1 Repetition",
-          "col3": "Absolute Maximal Strength & Neural Drive: Peak motor unit recruitment; testing standard for powerlifting and Olympic weightlifting."
+          "col2": "1 Rep",
+          "col3": "Peak Single Lift: Full-force lift used in powerlifting meets."
         },
         {
           "col1": "95% 1RM",
-          "col2": "2 Repetitions",
-          "col3": "Near-Maximal Strength & Peaking: Intense central nervous system activation with minimal bar deceleration."
+          "col2": "2 Reps",
+          "col3": "Heavy Doubles: High bar load for top peak strength."
         },
         {
           "col1": "90% 1RM",
-          "col2": "3 to 4 Repetitions",
-          "col3": "Pure Myofibrillar Strength & Power: Maximal strength development, high rate of force development (RFD)."
+          "col2": "3 to 4 Reps",
+          "col3": "Pure Strength: Heavy sets that build raw force and power."
         },
         {
           "col1": "85% 1RM",
-          "col2": "5 to 6 Repetitions",
-          "col3": "Functional Strength & Hypertrophy: Classic 5x5 compound strength-hypertrophy loading zone."
+          "col2": "5 to 6 Reps",
+          "col3": "Strength & Size: Classic 5x5 range for steady gains."
         },
         {
           "col1": "80% 1RM",
-          "col2": "7 to 8 Repetitions",
-          "col3": "Optimal Hypertrophy Continuum: Excellent balance of mechanical tension and metabolic stress for muscle growth."
+          "col2": "7 to 8 Reps",
+          "col3": "Muscle Growth Zone: Strong blend of heavy tension and reps."
         },
         {
           "col1": "75% 1RM",
-          "col2": "9 to 10 Repetitions",
-          "col3": "Hypertrophy Volume Accumulation: Sarcoplasmic growth, high localized fatigue, and pump volume."
+          "col2": "9 to 10 Reps",
+          "col3": "Size Volume: High-pump work sets for bigger muscles."
         },
         {
           "col1": "70% 1RM",
-          "col2": "11 to 12 Repetitions",
-          "col3": "Work Capacity & Hypertrophy: Moderate load, high metabolic byproduct accumulation, and endurance crossover."
+          "col2": "11 to 12 Reps",
+          "col3": "Work Capacity: Moderate load that builds muscle and stamina."
         },
         {
           "col1": "65% 1RM",
-          "col2": "13 to 15 Repetitions",
-          "col3": "Local Muscular Endurance: Enhances vascular capillarization, mitochondrial buffer capacity, and form endurance."
+          "col2": "13 to 15 Reps",
+          "col3": "Muscle Stamina: Boosts blood flow and clean form under fatigue."
         },
         {
           "col1": "60% 1RM",
-          "col2": "16 to 20 Repetitions",
-          "col3": "Metabolic Conditioning & Deload: High repetition burn, connective tissue recovery, and dynamic speed sets."
+          "col2": "16 to 20 Reps",
+          "col3": "Light Conditioning: Good for deload weeks and tendon recovery."
         },
         {
           "col1": "50% 1RM",
-          "col2": "25+ Repetitions",
-          "col3": "Dynamic Warm-Up & Recovery: Barbell speed technique, active recovery flush, and mobility preparation."
+          "col2": "25+ Reps",
+          "col3": "Warm-Up & Form: Fast bar work to warm joints before heavy sets."
         }
       ],
       "faqs": [
         {
-          "question": "How do the Epley, Brzycki, and Lander formulas compare in calculating 1RM?",
-          "answer": "All three equations are scientifically validated for strength estimation: The Epley formula (1RM = Weight × [1 + Reps/30]) uses a linear scale that excels across 2 to 10 repetitions; the Brzycki formula (1RM = Weight × [36 / (37 - Reps)]) is slightly more conservative on sets near 10 reps; and the Lander formula (1RM = [100 × Weight] / [101.3 - 2.67123 × Reps]) offers a balanced intermediate prediction widely used by the National Strength and Conditioning Association (NSCA)."
+          "question": "How do Epley, Brzycki, and Lander compare for 1RM?",
+          "answer": "All three are trusted strength tools. Epley uses a straight line that works well from 2 to 10 reps. Brzycki gives slightly lower estimates near 10 reps. Lander sits cleanly in the middle and is popular with strength coaches."
         },
         {
-          "question": "What are the recommended training percentages for strength vs muscle hypertrophy vs muscular endurance?",
-          "answer": "Training adaptations depend on load percentage: Train at 85% to 100% of 1RM (1 to 6 reps) for maximal neural strength; train at 65% to 85% of 1RM (6 to 12 reps) for optimal muscular hypertrophy (muscle building); and train at 50% to 65% of 1RM (15 to 25+ reps) for muscular endurance and vascular capillarization."
+          "question": "What % of 1RM should I lift for strength vs muscle size?",
+          "answer": "Lift 85% to 100% of 1RM (1 to 6 reps) to build peak strength. Lift 65% to 85% of 1RM (6 to 12 reps) for best muscle growth. Use 50% to 65% of 1RM (15+ reps) for muscle stamina."
         }
       ]
     },

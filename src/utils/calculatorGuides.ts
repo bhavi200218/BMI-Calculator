@@ -612,14 +612,14 @@ export function getToolInterpretationAndLimitations(slug: string, lang: Locale):
     hydration: {
       en: {
         domain: 'hydration',
-        sectionTitle: 'Hydration Physiology & Electrolyte Balance Guide',
-        sectionSubtitle: 'How fluid turnover, sweat rates, sodium-potassium balance, and climate affect daily hydration needs.',
-        interpretationTitle: 'Hydration Physiology, Electrolytes & Sweat Loss Science',
-        interpretationText: 'Drinking enough fluid helps your body stay energized and cool. A common guide is about 35 mL of water per kilogram of body weight each day. Your actual needs depend on your activity level and the weather. Exercise makes you lose fluid quickly through sweat. Sweat carries out water and key minerals like sodium and potassium. Replacing both fluids and minerals keeps your heart rate stable and helps you feel your best during workouts.',
-        limitationsTitle: 'Exercise Sweat Loss, Heat Stress & Hyponatremia (Overhydration)',
-        limitationsText: 'Thirst often starts after you are already a bit low on water. You can check your hydration by looking at your urine color. Light straw yellow shows good fluid balance. Dark amber means you need to drink more water. During long workouts lasting several hours in the heat, drink fluids with electrolytes. Drinking too much plain water without salt can lower your blood sodium too much.',
-        medicalNoticeTitle: 'Clinical Hydration & Fluid Restriction Notice',
-        medicalNoticeText: 'Standard water targets assume healthy kidneys and heart. If you have heart failure or kidney illness, talk to your doctor. You may need to follow a custom daily fluid limit.'
+        sectionTitle: 'Daily Hydration & Water Balance Guide',
+        sectionSubtitle: 'How sweat, weather, and daily movement shape your fluid needs.',
+        interpretationTitle: 'Water Balance, Sweat Loss & Salts',
+        interpretationText: 'Drinking enough fluid keeps you alert and cool. A common rule is 35 mL of water per kg of body weight each day. Warm days and workouts raise fluid loss through sweat. Sweat drains both water and salts like sodium and potassium. Replacing both keeps your energy steady.',
+        limitationsTitle: 'Heat Stress & Over-Drinking Risk',
+        limitationsText: 'Thirst often hits after you are already low on water. Check your urine shade instead. Pale yellow means good water balance. Dark amber means drink water soon. During long workouts in heat, drink fluids with salts rather than plain water alone.',
+        medicalNoticeTitle: 'Doctor Fluid Limit Notice',
+        medicalNoticeText: 'These targets assume healthy kidneys and heart. If you have heart failure or kidney disease, follow your doctor’s custom daily fluid limit.'
       },
       es: {
         domain: 'hydration',
@@ -885,14 +885,14 @@ export function getToolInterpretationAndLimitations(slug: string, lang: Locale):
     calorieDeficit: {
       en: {
         domain: 'calorieDeficit',
-        sectionTitle: 'Caloric Deficit Physiology & Fat Loss Guide',
-        sectionSubtitle: 'Dynamic energy balance, adaptive thermogenesis, and gradual fat reduction pacing.',
-        interpretationTitle: 'The 3,500 kcal Rule vs. Dynamic Metabolic Changes',
-        interpretationText: 'A calorie deficit means taking in fewer calories than your body uses each day. Old diet rules said cut 3,500 calories to lose one pound of fat. Modern research shows that weight loss changes over time. As you lose weight, your body burns slightly fewer calories to save energy. A steady deficit of 300 to 500 calories per day works well for most people. Eating enough protein and lifting weights helps you hold onto your muscle while losing fat.',
-        limitationsTitle: 'Metabolic Changes, Tracking Variance & Muscle Retention',
-        limitationsText: 'Calorie targets rely on daily food choices. Over time, your body can feel hungrier and move less without you noticing. This can slow down weight loss. Check your weight trends every four weeks. Adjust your daily calories as your body changes.',
-        medicalNoticeTitle: 'Clinical Low-Calorie Diet Reference Ranges',
-        medicalNoticeText: 'Health guidelines note that low-calorie diets under 1,200 calories per day require medical care. Crash diets can cause nutrient gaps and fatigue. Speak with your doctor or dietitian before starting a strict diet plan.'
+        sectionTitle: 'Safe Calorie Cuts & Fat Loss Guide',
+        sectionSubtitle: 'Steady fat loss targets that protect energy and lean muscle.',
+        interpretationTitle: 'The 3,500 kcal Rule vs. Real Weight Loss',
+        interpretationText: 'A calorie deficit means eating less food fuel than you burn each day. Old rules said cut 3,500 calories to drop one pound of fat. Real weight loss slows gently as your body gets lighter. A cut of 300 to 500 calories per day works best for most adults. Eat good protein and lift weights to hold muscle while dropping fat.',
+        limitationsTitle: 'Hunger Shifts & Weight Plateaus',
+        limitationsText: 'Food math relies on honest daily logs. Over weeks, your body may feel hungrier or move less without you noticing. That can slow down scale drops. Track trends every four weeks and adjust calories calmly.',
+        medicalNoticeTitle: 'Low-Calorie Safety Notice',
+        medicalNoticeText: 'Diets under 1,200 calories a day need doctor care. Crash diets cause weak energy and missed nutrients. Speak with a doctor or dietitian before starting strict meal cuts.'
       },
       es: {
         domain: 'calorieDeficit',
@@ -1566,14 +1566,14 @@ metabolic: {
     strength: {
       en: {
         domain: 'strength',
-        sectionTitle: 'Muscular Strength & 1RM Guide',
-        sectionSubtitle: 'How to estimate your one-rep max and plan safe training weights.',
+        sectionTitle: 'Strength & 1RM Guide',
+        sectionSubtitle: 'How to estimate your one-rep max and pick safe gym weights.',
         interpretationTitle: 'What One-Rep Max (1RM) Means',
-        interpretationText: 'Your One-Rep Max (1RM) is the heaviest weight you can lift for one clean repetition on key compound lifts—including the Bench Press, Back Squat, Deadlift, and Overhead Press. Validated formulas like Epley, Brzycki, and Lander estimate this max from submaximal sets of 2 to 10 reps, protecting your joints and ligaments while providing precise loading percentages for Hypertrophy (75–85%) and Maximal Strength (85–100%).',
-        limitationsTitle: 'Best Repetition Ranges for Accuracy',
-        limitationsText: 'Formulas are most accurate when you test between 2 and 6 reps. Sets with more than 10 reps measure muscle stamina rather than pure strength. This can make the estimated 1RM less reliable.',
-        medicalNoticeTitle: 'Lifting Safety & Spotter Notice',
-        medicalNoticeText: 'Warm up thoroughly before lifting heavy weights. Always use safety pins or a spotter on bench presses and squats. Stop lifting if you feel sharp pain.'
+        interpretationText: 'Your 1RM is the top weight you can lift cleanly once on bench press, squat, or deadlift. Formulas like Epley, Brzycki, and Lander estimate 1RM from safe 2 to 10 rep sets. That keeps joints safe while sizing sets for muscle growth (75–85%) and top strength (85–100%).',
+        limitationsTitle: 'Best Rep Ranges for Accuracy',
+        limitationsText: '1RM math works best when sets last 2 to 6 reps. High sets over 10 reps test stamina more than peak strength, making estimates less firm.',
+        medicalNoticeTitle: 'Lifting Safety & Spotter Rules',
+        medicalNoticeText: 'Warm up well before heavy lifts. Always use safety rails or a spotter on squats and bench presses. Stop at once if you feel sharp pain.'
       },
       es: {
         domain: 'strength',

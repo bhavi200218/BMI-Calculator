@@ -438,9 +438,9 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Baseline illustrative estimate: 35 mL per kg body weight: 70 × 35 = 2,450 mL",
-        "Step 2: Optional illustrative exercise adjustment: +750 mL for active individuals",
-        "Step 3: Total estimated fluid target: 2,450 + 750 = 3,200 mL (3.20 Liters)"
+        "Step 1: Base water rule uses 35 mL per kg: 70 × 35 = 2,450 mL.",
+        "Step 2: Add +750 mL for active workout days.",
+        "Step 3: Daily water goal equals 2,450 + 750 = 3,200 mL (3.20 Liters)."
       ],
       es: [
         "Paso 1: Estimación ilustrativa base: 35 mL por kg de peso: 70 × 35 = 2,450 mL",
@@ -558,10 +558,10 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Epley Formula: 1RM = Weight × (1 + Reps ÷ 30) = 100.0 × (1 + 5 ÷ 30) = 100.0 × 1.1667 = 116.67 kg",
-        "Step 2: Brzycki Formula comparison: 1RM = Weight × (36 ÷ (37 - Reps)) = 100.0 × (36 ÷ 32) = 112.50 kg",
-        "Step 3: Lander Formula comparison: (100 × Weight) ÷ (101.3 - 2.67123 × Reps) = 10,000 ÷ 87.944 = 113.71 kg",
-        "Step 4: Standard rounding to nearest whole integer yields an estimated 1RM benchmark of 117 kg (257 lbs)"
+        "Step 1: Epley math: 1RM = 100.0 × (1 + 5 ÷ 30) = 116.67 kg.",
+        "Step 2: Brzycki check: 1RM = 100.0 × (36 ÷ 32) = 112.50 kg.",
+        "Step 3: Lander check: 10,000 ÷ 87.944 = 113.71 kg.",
+        "Step 4: Rounding Epley gives a peak lift of 117 kg (257 lbs)."
       ],
       es: [
         "Paso 1: Fórmula Epley: 1RM = Peso × (1 + Reps ÷ 30) = 100.0 × (1 + 5 ÷ 30) = 116.67 kg",
@@ -702,11 +702,11 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Estimate Maximum Pulse: Peak HR = 220 - Age = 220 - 30 = 190 bpm",
-        "Step 2: Calculate Heart Rate Reserve (HRR): HRR = Peak HR - Resting Pulse = 190 - 60 = 130 bpm",
-        "Step 3: Target Zone 2 Lower Bound (60% intensity): 60 + (130 × 0.60) = 60 + 78 = 138 bpm",
-        "Step 4: Target Zone 2 Upper Bound (70% intensity): 60 + (130 × 0.70) = 60 + 91 = 151 bpm",
-        "Step 5: Reference Zone 1 Warm-up (50–60%): 125 to 138 bpm; Zone 3 Aerobic (70–80%): 151 to 164 bpm"
+        "Step 1: Peak pulse = 220 - 30 = 190 bpm.",
+        "Step 2: Heart rate reserve (HRR) = 190 - 60 = 130 bpm.",
+        "Step 3: Zone 2 low end (60%): 60 + (130 × 0.60) = 138 bpm.",
+        "Step 4: Zone 2 high end (70%): 60 + (130 × 0.70) = 151 bpm.",
+        "Step 5: Zone 1 runs 125 to 138 bpm. Zone 3 runs 151 to 164 bpm."
       ],
       es: [
         "Paso 1: Estimar FC Máxima: FC_max = 220 - Edad = 220 - 30 = 190 lpm",
@@ -1668,10 +1668,10 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Energy equivalent of adipose tissue: 1 kg human adipose fat contains ~7,700 kcal of stored energy (0.5 kg fat = ~3,850 kcal weekly deficit)",
-        "Step 2: Daily deficit calculation: 3,850 kcal ÷ 7 days = 550 kcal/day (standardized clinical target: 500 kcal/day deficit)",
-        "Step 3: Daily caloric target: Maintenance (2,500 kcal) − Deficit (500 kcal) = 2,000 kcal/day",
-        "Step 4: Illustrative Deficit Context: A 500 kcal deficit represents 20% of TDEE, a commonly referenced illustrative target for steady weight loss"
+        "Step 1: One kg of fat stores ~7,700 kcal. Half a kg equals a 3,850 kcal weekly cut.",
+        "Step 2: Daily gap is 3,850 ÷ 7 = 550 kcal/day (common target: 500 kcal/day).",
+        "Step 3: Daily meal target: Maintenance (2,500 kcal) − 500 = 2,000 kcal/day.",
+        "Step 4: A 500 kcal gap is 20% below burn, ideal for steady fat loss."
       ],
       es: [
         "Paso 1: Equivalente energético adiposo: 1 kg de grasa corporal almacena ~7,700 kcal (0.5 kg = déficit semanal de ~3,850 kcal)",
