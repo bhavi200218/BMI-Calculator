@@ -230,6 +230,16 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
       </button>
     </div>
     <p id={`calcErrorMsg-${calculator.slug}`} class="hidden text-xs text-rose-500 font-semibold tracking-wide text-center pt-1" role="alert"></p>
+    <p id={`prefillNotice-${calculator.slug}`} class="hidden text-xs text-[var(--accent)] font-semibold tracking-wide text-center pt-0.5" role="status">
+      {{
+        en: 'Pre-filled compatible measurements from your previous step — edit anytime.',
+        es: 'Medidas compatibles prellenadas desde el paso anterior — puedes editarlas cuando quieras.',
+        fr: 'Mesures compatibles préremplies depuis l\'étape précédente — modifiables à tout moment.',
+        de: 'Passende Messwerte aus dem vorherigen Schritt übernommen — jederzeit anpassbar.',
+        ko: '이전 계산기의 호환 측정값이 자동으로 입력되었습니다 — 언제든 수정할 수 있습니다.',
+        hi: 'पिछले चरण से संगत माप पहले से भरे गए हैं — आप इन्हें कभी भी बदल सकते हैं।'
+      }[lang]}
+    </p>
 
     <!-- Client-Side Privacy Guarantee (AdSense Policy Compliant) -->
     <div class="flex items-center gap-2.5 p-3 rounded-xl border border-emerald-500/25 bg-emerald-500/5 text-emerald-400 text-xs font-semibold leading-relaxed">
@@ -278,14 +288,18 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
     container.dataset.calcInit = 'true';
 
     const slug = container.dataset.slug || '';
-    const lang = container.dataset.lang || (document.documentElement.lang || 'en').slice(0, 2);
+    type SupportedLang = 'en' | 'es' | 'fr' | 'de' | 'ko' | 'hi';
+    const rawLang = container.dataset.lang || (document.documentElement.lang || 'en').slice(0, 2);
+    const lang: SupportedLang = (rawLang === 'es' || rawLang === 'fr' || rawLang === 'de' || rawLang === 'ko' || rawLang === 'hi') ? rawLang : 'en';
     const enterPrompt = container.dataset.enterPrompt || 'Please enter your measurements above.';
+    const getField = (domId: string) => document.getElementById(domId) as HTMLInputElement | HTMLSelectElement | null;
+    const getInput = (domId: string) => document.getElementById(domId) as HTMLInputElement | null;
 
     let currentUnitSystem = 'metric';
     let currentBmiReference = 'standard';
     let hasCalculated = false;
 
-    function applyUnitSystem(system) {
+    function applyUnitSystem(system: string) {
       const prevSystem = currentUnitSystem;
       currentUnitSystem = system;
 
@@ -327,9 +341,9 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
 
       // Convert Height inputs if switching systems and values exist
       if (prevSystem !== system) {
-        const hMetric = document.getElementById(`input-${slug}-height`);
-        const hFt = document.getElementById(`input-${slug}-height-ft`);
-        const hIn = document.getElementById(`input-${slug}-height-in`);
+        const hMetric = getInput(`input-${slug}-height`);
+        const hFt = getInput(`input-${slug}-height-ft`);
+        const hIn = getInput(`input-${slug}-height-in`);
 
         if (system === 'imperial' && hMetric && hMetric.value.trim()) {
           const cmVal = parseFloat(hMetric.value);
@@ -337,21 +351,21 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
             const totalInches = cmVal / 2.54;
             const feet = Math.floor(totalInches / 12);
             const inches = Math.round(totalInches % 12);
-            if (hFt) hFt.value = feet;
-            if (hIn) hIn.value = inches;
+            if (hFt) hFt.value = String(feet);
+            if (hIn) hIn.value = String(inches);
           }
         } else if (system === 'metric' && ((hFt && hFt.value.trim()) || (hIn && hIn.value.trim()))) {
           const ftVal = parseFloat(hFt ? hFt.value : '') || 0;
           const inVal = parseFloat(hIn ? hIn.value : '') || 0;
           if (ftVal > 0 || inVal > 0) {
             const cmVal = Math.round(((ftVal * 12) + inVal) * 2.54);
-            if (hMetric) hMetric.value = cmVal;
+            if (hMetric) hMetric.value = String(cmVal);
           }
         }
 
         // Convert weight inputs if present
         ['weight', 'preweight'].forEach(wId => {
-          const wEl = document.getElementById(`input-${slug}-${wId}`);
+          const wEl = getInput(`input-${slug}-${wId}`);
           if (wEl && wEl.value.trim()) {
             const valNum = parseFloat(wEl.value);
             if (!isNaN(valNum) && valNum > 0) {
@@ -366,7 +380,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
 
         // Convert waist, hip, neck inputs if present
         ['waist', 'hip', 'neck'].forEach(id => {
-          const dimEl = document.getElementById(`input-${slug}-${id}`);
+          const dimEl = getInput(`input-${slug}-${id}`);
           if (dimEl && dimEl.value.trim()) {
             const valNum = parseFloat(dimEl.value);
             if (!isNaN(valNum) && valNum > 0) {
@@ -384,7 +398,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
       ['waist', 'hip', 'neck'].forEach(id => {
         const label = document.getElementById(`unitLabel-${slug}-${id}`);
         if (label) {
-          label.textContent = system === 'metric' ? label.dataset.metricUnit : label.dataset.imperialUnit;
+          label.textContent = (system === 'metric' ? label.dataset.metricUnit : label.dataset.imperialUnit) || '';
         }
       });
 
@@ -404,9 +418,9 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
     // Initialize
     function syncSexSpecificFields() {
       if (slug !== 'body-fat-calculator') return;
-      const genderSelect = document.getElementById(`input-${slug}-gender`);
+      const genderSelect = getField(`input-${slug}-gender`);
       const hipGroup = document.getElementById(`inputGroup-${slug}-hip`);
-      const hipInput = document.getElementById(`input-${slug}-hip`);
+      const hipInput = getInput(`input-${slug}-hip`);
       if (!genderSelect || !hipGroup || !hipInput) return;
       const isFemale = genderSelect.value === 'female';
       hipGroup.classList.toggle('hidden', !isFemale);
@@ -421,9 +435,73 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
       });
     }
 
+    function applySharedMeasurementsFromQuery() {
+      const searchStr = (typeof window !== 'undefined' && window.location && typeof window.location.search === 'string')
+        ? window.location.search
+        : '';
+      if (!searchStr || typeof URLSearchParams === 'undefined') return;
+      const params = new URLSearchParams(searchStr);
+      const u = params.get('u');
+      if (u === 'metric' || u === 'imperial') {
+        applyUnitSystem(u);
+      }
+
+      let prefilledCount = 0;
+      const setIfNumeric = (id: string, raw: string | null) => {
+        if (!raw) return;
+        const num = parseFloat(raw);
+        if (!isFinite(num) || num <= 0) return;
+        const el = getInput(`input-${slug}-${id}`);
+        if (el) {
+          el.value = String(num);
+          prefilledCount++;
+        }
+      };
+
+      if (currentUnitSystem === 'imperial') {
+        const ftRaw = params.get('ft');
+        const inRaw = params.get('in');
+        if (ftRaw || inRaw) {
+          setIfNumeric('height-ft', ftRaw);
+          if (inRaw !== null && inRaw !== '') {
+            const inNum = parseFloat(inRaw);
+            const inEl = getInput(`input-${slug}-height-in`);
+            if (inEl && isFinite(inNum) && inNum >= 0 && inNum < 12) {
+              inEl.value = String(inNum);
+              prefilledCount++;
+            }
+          }
+        }
+      } else {
+        setIfNumeric('height', params.get('h'));
+      }
+
+      if (slug !== '1rm-calculator') {
+        setIfNumeric('weight', params.get('w'));
+      }
+      if (slug !== '1rm-calculator' && slug !== 'pregnancy-weight-gain-calculator') {
+        setIfNumeric('age', params.get('a'));
+      }
+
+      const g = params.get('g');
+      if (g === 'male' || g === 'female') {
+        const gEl = getField(`input-${slug}-gender`);
+        if (gEl) {
+          gEl.value = g;
+          prefilledCount++;
+        }
+      }
+
+      if (prefilledCount > 0) {
+        const noticeEl = document.getElementById(`prefillNotice-${slug}`);
+        if (noticeEl) noticeEl.classList.remove('hidden');
+      }
+    }
+
     function initUserUnit() {
       const stored = localStorage.getItem('bmiUnit') || 'metric';
       applyUnitSystem(stored);
+      applySharedMeasurementsFromQuery();
       syncSexSpecificFields();
     }
     initUserUnit();
@@ -432,10 +510,10 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
     document.addEventListener('astro:after-swap', initUserUnit);
 
     // Client Side Calculation Engine
-    function runCalculation(shouldScroll) {
+    function runCalculation(shouldScroll: boolean) {
       // Helper to get element values
-      const val = (id) => {
-        const el = document.getElementById(`input-${slug}-${id}`);
+      const val = (id: string): string => {
+        const el = getField(`input-${slug}-${id}`);
         return el ? el.value.trim() : '';
       };
 
@@ -449,8 +527,8 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
           const hVal = parseFloat(val('height'));
           if (isNaN(hVal) || hVal <= 0) missing = true;
         } else {
-          const ftEl = document.getElementById(`input-${slug}-height-ft`);
-          const inEl = document.getElementById(`input-${slug}-height-in`);
+          const ftEl = getInput(`input-${slug}-height-ft`);
+          const inEl = getInput(`input-${slug}-height-in`);
           const ftVal = (ftEl && ftEl.value.trim()) ? parseFloat(ftEl.value.trim()) : NaN;
           const inVal = (inEl && inEl.value.trim()) ? parseFloat(inEl.value.trim()) : NaN;
           if ((isNaN(ftVal) || ftVal <= 0) && (isNaN(inVal) || inVal <= 0)) missing = true;
@@ -547,8 +625,8 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
         let hRaw = parseFloat(val('height'));
         if (!isNaN(hRaw) && hRaw > 0) heightCm = hRaw;
       } else {
-        const ftEl = document.getElementById(`input-${slug}-height-ft`);
-        const inEl = document.getElementById(`input-${slug}-height-in`);
+        const ftEl = getInput(`input-${slug}-height-ft`);
+        const inEl = getInput(`input-${slug}-height-in`);
         const ft = (ftEl && ftEl.value.trim()) ? parseFloat(ftEl.value.trim()) : 0;
         const inch = (inEl && inEl.value.trim()) ? parseFloat(inEl.value.trim()) : 0;
         heightCm = ((ft * 12) + inch) * 2.54;
@@ -1287,7 +1365,33 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
 
       if (calculated) {
         hasCalculated = true;
-        window.dispatchEvent(new CustomEvent('calculationCompleted', { detail: calculated }));
+        const hVal = val('height');
+        const ftEl = getInput(`input-${slug}-height-ft`);
+        const inEl = getInput(`input-${slug}-height-in`);
+        const ftVal = ftEl ? ftEl.value.trim() : '';
+        const inVal = inEl ? inEl.value.trim() : '';
+        const wCarry = (slug !== '1rm-calculator') ? val('weight') : '';
+        const aCarry = (slug !== '1rm-calculator' && slug !== 'pregnancy-weight-gain-calculator') ? val('age') : '';
+        const gCarry = val('gender');
+
+        const detailPayload = {
+          ...calculated,
+          meta: {
+            slug,
+            lang,
+            unitSystem: currentUnitSystem,
+            inputs: {
+              h: hVal,
+              ft: ftVal,
+              in: inVal,
+              w: wCarry,
+              a: aCarry,
+              g: gCarry
+            }
+          }
+        };
+
+        window.dispatchEvent(new CustomEvent('calculationCompleted', { detail: detailPayload }));
 
         // Scroll to result on mobile
         if (shouldScroll && window.innerWidth < 1024) {
@@ -1338,6 +1442,10 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
         if (errorMsg) {
           errorMsg.textContent = '';
           errorMsg.classList.add('hidden');
+        }
+        const prefillNotice = document.getElementById('prefillNotice-' + slug);
+        if (prefillNotice) {
+          prefillNotice.classList.add('hidden');
         }
         hasCalculated = false;
         window.dispatchEvent(new CustomEvent('calculationCompleted', { detail: null }));

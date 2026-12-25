@@ -1,5 +1,5 @@
 ---
-import { getCalculatorTranslations, type Locale } from '../utils/calculators';
+import { calculators, getCalculatorTranslations, type Locale } from '../utils/calculators';
 
 interface Props {
   lang: Locale;
@@ -8,6 +8,11 @@ interface Props {
 
 const { lang, calculatorName } = Astro.props;
 const t = getCalculatorTranslations(lang, calculatorName);
+
+const toolNamesMap: Record<string, string> = {};
+for (const c of calculators) {
+  toolNamesMap[c.slug] = c.name[lang] || c.name.en;
+}
 
 const studioEyebrow = {
   en: 'Interactive Result Studio',
@@ -44,9 +49,77 @@ const resultDescription = {
   ko: '카테고리 분석 및 맞춤형 건강 기준 범위를 제공합니다.',
   hi: 'श्रेणी विश्लेषण और व्यक्तिगत स्वास्थ्य संदर्भ मेट्रिक्स।'
 }[lang];
+
+const studioUi = {
+  en: {
+    rangeLabel: 'Reference Range Position',
+    nextStepsTitle: 'Recommended Next Step',
+    nextStepsSub: 'Continue with your current measurements pre-filled:',
+    optInLabel: 'Save check-ins on this device (Opt-in)',
+    privacyNote: 'Check-in history stays strictly in your browser (localStorage) and is never sent to any server.',
+    clearBtn: 'Clear History',
+    emptyHistory: 'Enable opt-in above to track your local check-ins on this device.',
+    noEntriesYet: 'Opt-in enabled. Run a calculation to log your first local check-in.'
+  },
+  es: {
+    rangeLabel: 'Posición en el Rango de Referencia',
+    nextStepsTitle: 'Siguiente Paso Recomendado',
+    nextStepsSub: 'Continúa con tus medidas actuales ya completadas:',
+    optInLabel: 'Guardar registros en este dispositivo (Opcional)',
+    privacyNote: 'El historial permanece únicamente en tu navegador (localStorage) y nunca se envía a ningún servidor.',
+    clearBtn: 'Borrar Historial',
+    emptyHistory: 'Activa la casilla superior para guardar tus controles localmente en este dispositivo.',
+    noEntriesYet: 'Registro local activado. Realiza un cálculo para guardar tu primera entrada.'
+  },
+  fr: {
+    rangeLabel: 'Position dans la Plage de Référence',
+    nextStepsTitle: 'Étape Suivante Recommandée',
+    nextStepsSub: 'Continuez avec vos mesures actuelles préremplies :',
+    optInLabel: 'Enregistrer les suivis sur cet appareil (Optionnel)',
+    privacyNote: 'L\'historique reste strictement dans votre navigateur (localStorage) et n\'est jamais envoyé à un serveur.',
+    clearBtn: 'Effacer l\'Historique',
+    emptyHistory: 'Activez l\'option ci-dessus pour conserver votre suivi localement sur cet appareil.',
+    noEntriesYet: 'Suivi activé. Lancez un calcul pour enregistrer votre premier point de contrôle.'
+  },
+  de: {
+    rangeLabel: 'Position im Referenzbereich',
+    nextStepsTitle: 'Empfohlener Nächster Schritt',
+    nextStepsSub: 'Führen Sie die Berechnung mit Ihren übernommenen Werten fort:',
+    optInLabel: 'Verlauf lokal auf diesem Gerät speichern (Opt-in)',
+    privacyNote: 'Check-in-Daten bleiben ausschließlich in Ihrem Browser (localStorage) und werden niemals an Server gesendet.',
+    clearBtn: 'Verlauf Löschen',
+    emptyHistory: 'Aktivieren Sie die Option oben, um Ergebnisse lokal auf diesem Gerät zu verfolgen.',
+    noEntriesYet: 'Lokales Protokoll aktiv. Starten Sie eine Berechnung für Ihren ersten Eintrag.'
+  },
+  ko: {
+    rangeLabel: '참조 범위 내 현재 위치',
+    nextStepsTitle: '추천 다음 단계',
+    nextStepsSub: '현재 입력한 수치를 그대로 이어서 바로 확인하세요:',
+    optInLabel: '이 기기에 체크인 기록 저장 (선택 사항)',
+    privacyNote: '기록은 사용자 브라우저(localStorage)에만 저장되며 서버로 전송되지 않습니다.',
+    clearBtn: '기록 삭제',
+    emptyHistory: '위 선택 항목을 켜면 이 기기에 로컬 체크인 기록이 저장됩니다.',
+    noEntriesYet: '로컬 저장이 켜졌습니다. 계산을 실행하면 첫 번째 기록이 저장됩니다.'
+  },
+  hi: {
+    rangeLabel: 'संदर्भ सीमा में आपकी स्थिति',
+    nextStepsTitle: 'सुझाया गया अगला चरण',
+    nextStepsSub: 'अपने वर्तमान माप के साथ अगला टूल सीधे खोलें:',
+    optInLabel: 'इस डिवाइस पर चेक-इन इतिहास सहेजें (वैकल्पिक)',
+    privacyNote: 'इतिहास केवल आपके ब्राउज़र (localStorage) में रहता है और किसी सर्वर पर नहीं भेजा जाता है।',
+    clearBtn: 'इतिहास मिटाएं',
+    emptyHistory: 'इस डिवाइस पर स्थानीय चेक-इन सहेजने के लिए ऊपर दिया विकल्प चालू करें।',
+    noEntriesYet: 'स्थानीय लॉग सक्रिय है। पहला चेक-इन सहेजने के लिए गणना चलाएं।'
+  }
+}[lang];
 ---
 
-<div id="resultStudio" class="melove-result-card flex flex-col h-full overflow-hidden w-full max-w-full">
+<div
+  id="resultStudio"
+  data-lang={lang}
+  data-tool-names={JSON.stringify(toolNamesMap)}
+  class="melove-result-card flex flex-col h-full overflow-hidden w-full max-w-full"
+>
 
   <!-- ── INITIAL STATE ─────────────────────────── -->
   <div id="initialState" class="flex-1 flex flex-col items-center justify-center gap-4 sm:gap-6 p-6 sm:p-10 text-center min-h-[260px] sm:min-h-[300px]" role="status" aria-live="polite">
@@ -93,9 +166,28 @@ const resultDescription = {
         <p id="primaryNameLabel" class="text-xs font-display font-semibold uppercase tracking-[0.3em] text-[var(--muted-foreground)] mt-3 sm:mt-4"></p>
       </div>
 
+      <!-- Visual Live Reference Range Indicator (rendered only for categorical/banded calculators) -->
+      <div id="rangeIndicatorBox" class="hidden p-3.5 sm:p-4 rounded-[var(--radius-sm)] bg-[var(--muted)]/55 border border-[var(--border)] space-y-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <span id="rangeIndicatorTitle" class="text-[11px] font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{studioUi.rangeLabel}</span>
+          <span id="rangeIndicatorActive" class="text-xs font-display font-bold uppercase tracking-wider text-[var(--accent)]"></span>
+        </div>
+        <div class="relative h-2.5 w-full rounded-full overflow-hidden flex bg-[var(--border)]" id="rangeTrack"></div>
+        <div id="rangeTicks" class="flex justify-between gap-1 text-[10px] font-mono text-[var(--muted-foreground)] flex-wrap"></div>
+      </div>
+
       <!-- Stats Grid -->
       <div id="secondaryGrid" class="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3 sm:gap-4">
         <!-- Rendered dynamically on custom event -->
+      </div>
+
+      <!-- Connected Next-Step Tool Links (with shared measurement carry-over) -->
+      <div id="nextStepSection" class="hidden pt-2 border-t border-[var(--border)]/70 space-y-2.5">
+        <div class="space-y-0.5">
+          <p class="text-[11px] font-display font-bold uppercase tracking-wider text-[var(--accent)]">{studioUi.nextStepsTitle}</p>
+          <p class="text-xs text-[var(--muted-foreground)]">{studioUi.nextStepsSub}</p>
+        </div>
+        <div id="nextStepLinks" class="grid grid-cols-1 sm:grid-cols-3 gap-2"></div>
       </div>
 
       <!-- Action Buttons (Copy Result, Download CSV, Share) -->
@@ -116,6 +208,28 @@ const resultDescription = {
 
     </div>
   </div>
+
+  <!-- ── OPT-IN PRIVATE CLIENT-SIDE CHECK-IN LOG ── -->
+  <div id="checkInSection" class="border-t border-[var(--border)] bg-[var(--muted)]/20 p-4 sm:px-6 md:px-7 lg:px-8 py-4 space-y-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <label for="historyOptInToggle" class="inline-flex items-center gap-2 text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] cursor-pointer select-none min-h-[44px]">
+        <input type="checkbox" id="historyOptInToggle" class="w-4 h-4 accent-[var(--accent)] rounded cursor-pointer shrink-0" />
+        <span>{studioUi.optInLabel}</span>
+      </label>
+      <button
+        type="button"
+        id="clearHistoryBtn"
+        class="hidden min-h-[44px] px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[11px] font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)] hover:border-rose-500/50 hover:text-rose-500 transition-colors cursor-pointer"
+      >
+        {studioUi.clearBtn}
+      </button>
+    </div>
+    <p class="text-[11px] text-[var(--muted-foreground)] leading-relaxed">{studioUi.privacyNote}</p>
+    <p id="checkInEmptyMsg" data-off-msg={studioUi.emptyHistory} data-on-msg={studioUi.noEntriesYet} class="text-xs text-[var(--muted-foreground)] italic">
+      {studioUi.emptyHistory}
+    </p>
+    <ul id="checkInList" class="hidden space-y-1.5 max-h-40 overflow-y-auto pr-1"></ul>
+  </div>
 </div>
 
 <style>
@@ -133,6 +247,333 @@ const resultDescription = {
 
 <script>
   let lastCalcResult: any = null;
+  const OPT_IN_KEY = 'realbmi_history_optin';
+  const HISTORY_KEY = 'realbmi_checkin_history_v1';
+
+  const nextStepMap: Record<string, string[]> = {
+    'bmi-calculator': ['3d-bmi-calculator', 'ideal-weight-calculator', 'body-fat-calculator'],
+    '3d-bmi-calculator': ['bmi-calculator', 'body-fat-calculator', 'tdee-calculator'],
+    'bmi-chart': ['bmi-calculator', 'ideal-weight-calculator', 'calorie-calculator'],
+    'healthy-weight-by-height': ['ideal-weight-calculator', 'bmi-calculator', 'calorie-calculator'],
+    'bmi-calculator-for-indians': ['waist-to-hip-ratio-calculator', 'diabetes-risk-calculator', 'tdee-calculator'],
+    'bmi-calculator-india': ['waist-to-hip-ratio-calculator', 'diabetes-risk-calculator', 'tdee-calculator'],
+    'asian-bmi-calculator': ['bmi-calculator-for-indians', 'waist-to-hip-ratio-calculator', 'body-fat-calculator'],
+    'ideal-weight-calculator': ['calorie-calculator', 'bmr-calculator', 'bmi-calculator'],
+    'body-fat-calculator': ['lean-body-mass-calculator', 'tdee-calculator', 'protein-intake-calculator'],
+    'lean-body-mass-calculator': ['protein-intake-calculator', 'bmr-calculator', 'body-fat-calculator'],
+    'waist-to-hip-ratio-calculator': ['bmi-calculator-for-indians', 'body-fat-calculator', 'diabetes-risk-calculator'],
+    'body-surface-area-calculator': ['lean-body-mass-calculator', 'bmi-calculator', 'water-intake-calculator'],
+    'bmr-calculator': ['tdee-calculator', 'maintenance-calorie-calculator', 'calorie-calculator'],
+    'tdee-calculator': ['calorie-calculator', 'maintenance-calorie-calculator', 'macro-calculator'],
+    'maintenance-calorie-calculator': ['macro-calculator', 'calorie-calculator', 'protein-intake-calculator'],
+    'calorie-calculator': ['macro-calculator', 'protein-intake-calculator', 'tdee-calculator'],
+    'macro-calculator': ['protein-intake-calculator', 'calorie-calculator', 'water-intake-calculator'],
+    'protein-intake-calculator': ['lean-body-mass-calculator', 'macro-calculator', 'water-intake-calculator'],
+    'water-intake-calculator': ['tdee-calculator', 'macro-calculator', 'bmi-calculator'],
+    'heart-rate-zone-calculator': ['karvonen-heart-rate-calculator', 'tdee-calculator', 'bmi-calculator'],
+    'karvonen-heart-rate-calculator': ['heart-rate-zone-calculator', 'tdee-calculator', 'lean-body-mass-calculator'],
+    '1rm-calculator': ['protein-intake-calculator', 'tdee-calculator', 'lean-body-mass-calculator'],
+    'pregnancy-weight-gain-calculator': ['water-intake-calculator', 'protein-intake-calculator', 'bmi-calculator'],
+    'diabetes-risk-calculator': ['waist-to-hip-ratio-calculator', 'bmi-calculator-for-indians', 'calorie-calculator']
+  };
+
+  function getRangeSpec(meta: any, numericVal: number, lang: string) {
+    if (!meta || !isFinite(numericVal)) return null;
+    const slug = meta.slug || '';
+    const gender = meta.inputs?.g === 'female' ? 'female' : 'male';
+    const L = (en: string, es: string, fr: string, de: string, ko: string, hi: string) =>
+      ({ en, es, fr, de, ko, hi }[lang] || en);
+
+    if (slug === 'bmi-calculator' || slug === 'bmi-chart') {
+      const bands = [
+        { label: L('Underweight', 'Bajo peso', 'Sous-poids', 'Untergewicht', '저체중', 'कम वजन'), max: 18.5, color: '#0ea5e9' },
+        { label: L('Healthy', 'Saludable', 'Normal', 'Normal', '정상', 'स्वस्थ'), max: 25.0, color: '#10b981' },
+        { label: L('Overweight', 'Sobrepeso', 'Surpoids', 'Übergewicht', '과체중', 'अधिक वजन'), max: 30.0, color: '#f59e0b' },
+        { label: L('Obesity', 'Obesidad', 'Obésité', 'Adipositas', '비만', 'मोटापा'), max: 42.0, color: '#f43f5e' }
+      ];
+      return { min: 12, max: 42, bands, ticks: ['<18.5', '18.5–24.9', '25–29.9', '≥30'] };
+    }
+    if (slug === 'bmi-calculator-for-indians' || slug === 'bmi-calculator-india') {
+      const bands = [
+        { label: L('Underweight', 'Bajo peso', 'Sous-poids', 'Untergewicht', '저체중', 'कम वजन'), max: 18.5, color: '#0ea5e9' },
+        { label: L('Normal (ICMR)', 'Normal (ICMR)', 'Normal (ICMR)', 'Normal (ICMR)', '정상 (ICMR)', 'सामान्य (ICMR)'), max: 23.0, color: '#10b981' },
+        { label: L('Overweight', 'Sobrepeso', 'Surpoids', 'Übergewicht', '과체중', 'अधिक वजन'), max: 25.0, color: '#f59e0b' },
+        { label: L('Obese (ICMR)', 'Obesidad (ICMR)', 'Obésité (ICMR)', 'Adipositas (ICMR)', '비만 (ICMR)', 'मोटापा (ICMR)'), max: 36.0, color: '#f43f5e' }
+      ];
+      return { min: 12, max: 36, bands, ticks: ['<18.5', '18.5–22.9', '23–24.9', '≥25 ICMR'] };
+    }
+    if (slug === 'asian-bmi-calculator') {
+      const bands = [
+        { label: L('Underweight', 'Bajo peso', 'Sous-poids', 'Untergewicht', '저체중', 'कम वजन'), max: 18.5, color: '#0ea5e9' },
+        { label: L('Normal', 'Normal', 'Normal', 'Normal', '정상', 'सामान्य'), max: 23.0, color: '#10b981' },
+        { label: L('Overweight', 'Sobrepeso', 'Surpoids', 'Übergewicht', '과체중', 'अधिक वजन'), max: 27.5, color: '#f59e0b' },
+        { label: L('Obese (WPRO)', 'Obesidad (WPRO)', 'Obésité (WPRO)', 'Adipositas (WPRO)', '비만 (WPRO)', 'मोटापा (WPRO)'), max: 36.0, color: '#f43f5e' }
+      ];
+      return { min: 12, max: 36, bands, ticks: ['<18.5', '18.5–22.9', '23–27.4', '≥27.5'] };
+    }
+    if (slug === 'body-fat-calculator') {
+      if (gender === 'female') {
+        return {
+          min: 8, max: 45,
+          bands: [
+            { label: L('Essential', 'Esencial', 'Essentiel', 'Essentiell', '필수 지방', 'आवश्यक'), max: 14.0, color: '#0ea5e9' },
+            { label: L('Athletes', 'Atletas', 'Athlètes', 'Athleten', '운동선수', 'एथलीट'), max: 21.0, color: '#06b6d4' },
+            { label: L('Fitness', 'Fitness', 'Fitness', 'Fitness', '피트니스', 'फिटनेस'), max: 25.0, color: '#10b981' },
+            { label: L('Average', 'Promedio', 'Moyen', 'Durchschnitt', '평균', 'औसत'), max: 32.0, color: '#f59e0b' },
+            { label: L('Excess', 'Exceso', 'Excès', 'Überhöht', '과다', 'अधिक'), max: 45.0, color: '#f43f5e' }
+          ],
+          ticks: ['10–13%', '14–20%', '21–24%', '25–31%', '≥32%']
+        };
+      }
+      return {
+        min: 2, max: 40,
+        bands: [
+          { label: L('Essential', 'Esencial', 'Essentiel', 'Essentiell', '필수 지방', 'आवश्यक'), max: 6.0, color: '#0ea5e9' },
+          { label: L('Athletes', 'Atletas', 'Athlètes', 'Athleten', '운동선수', 'एथलीट'), max: 14.0, color: '#06b6d4' },
+          { label: L('Fitness', 'Fitness', 'Fitness', 'Fitness', '피트니스', 'फिटनेस'), max: 18.0, color: '#10b981' },
+          { label: L('Average', 'Promedio', 'Moyen', 'Durchschnitt', '평균', 'औसत'), max: 25.0, color: '#f59e0b' },
+          { label: L('Excess', 'Exceso', 'Excès', 'Überhöht', '과다', 'अधिक'), max: 40.0, color: '#f43f5e' }
+        ],
+        ticks: ['2–5%', '6–13%', '14–17%', '18–24%', '≥25%']
+      };
+    }
+    if (slug === 'waist-to-hip-ratio-calculator') {
+      if (gender === 'female') {
+        return {
+          min: 0.65, max: 1.05,
+          bands: [
+            { label: L('Low Risk', 'Bajo Riesgo', 'Faible Risque', 'Niedrig', '낮음', 'कम जोखिम'), max: 0.80, color: '#10b981' },
+            { label: L('Moderate', 'Moderado', 'Modéré', 'Mäßig', '중간', 'मध्यम'), max: 0.85, color: '#f59e0b' },
+            { label: L('Substantial Risk', 'Riesgo Alto', 'Risque Élevé', 'Erhöht', '높음', 'उच्च जोखिम'), max: 1.05, color: '#f43f5e' }
+          ],
+          ticks: ['<0.80', '0.80–0.84', '≥0.85 WHO']
+        };
+      }
+      return {
+        min: 0.70, max: 1.15,
+        bands: [
+          { label: L('Low Risk', 'Bajo Riesgo', 'Faible Risque', 'Niedrig', '낮음', 'कम जोखिम'), max: 0.90, color: '#10b981' },
+          { label: L('Moderate', 'Moderado', 'Modéré', 'Mäßig', '중간', 'मध्यम'), max: 1.00, color: '#f59e0b' },
+          { label: L('Substantial Risk', 'Riesgo Alto', 'Risque Élevé', 'Erhöht', '높음', 'उच्च जोखिम'), max: 1.15, color: '#f43f5e' }
+        ],
+        ticks: ['<0.90', '0.90–0.99', '≥1.00 WHO']
+      };
+    }
+    return null;
+  }
+
+  function renderRangeIndicator(meta: any, rawPrimaryVal: any) {
+    const box = document.getElementById('rangeIndicatorBox');
+    const activeEl = document.getElementById('rangeIndicatorActive');
+    const track = document.getElementById('rangeTrack');
+    const ticks = document.getElementById('rangeTicks');
+    if (!box || !activeEl || !track || !ticks) return;
+
+    const numericVal = parseFloat(String(rawPrimaryVal));
+    const docLang = (document.documentElement.lang || 'en').slice(0, 2);
+    const spec = getRangeSpec(meta, numericVal, docLang);
+    if (!spec) {
+      box.classList.add('hidden');
+      track.innerHTML = '';
+      ticks.innerHTML = '';
+      activeEl.textContent = '';
+      return;
+    }
+
+    const span = spec.max - spec.min;
+    let prev = spec.min;
+    let activeBandLabel = spec.bands[spec.bands.length - 1].label;
+    track.innerHTML = '';
+
+    for (const band of spec.bands) {
+      if (numericVal < band.max && activeBandLabel === spec.bands[spec.bands.length - 1].label) {
+        activeBandLabel = band.label;
+      }
+      const wPct = Math.max(4, ((band.max - prev) / span) * 100);
+      prev = band.max;
+      const seg = document.createElement('div');
+      seg.className = 'h-full';
+      seg.style.width = wPct.toFixed(2) + '%';
+      seg.style.backgroundColor = band.color;
+      seg.style.opacity = '0.85';
+      track.appendChild(seg);
+    }
+
+    const markerPct = Math.max(2, Math.min(98, ((numericVal - spec.min) / span) * 100));
+    const dot = document.createElement('span');
+    dot.id = 'rangeIndicatorDot';
+    dot.className = 'absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-3.5 h-3.5 rounded-full bg-[var(--foreground)] border-2 border-[var(--background)] shadow';
+    dot.style.left = markerPct.toFixed(1) + '%';
+    track.appendChild(dot);
+
+    activeEl.textContent = activeBandLabel;
+    ticks.innerHTML = '';
+    for (const tk of spec.ticks) {
+      const s = document.createElement('span');
+      s.textContent = tk;
+      ticks.appendChild(s);
+    }
+    box.classList.remove('hidden');
+  }
+
+  function renderNextStepLinks(meta: any) {
+    const section = document.getElementById('nextStepSection');
+    const container = document.getElementById('nextStepLinks');
+    const studio = document.getElementById('resultStudio');
+    if (!section || !container || !studio || !meta || !meta.slug) {
+      if (section) section.classList.add('hidden');
+      return;
+    }
+
+    const targets = nextStepMap[meta.slug];
+    if (!targets || targets.length === 0) {
+      section.classList.add('hidden');
+      return;
+    }
+
+    let names: Record<string, string> = {};
+    try {
+      names = JSON.parse(studio.getAttribute('data-tool-names') || '{}');
+    } catch {}
+    const lang = studio.getAttribute('data-lang') || (document.documentElement.lang || 'en').slice(0, 2);
+
+    const qs = new URLSearchParams();
+    if (meta.unitSystem) qs.set('u', meta.unitSystem);
+    const inp = meta.inputs || {};
+    if (meta.unitSystem === 'imperial') {
+      if (inp.ft) qs.set('ft', inp.ft);
+      if (inp.in) qs.set('in', inp.in);
+    } else if (inp.h) {
+      qs.set('h', inp.h);
+    }
+    if (inp.w) qs.set('w', inp.w);
+    if (inp.a) qs.set('a', inp.a);
+    if (inp.g) qs.set('g', inp.g);
+    const querySuffix = qs.toString() ? `?${qs.toString()}` : '';
+
+    container.innerHTML = '';
+    for (const targetSlug of targets.slice(0, 3)) {
+      const a = document.createElement('a');
+      a.href = `/${lang}/${targetSlug}/${querySuffix}`;
+      a.className = 'next-step-link flex items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--muted)]/50 hover:border-[var(--accent)] hover:bg-[var(--accent)]/10 text-xs font-display font-bold text-[var(--foreground)] transition-colors min-h-[44px]';
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'truncate';
+      labelSpan.textContent = names[targetSlug] || targetSlug.replace(/-/g, ' ');
+      const arrowSpan = document.createElement('span');
+      arrowSpan.className = 'text-[var(--accent)] shrink-0';
+      arrowSpan.textContent = '→';
+      a.appendChild(labelSpan);
+      a.appendChild(arrowSpan);
+      container.appendChild(a);
+    }
+    section.classList.remove('hidden');
+  }
+
+  function loadHistoryEntries(): any[] {
+    try {
+      if (localStorage.getItem(OPT_IN_KEY) !== 'true') return [];
+      const raw = localStorage.getItem(HISTORY_KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderCheckInHistory() {
+    const toggle = document.getElementById('historyOptInToggle') as HTMLInputElement | null;
+    const clearBtn = document.getElementById('clearHistoryBtn');
+    const emptyMsg = document.getElementById('checkInEmptyMsg');
+    const listEl = document.getElementById('checkInList');
+    if (!toggle || !clearBtn || !emptyMsg || !listEl) return;
+
+    const isOptIn = (() => {
+      try { return localStorage.getItem(OPT_IN_KEY) === 'true'; } catch { return false; }
+    })();
+    toggle.checked = isOptIn;
+
+    const entries = isOptIn ? loadHistoryEntries() : [];
+    listEl.innerHTML = '';
+
+    if (entries.length > 0) {
+      emptyMsg.classList.add('hidden');
+      listEl.classList.remove('hidden');
+      clearBtn.classList.remove('hidden');
+      for (const item of entries) {
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-[var(--card)] border border-[var(--border)] text-xs';
+        const left = document.createElement('span');
+        left.className = 'font-medium text-[var(--foreground)] truncate';
+        left.textContent = `${item.toolName}: ${item.value}${item.unit ? ' ' + item.unit : ''}`;
+        const right = document.createElement('span');
+        right.className = 'text-[10px] font-mono text-[var(--muted-foreground)] shrink-0';
+        right.textContent = item.dateStr || '';
+        li.appendChild(left);
+        li.appendChild(right);
+        listEl.appendChild(li);
+      }
+    } else {
+      listEl.classList.add('hidden');
+      clearBtn.classList.add('hidden');
+      emptyMsg.classList.remove('hidden');
+      emptyMsg.textContent = isOptIn
+        ? (emptyMsg.getAttribute('data-on-msg') || '')
+        : (emptyMsg.getAttribute('data-off-msg') || '');
+    }
+  }
+
+  function recordCurrentResultToHistory(detail: any) {
+    try {
+      if (localStorage.getItem(OPT_IN_KEY) !== 'true') return;
+      if (!detail || !detail.primary) return;
+      const studio = document.getElementById('resultStudio');
+      let names: Record<string, string> = {};
+      try { names = JSON.parse(studio?.getAttribute('data-tool-names') || '{}'); } catch {}
+      const slug = detail.meta?.slug || '';
+      const toolName = (slug && names[slug]) ? names[slug] : getStr(detail.primary.label);
+      const valStr = getStr(detail.primary.value);
+      const unitStr = (detail.primary.unit || '').trim();
+      const now = new Date();
+      const dateStr = now.toISOString().slice(0, 16).replace('T', ' ');
+
+      const entries = loadHistoryEntries();
+      const latest = entries[0];
+      if (latest && latest.slug === slug && latest.value === valStr && latest.unit === unitStr) {
+        return;
+      }
+      entries.unshift({ slug, toolName, value: valStr, unit: unitStr, dateStr });
+      localStorage.setItem(HISTORY_KEY, JSON.stringify(entries.slice(0, 20)));
+    } catch {}
+  }
+
+  function bindCheckInControls() {
+    const toggle = document.getElementById('historyOptInToggle') as HTMLInputElement | null;
+    const clearBtn = document.getElementById('clearHistoryBtn');
+    if (toggle && toggle.dataset.bound !== '1') {
+      toggle.dataset.bound = '1';
+      toggle.addEventListener('change', () => {
+        try {
+          if (toggle.checked) {
+            localStorage.setItem(OPT_IN_KEY, 'true');
+            if (lastCalcResult) recordCurrentResultToHistory(lastCalcResult);
+          } else {
+            localStorage.removeItem(OPT_IN_KEY);
+          }
+        } catch {}
+        renderCheckInHistory();
+      });
+    }
+    if (clearBtn && clearBtn.dataset.bound !== '1') {
+      clearBtn.dataset.bound = '1';
+      clearBtn.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(HISTORY_KEY);
+        } catch {}
+        renderCheckInHistory();
+      });
+    }
+    renderCheckInHistory();
+  }
 
   function resetResultState() {
     lastCalcResult = null;
@@ -160,6 +601,10 @@ const resultDescription = {
       unitLabel.textContent = '';
       unitLabel.classList.add('hidden');
     }
+    const rangeBox = document.getElementById('rangeIndicatorBox');
+    if (rangeBox) rangeBox.classList.add('hidden');
+    const nextSection = document.getElementById('nextStepSection');
+    if (nextSection) nextSection.classList.add('hidden');
     const secGrid = document.getElementById('secondaryGrid');
     if (secGrid) secGrid.innerHTML = '';
 
@@ -251,6 +696,11 @@ const resultDescription = {
 
     const pName = document.getElementById('primaryNameLabel');
     if (pName) pName.textContent = primaryLabel;
+
+    renderRangeIndicator(lastCalcResult.meta, getStr(primary.value));
+    renderNextStepLinks(lastCalcResult.meta);
+    recordCurrentResultToHistory(lastCalcResult);
+    renderCheckInHistory();
 
     const grid = document.getElementById('secondaryGrid');
     if (grid && Array.isArray(secondary)) {
@@ -436,5 +886,7 @@ const resultDescription = {
 
   // Ensure initial empty state on load and client-side page swaps
   resetResultState();
+  bindCheckInControls();
   document.addEventListener('astro:after-swap', resetResultState);
+  document.addEventListener('astro:after-swap', bindCheckInControls);
 </script>

@@ -2,6 +2,7 @@ import { type Locale } from '../utils/calculators';
 
 export interface ToolContent {
   title: string;
+  metaDescription?: string;
   eyebrow: string;
   intro: string;
   formulaTitle: string;
@@ -67,7 +68,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "bmi-calculator": {
     "en": {
       "eyebrow": "WHO Health Standards",
-      "title": "BMI Calculator – Free, Accurate Body Mass Index (WHO Standards)",
+      "title": "BMI Calculator – Free Adult Body Mass Index (WHO Standards)",
+      "metaDescription": "Calculate your adult Body Mass Index (BMI) instantly using WHO and CDC standards, see your weight category, and check your healthy weight range.",
       "intro": "Calculate your Body Mass Index (BMI) instantly with our free calculator. BMI compares your weight to your height using official World Health Organization (WHO) and CDC standards. Find your category and healthy weight range in seconds.",
       "formulaTitle": "Standard WHO BMI Calculator Formula",
       "formulaDesc": "Weight (kg) ÷ Height (m)² (Imperial: [Weight (lbs) ÷ Height (in)²] × 703.07) maps total body mass against WHO global thresholds. Note that for taller or shorter extremes, the volumetric Oxford 2.5 model offers a height-adjusted comparison.",
@@ -182,8 +184,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "La tabla de la OMS categoriza a los adultos en cuatro rangos principales: Bajo peso (<18.5), Peso saludable (18.5–24.9), Sobrepeso (25.0–29.9) y Obesidad (≥30.0). Para poblaciones asiáticas, el corte de sobrepeso comienza en 23.0."
         },
         {
-          "question": "¿Qué contexto adicional proporciona Real BMI?",
-          "answer": "Real BMI calcula el IMC estándar según las fórmulas oficiales de la OMS sin modificarlo, y presenta estimaciones complementarias (como la TMB y el GETD) como contexto educativo separado. El valor del IMC no es alterado ni ajustado por estas métricas."
+          "question": "¿Cuáles son las principales limitaciones del IMC estándar?",
+          "answer": "El IMC solo relaciona la estatura y el peso total, sin distinguir entre grasa corporal y masa muscular ni mostrar dónde se acumula la grasa. Por ello, personas muy musculosas pueden entrar en rango de sobrepeso con poca grasa, mientras que adultos mayores con pérdida muscular pueden puntuar como normales pese a tener exceso de grasa abdominal."
         },
         {
           "question": "¿Es precisa una calculadora de IMC estándar para atletas musculosos?",
@@ -216,12 +218,12 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col3": "Plage de référence de surpoids (Seuil asiatique : 23.0 kg/m²)"
         },
         {
-          "col1": "Obésité Classe I (25.0 – 29.9 kg/m²)",
+          "col1": "Obésité Classe I",
           "col2": "30.0 – 34.9 kg/m²",
           "col3": "Plage de référence d'obésité classe I"
         },
         {
-          "col1": "Obésité Classe II (≥ 30.0 kg/m²)",
+          "col1": "Obésité Classe II",
           "col2": "35.0 – 39.9 kg/m²",
           "col3": "Plage de référence d'obésité classe II"
         },
@@ -245,8 +247,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Le tableau de l'OMS classe les adultes en quatre plages principales : Sous-poids (<18,5), Poids normal (18,5–24,9), Surpoids (25,0–29,9) et Obésité (≥30,0). Pour les populations asiatiques, le seuil de surpoids commence à 23,0."
         },
         {
-          "question": "Quel contexte supplémentaire Real BMI fournit-il ?",
-          "answer": "Real BMI calcule l'IMC standard selon les formules officielles de l'OMS sans le modifier, et présente des estimations complémentaires (comme le BMR et le TDEE) pour offrir un contexte éducatif séparé. La valeur de l'IMC n'est ni altérée ni ajustée."
+          "question": "Quelles sont les principales limites de l'IMC standard ?",
+          "answer": "L'IMC relie uniquement la taille au poids total : il ne mesure pas directement la masse grasse ni sa répartition abdominale. Un sportif très musclé peut dépasser 25 kg/m² avec peu de graisse, tandis qu'une personne âgée ayant perdu de la masse musculaire peut afficher un IMC normal malgré un excès de graisse viscérale."
         },
         {
           "question": "Un calculateur d'IMC standard est-il précis pour les athlètes musclés ?",
@@ -308,8 +310,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Die WHO-Tabelle unterteilt Erwachsene in vier Hauptbereiche: Untergewicht (<18,5), Normalgewicht (18,5–24,9), Übergewicht (25,0–29,9) und Adipositas (≥30,0). Für asiatische Populationen beginnt die Übergewichtsschwelle bei 23,0."
         },
         {
-          "question": "Welchen zusätzlichen Kontext bietet Real BMI?",
-          "answer": "Real BMI berechnet den Standard-BMI nach offiziellen WHO-Formeln unverändert und stellt ergänzende Schätzungen (wie BMR und TDEE) als separaten Bildungskontext bereit. Der BMI-Wert wird dadurch nicht modifiziert oder angepasst."
+          "question": "Welche Grenzen hat der klassische BMI als Messwert?",
+          "answer": "Der BMI setzt lediglich Körpergröße und Gesamtgewicht ins Verhältnis, unterscheidet aber nicht zwischen Fett- und Muskelmasse oder der Fettverteilung. Sehr muskulöse Menschen können daher trotz geringen Körperfetts hohe Werte erreichen, während ältere Erwachsene mit Muskelabbau bei erhöhtem Bauchfett noch im Normalbereich liegen."
         },
         {
           "question": "Ist ein Standard-BMI-Rechner für muskulöse Sportler genau?",
@@ -371,8 +373,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "WHO 차트는 성인을 저체중(<18.5), 정상 체중(18.5–24.9), 과체중(25.0–29.9), 비만(≥30.0)의 4가지 주요 범위로 분류합니다."
         },
         {
-          "question": "Real BMI는 어떤 추가 컨텍스트를 제공하나요?",
-          "answer": "Real BMI는 본 교육 플랫폼의 명칭이며 표준 BMI 수치를 변경하지 않습니다. 공식 WHO 기준의 표준 BMI 계산과 함께 BMR, TDEE, 허리둘레 등 검증된 보완적 지표들을 나란히 제공하여 폭넓은 교육적 참고 컨텍스트를 제시합니다."
+          "question": "표준 BMI 수치의 주요 한계점은 무엇인가요?",
+          "answer": "BMI는 신장과 전체 체중만으로 계산하므로 체지방과 근육량을 구분하지 못하며 복부 지방 분포도 직접 반영하지 않습니다. 근육량이 많은 운동선수는 체지방이 적어도 과체중 구간으로 나올 수 있고, 근감소가 진행되는 고령자는 내장지방이 많아도 정상 범위로 표시될 수 있어 허리둘레나 체지방률과 함께 참고하는 것이 좋습니다."
         },
         {
           "question": "표준 BMI 계산기는 근육질 운동선수에게도 정확한가요?",
@@ -434,8 +436,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "बीएमआई वसा और मांसपेशियों में अंतर नहीं करता है, इसलिए एथलीटों या अधिक मांसपेशियों वाले व्यक्तियों में बीएमआई अधिक हो सकता है।"
         },
         {
-          "question": "Real BMI और मानक बीएमआई में क्या अंतर है?",
-          "answer": "मानक बीएमआई आधिकारिक डब्ल्यूएचओ सूत्र (kg/m²) के आधार पर ऊंचाई के सापेक्ष वजन मापता है। Real BMI कोई अलग चिकित्सा माप नहीं है और यह बीएमआई स्कोर को समायोजित या संशोधित नहीं करता है। Real BMI हमारी शैक्षिक वेबसाइट का नाम है, जो मानक बीएमआई के साथ-साथ बीएमआर (BMR) और कमर-से-ऊंचाई अनुपात जैसे स्थापित पूरक टूल्स को एक साथ प्रस्तुत करती है।"
+          "question": "मानक बीएमआई स्कोर की मुख्य सीमाएं क्या हैं?",
+          "answer": "बीएमआई केवल ऊंचाई और कुल वजन पर आधारित होता है; यह शरीर की चर्बी और मांसपेशियों में अंतर नहीं करता और न ही पेट की चर्बी दिखाता है। इसलिए अधिक मांसपेशियों वाले खिलाड़ियों का बीएमआई अधिक आ सकता है, जबकि कम मांसपेशियों वाले बुजुर्गों में अतिरिक्त वसा होने पर भी स्कोर सामान्य दिख सकता है।"
         },
         {
           "question": "क्या बीएमआई स्वास्थ्य जोखिम का स्वतंत्र निदान करता है?",
@@ -540,8 +542,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "El modo sólido muestra la masa corporal, la malla de alambre muestra los contornos estructurales, y el color del mapa de calor representa tu categoría general de IMC; no mide la distribución anatómica de grasa ni regiones corporales individuales."
         },
         {
-          "question": "¿Es precisa la fórmula de Oxford 2.5 para personas muy altas?",
-          "answer": "Propuesta por el Prof. Nick Trefethen de la Universidad de Oxford, la ecuación de potencia 2.5 proporciona un enfoque alternativo de escala de altura para personas altas y bajas."
+          "question": "¿Por qué se analiza la fórmula de Oxford 2.5 en personas altas o bajas?",
+          "answer": "El IMC tradicional divide entre la estatura al cuadrado (m²), lo que tiende a dar valores más altos en personas muy altas y más bajos en personas bajas de complexión similar. El Prof. Nick Trefethen propuso el exponente 2.5 como comparación geométrica alternativa, aunque las categorías oficiales de la OMS siguen calibradas únicamente para el IMC 2D (kg/m²)."
         },
         {
           "question": "¿El modelo 3D almacena datos o fotografías personales?",
@@ -596,8 +598,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Le mode solide montre la masse, le fil de fer révèle la structure géométrique, et la couleur de la carte de chaleur représente votre catégorie globale d'IMC ; elle ne mesure pas la répartition anatomique des graisses ni les régions corporelles individuelles."
         },
         {
-          "question": "Pourquoi la formule d'Oxford 2.5 est-elle recommandée pour les grands ?",
-          "answer": "Elle élimine la distorsion mathématique de la formule de Quetelet qui désavantage systématiquement les personnes très grandes."
+          "question": "Pourquoi utilise-t-on la formule d'Oxford 2.5 pour comparer les grandes et petites tailles ?",
+          "answer": "L'IMC classique divise le poids par la taille au carré (m²), ce qui tend à produire des valeurs plus élevées chez les personnes très grandes et plus basses chez les personnes petites à morphologie comparable. Le Pr Nick Trefethen a proposé l'exposant 2,5 à titre comparatif, mais les seuils officiels de l'OMS restent définis uniquement pour l'IMC standard en kg/m²."
         },
         {
           "question": "L'outil 3D enregistre-t-il des images personnelles ?",
@@ -652,8 +654,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Solid-Mesh zeigt die Körpersilhouette, das Drahtmodell zeigt die Gitterstruktur und die Heatmap stellt Ihre allgemeine BMI-Kategorie farblich dar; sie misst keine anatomische Fettverteilung oder einzelne Körperregionen."
         },
         {
-          "question": "Warum ist die Oxford 2.5 Formel für große Menschen genauer?",
-          "answer": "Von Prof. Nick Trefethen an der Universität Oxford vorgeschlagen, bietet die 2,5-Potenz-Gleichung einen alternativen Skalierungsansatz für die Körpergröße."
+          "question": "Warum wird die Oxford-2,5-Formel bei sehr großen oder kleinen Menschen diskutiert?",
+          "answer": "Der klassische BMI teilt durch die Körpergröße zum Quadrat (m²), was bei großen Menschen rechnerisch zu höheren und bei kleinen Menschen zu niedrigeren Werten führen kann. Prof. Nick Trefethen schlug den Exponenten 2,5 als alternativen geometrischen Vergleich vor; offizielle WHO-Kategorien gelten jedoch weiterhin ausschließlich für den Standard-BMI in kg/m²."
         },
         {
           "question": "Werden Bilder oder persönliche Daten gespeichert?",
@@ -708,8 +710,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "솔리드는 체형 실루엣, 와이어프레임은 3D 기하학적 구조 망을 나타내며, 히트맵 색상은 전반적인 BMI 범주를 나타냅니다. 이는 신체 부위별 해부학적 지방 분포나 개별 체형 부위를 직접 측정하는 것이 아닙니다."
         },
         {
-          "question": "키가 큰 사람에게 옥스포드 2.5 공식이 더 정확한 이유는?",
-          "answer": "옥스퍼드 대학교 트레페젠 교수가 입증했듯 2차원 제곱 공식은 키가 큰 사람을 불필요하게 비만으로 판정하는 오류를 보정합니다."
+          "question": "키가 크거나 작은 성인에게 옥스포드 2.5 공식이 비교 지표로 논의되는 이유는 무엇인가요?",
+          "answer": "전통적인 2D BMI는 신장의 제곱(m²)으로 나누기 때문에 체형이 비슷해도 키가 큰 사람은 수치가 높게, 키가 작은 사람은 낮게 나오는 경향이 있습니다. 닉 트레페젠 교수는 2.5제곱을 대안적 기하학 비교식으로 제안했으나, 공식 WHO 비만 판정 기준은 여전히 기존 2D kg/m²에만 적용됩니다."
         },
         {
           "question": "3D 아바타 생성 시 개인정보나 사진이 저장되나요?",
@@ -764,8 +766,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "मेश शरीर के आकार को दिखाता है, वायरफ्रेम ज्यामितीय रेखाओं को दिखाता है, और हीटमैप का रंग आपकी समग्र बीएमआई श्रेणी को दर्शाता है; यह शारीरिक वसा वितरण या शरीर के अलग-अलग अंगों की वसा को नहीं मापता है।"
         },
         {
-          "question": "लंबे लोगों के लिए ऑक्सफोर्ड 2.5 फॉर्मूला क्यों बेहतर है?",
-          "answer": "ऑक्सफोर्ड विश्वविद्यालय के प्रोफेसर निक त्रेफेथेन के अनुसार, पुराना फॉर्मूला लंबे लोगों के बीएमआई को अकारण अधिक दिखाता था, जिसे 2.5 फॉर्मूला ठीक करता है।"
+          "question": "बहुत लंबे या छोटे कद के वयस्कों के लिए ऑक्सफोर्ड 2.5 सूत्र की चर्चा क्यों की जाती है?",
+          "answer": "पारंपरिक 2D बीएमआई वजन को ऊंचाई के वर्ग (m²) से विभाजित करता है, जिससे समान शारीरिक अनुपात होने पर भी लंबे व्यक्तियों का स्कोर कुछ अधिक और छोटे कद के लोगों का कम दिख सकता है। प्रो. निक त्रेफेथेन ने 2.5 घात को एक वैकल्पिक ज्यामितीय तुलना के रूप में प्रस्तावित किया, हालांकि आधिकारिक WHO स्वास्थ्य श्रेणियां केवल मानक kg/m² के लिए ही मान्य हैं।"
         },
         {
           "question": "क्या 3D विजुअलाइज़र आपकी कोई निजी फोटो लेता है?",
@@ -785,7 +787,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "bmi-chart": {
     "en": {
       "eyebrow": "WHO Official Adult BMI Scales",
-      "title": "BMI Chart for Adults – Height & Weight Reference Table",
+      "title": "Adult BMI Chart – WHO Height & Weight Reference Table",
+      "metaDescription": "Explore our adult BMI chart with WHO category cutoffs, height-and-weight lookup tables in kg and lbs, and healthy weight ranges for men and women.",
       "intro": "Our comprehensive adult BMI Chart and BMI Table provides an instant visual reference for adult men and women. Look up your Body Mass Index (BMI) category across standard metric ranges (kg & cm) and imperial units (lbs & inches) aligned with World Health Organization (WHO) and CDC population standards.",
       "formulaTitle": "Standard Metric & Imperial BMI Chart Formulas",
       "formulaDesc": "Metric: BMI = Weight (kg) / [Height (m)]²  |  Imperial: BMI = [Weight (lbs) / Height (inches)²] × 703",
@@ -1527,7 +1530,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "healthy-weight-by-height": {
     "en": {
       "eyebrow": "WHO & Devine Reference Charts",
-      "title": "Healthy Weight by Height – Ideal Weight Chart & Ranges",
+      "title": "Healthy Weight by Height – WHO Weight Chart & Devine IBW",
+      "metaDescription": "Check healthy weight ranges by height in kg and lbs using WHO BMI limits (18.5–24.9) alongside Devine ideal body weight benchmarks for men and women.",
       "intro": "Explore standard adult weight brackets and stature lookup tables for men and women. Check your target body mass in kilograms (kg) and pounds (lbs) based on World Health Organization (WHO), CDC, and Devine clinical formulas.",
       "formulaTitle": "Standard Target Weight & Ideal Body Mass Equations",
       "formulaDesc": "WHO Healthy Weight Range: Min Weight = 18.5 × [Height (m)]² | Max Weight = 24.9 × [Height (m)]² | Devine IBW Male: 50kg + 2.3kg/inch >5ft | Devine IBW Female: 45.5kg + 2.3kg/inch >5ft",
@@ -2393,7 +2397,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "faqs": [
         {
           "question": "¿Cómo funciona la calculadora de IMC asiático y qué mide?",
-          "answer": "Esta calculadora evalúa tus datos personales utilizando ecuaciones validadas. Proporciona una estimación educativa para ayudarte a comprender tu estado de salud y referencias estándar."
+          "answer": "Calcula tu IMC estándar (kg/m²) y lo interpreta con los umbrales revisados de la OMS para Asia-Pacífico (WPRO), donde el sobrepeso comienza en 23.0 kg/m² y la obesidad en 27.5 kg/m², reflejando el mayor riesgo metabólico a menor peso."
         },
         {
           "question": "¿Cuál es el IMC normal para los adultos asiáticos?",
@@ -2438,7 +2442,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "faqs": [
         {
           "question": "Comment fonctionne le calculateur d'IMC asiatique et que mesure-t-il ?",
-          "answer": "Ce calculateur évalue vos données personnelles à l'aide d'équations validées. Il fournit une estimation éducative pour vous aider à comprendre vos métriques et références standards."
+          "answer": "Il calcule votre IMC (kg/m²) puis applique les seuils révisés de l'OMS pour la région Asie-Pacifique (WPRO), fixant le surpoids dès 23,0 kg/m² et l'obésité à 27,5 kg/m² afin de mieux repérer le risque métabolique précoce."
         },
         {
           "question": "Quel est l'IMC normal pour les adultes asiatiques ?",
@@ -2678,8 +2682,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "El BMR es el gasto en reposo (0% actividad). El TDEE es el gasto calórico total diario incluyendo ejercicio y movimiento."
         },
         {
-          "question": "¿Cómo calcular el BMR en kg y cm en línea?",
-          "answer": "Introduce tu peso en kilogramos (kg) y tu altura en centímetros (cm) junto con tu edad y género en nuestra calculadora para obtener tu estimación instantánea de gasto calórico en reposo."
+          "question": "¿Cuál es la diferencia entre las fórmulas de Mifflin-St Jeor y Katch-McArdle?",
+          "answer": "Mifflin-St Jeor calcula el BMR usando peso total, estatura, edad y sexo, por lo que funciona bien para la población general. Katch-McArdle parte directamente de la masa corporal magra (LBM), ofreciendo una estimación más ajustada para personas muy musculosas o con bajo porcentaje de grasa."
         }
       ]
     },
@@ -2722,8 +2726,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Le BMR représente la dépense au repos complet. Le TDEE inclut l'activité physique et l'exercice quotidien."
         },
         {
-          "question": "Comment calculer le BMR en ligne en kg et en cm ?",
-          "answer": "Saisissez votre poids en kilogrammes (kg) et votre taille en centimètres (cm) ainsi que votre âge et votre sexe dans notre calculateur pour obtenir une estimation instantanée de votre dépense énergétique au repos."
+          "question": "Pourquoi le métabolisme de base (BMR) diminue-t-il avec l'âge ?",
+          "answer": "Le métabolisme de base baisse progressivement au fil des décennies principalement en raison de la perte graduelle de masse musculaire active (sarcopénie). Le maintien d'une activité de renforcement musculaire et d'un apport protéique adapté aide à préserver cette dépense de repos."
         },
         {
           "question": "Quelle est la différence entre la formule Mifflin-St Jeor et Katch-McArdle ?",
@@ -2770,8 +2774,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Der BMR misst den Ruheumsatz (0% Aktivität). Der TDEE berechnet den Gesamtkalorienbedarf inklusive Bewegung und Sport."
         },
         {
-          "question": "Wie berechnet man den BMR online in kg und cm?",
-          "answer": "Geben Sie Ihr Gewicht in Kilogramm (kg) und Ihre Größe in Zentimetern (cm) zusammen mit Alter und Geschlecht in unseren Online-BMR-Rechner ein, um Ihren geschätzten Ruhekalorienverbrauch sofort zu erhalten."
+          "question": "Warum sinkt der Grundumsatz (BMR) mit zunehmendem Alter?",
+          "answer": "Mit den Lebensjahren nimmt die stoffwechselaktive Muskelmasse typischerweise langsam ab, wodurch auch der tägliche Ruheumsatz sinkt. Regelmäßiges Krafttraining und ausreichende Proteinzufuhr helfen, Muskelgewebe und Grundumsatz stabiler zu halten."
         },
         {
           "question": "Was ist der Unterschied zwischen der Mifflin-St Jeor und Katch-McArdle Formel?",
@@ -2814,12 +2818,12 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "BMR은 0% 활동 시의 휴식 대사량이며, TDEE는 일상 활동과 운동을 포함한 총 일일 에너지 소비량입니다."
         },
         {
-          "question": "BMR 기초대사량 계산기의 원리와 측정 항목은 무엇인가요?",
-          "answer": "본 계산기는 검증된 공식을 사용하여 개인별 신체 지수를 산출합니다. 성인 표준 참조 범위를 바탕으로 교육적 분석 결과를 제공합니다."
+          "question": "Mifflin-St Jeor 공식은 성별에 따라 BMR을 어떻게 계산하나요?",
+          "answer": "남성은 (10×체중 kg) + (6.25×신장 cm) − (5×만 나이) + 5로, 여성은 동일한 항에서 마지막 상수만 −161로 계산하여 성별에 따른 평균 제지방량 차이를 반영합니다."
         },
         {
-          "question": "온라인으로 신장(cm)과 체중(kg)을 통해 BMR을 계산하는 방법은?",
-          "answer": "온라인 BMR 계산기에 신장(cm), 체중(kg), 연령, 성별을 입력하면 미플린-스토어 공식을 통해 즉시 기초대사량이 산출됩니다."
+          "question": "나이가 들수록 기초대사량(BMR)이 서서히 감소하는 이유는 무엇인가요?",
+          "answer": "연령이 증가하면 대사 활동을 담당하는 골격근량이 점진적으로 줄어드는 경향이 있어 휴식 시 소모되는 칼로리도 감소합니다. 꾸준한 근력 운동과 충분한 단백질 섭취는 근육 조직을 유지하여 대사율 저하를 완화하는 데 도움이 됩니다."
         },
         {
           "question": "Mifflin-St Jeor 공식과 Katch-McArdle 공식의 차이는 무엇인가요?",
@@ -2984,8 +2988,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "El BMR es el gasto energético en reposo. El TDEE engloba el BMR más la energía quemada durante el movimiento diario y el ejercicio."
         },
         {
-          "question": "¿Cuántas calorías debo consumir al día para perder peso usando el TDEE?",
-          "answer": "Un déficit calórico moderado por debajo del TDEE estimado se emplea con frecuencia para la pérdida de peso, variando la cantidad según cada persona."
+          "question": "¿Por qué el gasto energético diario varía entre personas del mismo peso?",
+          "answer": "Dos adultos con el mismo peso pueden tener un TDEE muy distinto según su proporción de masa muscular, su movimiento diario no deportivo (NEAT, como caminar o trabajar de pie) y su volumen de ejercicio semanal."
         },
         {
           "question": "¿Con qué frecuencia debo recalcular mis calorías de mantenimiento y el TDEE?",
@@ -3042,8 +3046,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Saisissez votre âge, sexe, poids en kg et taille en cm. Votre BMR est d'abord calculé via la formule Mifflin-St Jeor, puis multiplié par votre facteur d'activité. Un déficit modéré par rapport au TDEE est couramment utilisé pour planifier une perte de poids."
         },
         {
-          "question": "Combien de calories dois-je consommer par jour pour perdre du poids avec le TDEE ?",
-          "answer": "Un déficit calorique modéré par rapport au TDEE estimé est couramment utilisé pour la gestion du poids, l'ajustement optimal dépendant de chaque profil."
+          "question": "Pourquoi deux personnes de même poids peuvent-elles avoir un TDEE différent ?",
+          "answer": "À poids identique, la dépense énergétique quotidienne varie selon la masse musculaire, l'activité professionnelle ou quotidienne hors sport (NEAT : marche, posture, gestes du quotidien) et la fréquence des entraînements."
         },
         {
           "question": "À quelle fréquence dois-je recalculer mes calories de maintien et mon TDEE ?",
@@ -3100,8 +3104,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Geben Sie Alter, Geschlecht, Gewicht in kg und Größe in cm ein. Zuerst wird Ihr BMR mit der Mifflin-St Jeor-Formel ermittelt und dann mit Ihrem Aktivitätsfaktor multipliziert. Ein moderates Defizit unterhalb des geschätzten TDEE dient häufig der Gewichtsplanung."
         },
         {
-          "question": "Wie viele Kalorien sollte ich täglich zur Gewichtsabnahme anhand des TDEE zu mir nehmen?",
-          "answer": "Ein moderates Kaloriendefizit unter dem geschätzten TDEE wird üblicherweise zur Gewichtsreduktion eingesetzt; die passende Anpassung hängt vom Einzelfall ab."
+          "question": "Warum unterscheidet sich der tägliche Kalorienbedarf bei gleichem Körpergewicht?",
+          "answer": "Zwei Menschen mit identischem Gewicht verbrauchen oft unterschiedlich viel Energie, da Muskelanteil, Alltagsbewegung außerhalb des Sports (NEAT, etwa Gehen oder Stehen im Beruf) sowie Trainingshäufigkeit stark variieren."
         },
         {
           "question": "Wie oft sollte ich meine Erhaltungskalorien und den TDEE neu berechnen?",
@@ -3154,12 +3158,12 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "BMR은 완전히 휴식할 때의 대사량이며, TDEE는 BMR에 일상 활동 및 운동으로 소비되는 칼로리를 더한 값입니다."
         },
         {
-          "question": "TDEE 일일 총 에너지 계산기의 원리와 측정 항목은 무엇인가요?",
-          "answer": "본 계산기는 검증된 공식을 사용하여 개인별 신체 지수를 산출합니다. 성인 표준 참조 범위를 바탕으로 교육적 분석 결과를 제공합니다."
+          "question": "TDEE 계산에서 활동 계수(PAL) 1.2 ~ 1.725는 어떤 의미를 갖나요?",
+          "answer": "좌식 생활(1.2)부터 주 1~3회 가벼운 운동(1.375), 주 3~5회 보통 운동(1.55), 주 6~7회 고강도 활동(1.725)까지 일상 움직임과 운동량이 기초대사량에 곱해져 전체 하루 소비 에너지를 추정합니다."
         },
         {
-          "question": "TDEE를 기준으로 체중 감량을 위해 하루에 몇 칼로리를 섭취해야 하나요?",
-          "answer": "일반적으로 체중 감량을 위해 추정된 TDEE보다 낮은 칼로리 결손을 계획하지만, 개인의 건강 상태와 목표에 따라 달라집니다."
+          "question": "체중이 같아도 사람마다 일일 에너지 소비량(TDEE)이 다른 이유는 무엇인가요?",
+          "answer": "같은 체중이라도 근육량 비율, 직업적 신체 활동, 평상시 비운동성 활동 열발생(NEAT: 걷기·서 있기 등)과 주간 운동 강도에 따라 하루 총 소비 칼로리가 크게 달라집니다."
         },
         {
           "question": "유지 칼로리와 TDEE는 얼마나 자주 재계산해야 하나요?",
@@ -3330,8 +3334,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Consumir tu nivel estimado de calorías de mantenimiento mantiene neutro tu balance energético total, por lo que el peso corporal tiende a permanecer estable en el tiempo."
         },
         {
-          "question": "¿Cómo utilizo las calorías de mantenimiento para planificar la pérdida de peso?",
-          "answer": "Un déficit calórico moderado por debajo de las calorías de mantenimiento estimadas se utiliza habitualmente para la pérdida de peso, aunque el ajuste adecuado varía según cada persona."
+          "question": "¿En qué se diferencian las calorías de mantenimiento de la Tasa Metabólica Basal (BMR)?",
+          "answer": "La BMR refleja solo la energía mínima que necesitan tus órganos en reposo absoluto en cama; las calorías de mantenimiento suman además la digestión de los alimentos, los pasos diarios, tu actividad laboral y el ejercicio para mantener estable el peso."
         },
         {
           "question": "¿Es precisa la calculadora de calorías de mantenimiento para hombres y mujeres de todas las edades?",
@@ -3388,8 +3392,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Consommer vos calories de maintien permet de conserver un bilan énergétique neutre, maintenant ainsi un poids corporel relativement stable au fil du temps."
         },
         {
-          "question": "Comment utiliser les calories de maintien pour calculer un déficit de perte de poids ?",
-          "answer": "Un déficit calorique modéré par rapport aux calories de maintien estimées est généralement utilisé pour la perte de poids, l'ajustement optimal variant selon chaque individu."
+          "question": "Quelle est la différence entre les calories de maintien et le métabolisme de base (BMR) ?",
+          "answer": "Le BMR couvre uniquement les fonctions vitales au repos complet, alors que les calories de maintien ajoutent l'énergie liée à la digestion, aux déplacements quotidiens, au travail et au sport afin de garder un poids constant."
         },
         {
           "question": "Le calculateur de calories de maintien est-il fiable pour les hommes et les femmes de tous âges ?",
@@ -3446,8 +3450,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Wenn Sie täglich Ihre geschätzten Erhaltungskalorien aufnehmen, bleibt Ihre Energiebilanz ausgeglichen und Ihr Körpergewicht im Zeitverlauf weitgehend konstant."
         },
         {
-          "question": "Wie nutze ich meine Erhaltungskalorien zur Planung einer Gewichtsabnahme?",
-          "answer": "Ein moderates Kaloriendefizit unterhalb der Erhaltungskalorien wird häufig zur Gewichtsreduktion genutzt, wobei die ideale Anpassung individuell variiert."
+          "question": "Wie unterscheiden sich Erhaltungskalorien vom Grundumsatz (BMR)?",
+          "answer": "Der Grundumsatz deckt nur den Energiebedarf der Organe bei völliger Ruhe ab. Erhaltungskalorien beziehen zusätzlich die Verdauungsenergie, Alltagswege, berufliche Aktivität und Sport mit ein, sodass das Körpergewicht stabil bleibt."
         },
         {
           "question": "Ist ein Erhaltungskalorien-Rechner für Männer und Frauen jeden Alters verlässlich?",
@@ -3504,8 +3508,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "추정된 유지 칼로리 수준으로 식단을 유지하면 총 에너지 균형이 중립을 이루어 체중이 장기적으로 일정하게 유지됩니다."
         },
         {
-          "question": "체중 감량을 위해 유지 칼로리를 어떻게 활용해야 하나요?",
-          "answer": "체중 감량 계획에서는 유지 칼로리보다 적은 칼로리 결손을 설정하는 방식이 널리 활용되며, 개인의 건강 상태에 따라 조절할 수 있습니다."
+          "question": "체중 유지 칼로리는 기초대사량(BMR)과 어떻게 다른가요?",
+          "answer": "기초대사량(BMR)은 완전한 휴식 상태에서 생명 유지에 필요한 최소 에너지만을 뜻하며, 유지 칼로리는 여기에 음식 소화 열량, 일상 보행·업무 활동 및 운동 소모량을 모두 더해 현재 체중이 변하지 않는 균형 열량을 의미합니다."
         },
         {
           "question": "유지 칼로리 계산기는 모든 연령의 성인 남녀에게 적합한가요?",
@@ -3977,7 +3981,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "faqs": [
         {
           "question": "¿Cómo funciona la calculadora de masa corporal magra y qué mide?",
-          "answer": "Esta calculadora evalúa tus datos personales utilizando ecuaciones validadas. Proporciona una estimación educativa para ayudarte a comprender tu estado de salud y referencias estándar."
+          "answer": "Estima el peso de tus músculos, huesos, órganos y agua corporal —restando la masa grasa estimada— mediante la ecuación antropométrica de Boer (y en comparación con James y Hume) a partir de tu peso, estatura y sexo."
         },
         {
           "question": "¿Por qué es útil la masa corporal magra (LBM) para evaluar la composición corporal?",
@@ -4008,7 +4012,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "faqs": [
         {
           "question": "Comment fonctionne le calculateur de masse corporelle maigre et que mesure-t-il ?",
-          "answer": "Ce calculateur évalue vos données personnelles à l'aide d'équations validées. Il fournit une estimation éducative pour vous aider à comprendre vos métriques et références standards."
+          "answer": "Il estime le poids des muscles, des os, des organes et de l'eau corporelle — hors tissu adipeux — à l'aide de l'équation de Boer (complétée par James et Hume) selon votre taille, votre poids et votre sexe biologique."
         },
         {
           "question": "Pourquoi la masse corporelle maigre (LBM) est-elle utile pour le suivi corporel ?",
@@ -4112,7 +4116,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "ideal-weight-calculator": {
     "en": {
       "eyebrow": "Ideal Body Weight Reference",
-      "title": "Ideal Body Weight Calculator – Devine, Robinson & Hamwi (IBW)",
+      "title": "Ideal Body Weight Calculator – Devine, Robinson & Hamwi IBW",
+      "metaDescription": "Estimate ideal body weight (IBW) for men and women using Devine, Robinson, Miller, and Hamwi formulas alongside your WHO healthy BMI weight range.",
       "intro": "Find your ideal body weight with our free calculator. It estimates healthy weight ranges based on your height and gender profile. Compare four classic formulas: Devine, Robinson, Miller, and Hamwi. View your target weight and WHO healthy range in seconds.",
       "formulaTitle": "Standard IBW Formulas (Devine, Robinson, Miller & Hamwi)",
       "formulaDesc": "Each formula calculates a healthy baseline starting at 5 feet tall. These numbers are reference guides, not strict rules. Frame size, muscle mass, and bone density all shape your healthy weight.",
@@ -6016,7 +6021,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   "body-surface-area-calculator": {
     "en": {
       "eyebrow": "Body Surface Area Reference",
-      "title": "Body Surface Area Calculator – Mosteller & Du Bois BSA",
+      "title": "Body Surface Area Calculator – Mosteller & Du Bois (m²)",
+      "metaDescription": "Calculate Body Surface Area (BSA) in square meters (m²) from height and weight using the Mosteller formula, compared with Du Bois clinical averages.",
       "intro": "Body surface area estimates your total skin surface from your height and weight. Doctors and researchers use this number to study metabolism and organ size. Our free tool calculates your surface area in seconds.",
       "formulaTitle": "Mosteller & Du Bois BSA Equations",
       "formulaDesc": "Mosteller BSA (m²) = √ [ Height (cm) × Weight (kg) / 3600 ]. Du Bois BSA (m²) = 0.007184 × Height^0.725 × Weight^0.425. Both formulas estimate your total body surface in square meters.",
@@ -7132,7 +7138,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
     },
     "ko": {
       "eyebrow": "근력 트레이닝 운동과학",
-      "title": "1RM 계산기 – 1회 최대 중량 (벤치프레스, 스쿼트, 데드리프트)",
+      "title": "1RM 계산기 – 1회 최대 중량 및 근력 훈련 부하율 계산 | Real BMI",
+      "metaDescription": "Epley, Brzycki, Lander 공식으로 벤치프레스·스쿼트·데드리프트 1회 최대 중량(1RM)을 안전하게 추정하고 75%·85%·90% 훈련 부하율과 반복 횟수별 중량을 바로 계산하세요.",
       "intro": "위험한 1회 최대 중량 시도 없이, 검증된 Epley, Brzycki, Lander 공식을 통해 안전하게 1RM을 산출하고 10단계 훈련 부하 비율(%) 표를 확인하세요.",
       "formulaTitle": "검증된 1RM 최대 근력 산출 공식: Epley, Brzycki 및 Lander",
       "formulaDesc": "하위최대(Submaximal) 반복 기반 1RM 산출 방정식:\\n• Epley 공식 (1985): 1RM = 중량 × (1 + 반복 ÷ 30)\\n• Brzycki 공식 (1993): 1RM = 중량 × [36 ÷ (37 - 반복)]\\n• Lander 공식 (1985): 1RM = (100 × 중량) ÷ (101.3 - 2.67123 × 반복)\\n관절 및 인대 부상 위험을 최소화하면서 95% 이상의 정확도로 최고 근력을 예측합니다.",
