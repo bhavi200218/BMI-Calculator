@@ -223,12 +223,12 @@ const l = labels[lang] || labels.en;
 
       <!-- Gender Selector -->
       <div class="space-y-2">
-        <label class="text-xs font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{l.gender}</label>
-        <div class="grid grid-cols-2 gap-2">
-          <button id="btnGenderMale3D" class="min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--accent)] bg-[var(--accent)] text-white shadow-md transition-all cursor-pointer">
+        <span id="genderGroupLabel3D" class="block text-xs font-display font-bold uppercase tracking-wider text-[var(--muted-foreground)]">{l.gender}</span>
+        <div class="grid grid-cols-2 gap-2" role="group" aria-labelledby="genderGroupLabel3D">
+          <button type="button" id="btnGenderMale3D" aria-pressed="true" class="min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--accent)] bg-[var(--accent)] text-white shadow-md transition-all cursor-pointer">
             {l.male}
           </button>
-          <button id="btnGenderFemale3D" class="min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer">
+          <button type="button" id="btnGenderFemale3D" aria-pressed="false" class="min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer">
             {l.female}
           </button>
         </div>
@@ -237,19 +237,19 @@ const l = labels[lang] || labels.en;
       <!-- Height Slider -->
       <div class="space-y-2">
         <div class="flex justify-between items-center text-xs font-display font-bold uppercase">
-          <span class="text-[var(--muted-foreground)]">{l.height}</span>
+          <label for="sliderHeight3D" class="text-[var(--muted-foreground)]">{l.height}</label>
           <span id="valHeight3D" class="text-[var(--accent)] font-mono text-sm">175 cm</span>
         </div>
-        <input type="range" id="sliderHeight3D" min="120" max="220" value="175" class="w-full accent-[var(--accent)] cursor-pointer" />
+        <input type="range" id="sliderHeight3D" min="120" max="220" value="175" aria-valuetext="175 cm" class="w-full accent-[var(--accent)] cursor-pointer" />
       </div>
 
       <!-- Weight Slider -->
       <div class="space-y-2">
         <div class="flex justify-between items-center text-xs font-display font-bold uppercase">
-          <span class="text-[var(--muted-foreground)]">{l.weight}</span>
+          <label for="sliderWeight3D" class="text-[var(--muted-foreground)]">{l.weight}</label>
           <span id="valWeight3D" class="text-[var(--accent)] font-mono text-sm">70 kg</span>
         </div>
-        <input type="range" id="sliderWeight3D" min="30" max="180" value="70" class="w-full accent-[var(--accent)] cursor-pointer" />
+        <input type="range" id="sliderWeight3D" min="30" max="180" value="70" aria-valuetext="70 kg" class="w-full accent-[var(--accent)] cursor-pointer" />
       </div>
 
       <!-- 3D Volume Ratio Indicator -->
@@ -572,6 +572,7 @@ const l = labels[lang] || labels.en;
   if (sliderH) {
     sliderH.addEventListener('input', (e) => {
       heightCm = parseFloat(e.target.value);
+      sliderH.setAttribute('aria-valuetext', `${Math.round(heightCm)} cm`);
     });
     sliderH.addEventListener('change', triggerAutoScrollUpToStudio);
     sliderH.addEventListener('touchend', triggerAutoScrollUpToStudio);
@@ -581,6 +582,7 @@ const l = labels[lang] || labels.en;
   if (sliderW) {
     sliderW.addEventListener('input', (e) => {
       weightKg = parseFloat(e.target.value);
+      sliderW.setAttribute('aria-valuetext', `${Math.round(weightKg)} kg`);
     });
     sliderW.addEventListener('change', triggerAutoScrollUpToStudio);
     sliderW.addEventListener('touchend', triggerAutoScrollUpToStudio);
@@ -590,15 +592,19 @@ const l = labels[lang] || labels.en;
   if (btnMale && btnFemale) {
     btnMale.addEventListener('click', () => {
       gender = 'male';
-      btnMale.className = 'py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[#00a3ff] bg-[#00a3ff] text-white shadow-md transition-all cursor-pointer';
-      btnFemale.className = 'py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer';
+      btnMale.setAttribute('aria-pressed', 'true');
+      btnFemale.setAttribute('aria-pressed', 'false');
+      btnMale.className = 'min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[#00a3ff] bg-[#00a3ff] text-white shadow-md transition-all cursor-pointer';
+      btnFemale.className = 'min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer';
       triggerAutoScrollUpToStudio();
     });
 
     btnFemale.addEventListener('click', () => {
       gender = 'female';
-      btnFemale.className = 'py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[#ff3399] bg-[#ff3399] text-white shadow-md transition-all cursor-pointer';
-      btnMale.className = 'py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer';
+      btnFemale.setAttribute('aria-pressed', 'true');
+      btnMale.setAttribute('aria-pressed', 'false');
+      btnFemale.className = 'min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[#ff3399] bg-[#ff3399] text-white shadow-md transition-all cursor-pointer';
+      btnMale.className = 'min-h-[48px] py-2.5 rounded-xl font-display font-bold text-xs uppercase tracking-wider border border-[var(--border)] bg-[var(--muted)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-all cursor-pointer';
       triggerAutoScrollUpToStudio();
     });
   }
@@ -668,7 +674,10 @@ const l = labels[lang] || labels.en;
       const hVal = parseFloat(heightEl.value);
       if (!isNaN(hVal) && hVal > 0) {
         heightCm = hVal;
-        if (sliderH) sliderH.value = heightCm;
+        if (sliderH) {
+          sliderH.value = heightCm;
+          sliderH.setAttribute('aria-valuetext', `${Math.round(heightCm)} cm`);
+        }
       }
     }
 
@@ -678,7 +687,10 @@ const l = labels[lang] || labels.en;
       const wVal = parseFloat(weightEl.value);
       if (!isNaN(wVal) && wVal > 0) {
         weightKg = wVal;
-        if (sliderW) sliderW.value = weightKg;
+        if (sliderW) {
+          sliderW.value = weightKg;
+          sliderW.setAttribute('aria-valuetext', `${Math.round(weightKg)} kg`);
+        }
       }
     }
 

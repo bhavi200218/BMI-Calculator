@@ -1873,56 +1873,77 @@ export const guidelinesAndStrategiesArticles: Record<string, BlogArticleData> = 
     },
     "contentHtml": {
       "en": `
-      <h2>The Biology of Age-Related Muscle Loss (Sarcopenia)</h2>
-      <p>Beginning around age 30, sedentary adults lose approximately <strong>3% to 8% of their skeletal muscle mass per decade</strong>, a degenerative process known as <strong>sarcopenia</strong>. After age 60, this rate of atrophy accelerates dramatically, accompanied by preferential denervation of high-force Type II (fast-twitch) motor units. Sarcopenia is not merely a cosmetic change; muscle tissue is the primary metabolic reservoir for glucose clearance, amino acid storage, and biomechanical fall prevention.</p>
+      <h2>Why Protecting Skeletal Muscle Matters With Age</h2>
+      <p>Starting in mid-adulthood, inactive adults gradually lose skeletal muscle mass and muscular power—a progressive loss of muscle strength, mass, and physical function termed <strong>sarcopenia</strong>. Far from being purely cosmetic, skeletal muscle serves as the body's largest site for insulin-mediated blood sugar clearance, amino acid reserves during illness, and fall prevention on stairs or uneven pavement.</p>
+      <p>In its revised European consensus (EWGSOP2; Cruz-Jentoft et al., <em>Age Ageing</em> 2019; PMID: 30312372), the working group formally defined sarcopenia as muscle failure and placed <strong>low muscle strength ahead of low muscle mass as the primary clinical screening indicator</strong>. Confirmed low muscle quantity/quality verifies the diagnosis, while slow physical performance marks severe functional decline.</p>
 
-      <h2>Anabolic Resistance: Why Older Adults Need More Protein</h2>
-      <p>A crucial physiological phenomenon discovered by geriatric researchers is <strong>anabolic resistance</strong>. In younger adults, consuming 20 grams of high-quality protein containing approximately 2 grams of the essential branched-chain amino acid L-leucine fully saturates the mTORC1 signaling cascade to maximize muscle protein synthesis. In adults aged 65 and older, however, blunted intracellular phosphorylation requires a <strong>higher per-meal leucine threshold (at least 3.0 to 3.5 grams of leucine, or ~35 to 40 grams of whole protein per meal)</strong> to trigger equivalent myofibrillar growth and repair.</p>
-
-      <h2>Sarcopenia Diagnostic Parameters &amp; Reference Thresholds</h2>
+      <h2>EWGSOP2 Sarcopenia Screening &amp; Confirmation Thresholds</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Assessment Metric</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men Standard / Cutoff</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women Standard / Cutoff</th>
-              <th class="p-3 border border-[#e6e6e6]">Functional Significance</th>
+              <th class="p-3 border border-[#e6e6e6]">Assessment Parameter</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men Cutoff</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women Cutoff</th>
+              <th class="p-3 border border-[#e6e6e6]">EWGSOP2 Role</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Isometric Grip Strength</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">&lt; 27 kg (59 lbs)</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">&lt; 16 kg (35 lbs)</td>
-              <td class="p-3 border border-[#e6e6e6]">Valid surrogate for whole-body muscular force and frailty risk</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Handgrip Strength</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">&lt; 27 kg</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">&lt; 16 kg</td>
+              <td class="p-3 border border-[#e6e6e6]">Primary indicator flagging probable sarcopenia</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Gait Speed (4-Meter Walk)</td>
-              <td class="p-3 border border-[#e6e6e6]" colspan="2">&le; 0.8 m/sec</td>
-              <td class="p-3 border border-[#e6e6e6]">Identifies severe functional mobility limitation and fall vulnerability</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">5-Rep Chair Stand Test</td>
+              <td class="p-3 border border-[#e6e6e6]" colspan="2">&gt; 15 seconds for 5 rises without arm support</td>
+              <td class="p-3 border border-[#e6e6e6]">Practical lower-body strength screen</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Appendicular Lean Mass Index (ALMI)</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Appendicular Skeletal Muscle Mass Index (ASMI)</td>
               <td class="p-3 border border-[#e6e6e6] text-blue-500">&lt; 7.0 kg/m²</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-500">&lt; 5.5 kg/m²</td>
-              <td class="p-3 border border-[#e6e6e6]">DEXA-measured limb skeletal mass relative to stature squared</td>
+              <td class="p-3 border border-[#e6e6e6]">DEXA-based confirmation of low muscle quantity</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">4-Meter Gait Speed</td>
+              <td class="p-3 border border-[#e6e6e6]" colspan="2">&le; 0.8 m/second</td>
+              <td class="p-3 border border-[#e6e6e6]">Identifies severe functional impairment</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Three Pillars of Healthy Muscle Aging</h2>
-      <ol class="space-y-2 my-4 list-decimal pl-5 text-sm text-[var(--muted-foreground)]">
-        <li><strong>Progressive Resistance Training:</strong> Engaging in compound movements (squats, leg presses, rows, overhead presses) twice to three times weekly preserves motor unit innervation.</li>
-        <li><strong>Elevated Daily Protein Target:</strong> Geriatric research guidelines (PROT-AGE study group) recommend <strong>1.2 to 1.6 grams of protein per kilogram of body weight daily</strong> for healthy older adults.</li>
-        <li><strong>Vitamin D &amp; Omega-3 Fatty Acids:</strong> Maintaining serum 25(OH)D levels above 30 ng/mL supports muscular calcium handling, while EPA and DHA downregulate systemic muscle-wasting inflammatory cytokines.</li>
-      </ol>
+      <h2>Why Older Adults Need Higher Daily Protein (PROT-AGE Guidelines)</h2>
+      <p>Aging muscles display blunted sensitivity to small protein meals—a phenomenon known as <strong>anabolic resistance</strong>. While the general adult Recommended Dietary Allowance (RDA) is 0.8 g/kg/day, the international <strong>PROT-AGE Study Group</strong> (Bauer et al., <em>JAMDA</em> 2013; PMID: 23867520) concluded that older adults require higher daily intake to preserve lean mass and physical function:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Healthy older adults (&gt; 65 years):</strong> Aim for <strong>1.0 to 1.2 g protein per kg of body weight daily</strong>.</li>
+        <li><strong>Physically active / strength-training older adults:</strong> Aim for <strong>&ge; 1.2 g/kg/day</strong>, spaced across meals at roughly <strong>25–30 g protein per meal</strong> containing ample essential amino acid leucine (such as dairy, eggs, fish, poultry, soy/tofu, or whey).</li>
+        <li><strong>Acute or chronic illness recovery:</strong> Up to <strong>1.2 to 1.5 g/kg/day</strong> may be warranted under clinician guidance (except in advanced non-dialysis chronic kidney disease, where protein limits must be individualized by a physician).</li>
+      </ul>
+      <p><strong>Worked Example (70 kg Active 68-Year-Old):</strong> At 1.2 g/kg/day, daily protein equals <code>70 &times; 1.2 = <strong>84 g/day</strong></code>—easily met via three ~28 g protein meals (for instance, Greek yogurt with seeds at breakfast, lentil-and-chicken bowl at lunch, and grilled fish at dinner).</p>
+
+      <h2>Why BMI Context Shifts After Age 65</h2>
+      <p>A large meta-analysis of 32 studies covering nearly 198,000 older adults aged 65+ (Winter et al., <em>Am J Clin Nutr</em> 2014; PMID: 24452240) found that being modestly above the conventional 24.9 threshold did not raise all-cause mortality in seniors, whereas BMIs at the lower end of "normal" (20.0–21.9) carried significantly higher mortality risk compared with 23.0–23.9. Preserving functional lean mass—and investigating unintended weight loss below BMI ~23—matters far more in older adulthood than chasing a low scale number.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Is it safe to start resistance training in your 70s or 80s?</h3>
+          <p>Yes, when cleared by your physician and progressed gradually. Two weekly sessions of controlled squats-to-chair, wall/incline push-ups, resistance-band rows, and heel raises improve balance, bone mineral loading, and walking confidence at any age.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Can walking alone prevent age-related muscle loss?</h3>
+          <p>Daily walking protects cardiovascular endurance and overall longevity, but it rarely challenges upper-body musculature or high-threshold fast-twitch leg fibers enough by itself. Combining regular walking with two short resistance sessions per week covers both systems.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Cruz-Jentoft AJ, et al. <em>Sarcopenia: revised European consensus on definition and diagnosis.</em> Age Ageing 2019; 48(1):16-31. PMID: 30312372.</li>
-        <li>Bauer J, et al. <em>Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group.</em> J Am Med Dir Assoc 2013; 14(8):542-559. PMID: 23867520.</li>
+        <li>Cruz-Jentoft AJ, Bahat G, Bauer J, et al. <em>Sarcopenia: revised European consensus on definition and diagnosis.</em> Age Ageing 2019; 48(1):16-31. PMID: 30312372.</li>
+        <li>Bauer J, Biolo G, Cederholm T, et al. <em>Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group.</em> J Am Med Dir Assoc 2013; 14(8):542-559. PMID: 23867520.</li>
+        <li>Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. <em>BMI and all-cause mortality in older adults: a meta-analysis.</em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24452240.</li>
       </ul>
 `,
       "hi": `

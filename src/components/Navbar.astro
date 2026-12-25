@@ -22,11 +22,11 @@ const nav: Record<string, Record<string, string>> = {
 
 const t = nav[lang] || nav.en;
 const currentLangDisplay = langNames[lang] || lang;
-const homeUrl = `/${lang}/`;
-const calcUrl = `/${lang}/#calculators`;
+const homeUrl = lang === 'en' ? '/' : `/${lang}/`;
+const calcUrl = lang === 'en' ? '/#calculators' : `/${lang}/#calculators`;
 const blogUrl = `/${lang}/blog/`;
 const aboutUrl = `/${lang}/about/`;
-const faqUrl = `/${lang}/#faq`;
+const faqUrl = lang === 'en' ? '/#faq-standards' : `/${lang}/#faq-standards`;
 ---
 
 <header role="banner" class="site-header fixed inset-x-2 sm:inset-x-6 lg:inset-x-8 top-4 z-50 max-w-[1600px] mx-auto">
@@ -45,11 +45,11 @@ const faqUrl = `/${lang}/#faq`;
 
     <!-- Desktop Links -->
     <div class="hidden lg:flex items-center gap-3 lg:gap-5">
-      <a href={homeUrl} class="nav-link">{t.home}<span class="sr-only">. </span></a>
-      <a href={calcUrl} class="nav-link">{t.calculators}<span class="sr-only">. </span></a>
-      <a href={blogUrl} class="nav-link">{t.blog}<span class="sr-only">. </span></a>
-      <a href={aboutUrl} class="nav-link">{t.about}<span class="sr-only">. </span></a>
-      <a href={faqUrl} class="nav-link">{t.faq}<span class="sr-only">. </span></a>
+      <a href={homeUrl} class="nav-link">{t.home}</a>
+      <a href={calcUrl} class="nav-link">{t.calculators}</a>
+      <a href={blogUrl} class="nav-link">{t.blog}</a>
+      <a href={aboutUrl} class="nav-link">{t.about}</a>
+      <a href={faqUrl} class="nav-link">{t.faq}</a>
     </div>
 
     <!-- Right Controls -->
@@ -74,7 +74,9 @@ const faqUrl = `/${lang}/#faq`;
             const cleanPath = pathWithoutLang.startsWith('/') ? pathWithoutLang : `/${pathWithoutLang}`;
             
             let targetPath = `/${code}${cleanPath}`.replace(/\/+/g, '/');
-            if (cleanPath.startsWith('/404') || cleanPath.startsWith('/500')) {
+            if (code === 'en' && (cleanPath === '/' || cleanPath === '/404/' || cleanPath === '/404' || cleanPath === '/500/' || cleanPath === '/500')) {
+              targetPath = '/';
+            } else if (cleanPath.startsWith('/404') || cleanPath.startsWith('/500')) {
               targetPath = `/${code}/`;
             } else if (cleanPath.startsWith('/search')) {
               targetPath = '/search/';
@@ -147,19 +149,19 @@ const faqUrl = `/${lang}/#faq`;
       </div>
       
       <a href={homeUrl} class="w-full min-h-[44px] rounded-xl bg-[var(--muted)]/50 px-4 py-2.5 flex items-center justify-start text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:bg-[var(--accent)]/15 hover:text-[var(--accent)] transition-colors">
-        {t.home}<span class="sr-only">. </span>
+        {t.home}
       </a>
       <a href={calcUrl} class="w-full min-h-[44px] rounded-xl bg-[var(--muted)]/50 px-4 py-2.5 flex items-center justify-start text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:bg-[var(--accent)]/15 hover:text-[var(--accent)] transition-colors">
-        {t.calculators}<span class="sr-only">. </span>
+        {t.calculators}
       </a>
       <a href={blogUrl} class="w-full min-h-[44px] rounded-xl bg-[var(--muted)]/50 px-4 py-2.5 flex items-center justify-start text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:bg-[var(--accent)]/15 hover:text-[var(--accent)] transition-colors">
-        {t.blog}<span class="sr-only">. </span>
+        {t.blog}
       </a>
       <a href={aboutUrl} class="w-full min-h-[44px] rounded-xl bg-[var(--muted)]/50 px-4 py-2.5 flex items-center justify-start text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:bg-[var(--accent)]/15 hover:text-[var(--accent)] transition-colors">
-        {t.about}<span class="sr-only">. </span>
+        {t.about}
       </a>
       <a href={faqUrl} class="w-full min-h-[44px] rounded-xl bg-[var(--muted)]/50 px-4 py-2.5 flex items-center justify-start text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:bg-[var(--accent)]/15 hover:text-[var(--accent)] transition-colors">
-        {t.faq}<span class="sr-only">. </span>
+        {t.faq}
       </a>
     </div>
   </nav>

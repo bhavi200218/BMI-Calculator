@@ -31,28 +31,28 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Thermodynamics of Human Metabolism: BMR vs. TDEE</h2>
-      <p>In nutritional science, clinical dietetics, and athletic conditioning, formulating an effective dietary plan requires a rigorous understanding of <strong>Basal Metabolic Rate (BMR)</strong> and <strong>Total Daily Energy Expenditure (TDEE)</strong>. While both terms describe caloric burn, they represent vastly different components of human energetic expenditure. Confusing the two metrics is the primary cause of severe undereating, chronic lethargy, hormonal dysregulation, or frustrated weight loss plateaus.</p>
-      <p>Simply put: <strong>BMR is the absolute minimum energy required to keep your biological cells alive in a state of complete rest</strong>, while <strong>TDEE accounts for every single calorie burned throughout your entire 24-hour day</strong>, including physical movement, digestion, and daily cognitive tasks. Below, we break down the four components of daily energy expenditure, compare the metabolic equations, and provide a clinical blueprint for energy balance.</p>
+      <h2>BMR vs. TDEE: Why Mixing Up the Two Ruins Calorie Plans</h2>
+      <p>People starting a weight-loss or muscle-building diet frequently calculate their <strong>Basal Metabolic Rate (BMR)</strong> and mistake it for their daily calorie budget. Confusing resting survival burn with total daily energy burn is one of the fastest ways to under-eat, lose workout strength, trigger intense rebound hunger, and stall out early.</p>
+      <p>In short: <strong>BMR is what your organs burn at total rest just to keep you alive</strong>, whereas <strong>TDEE (Total Daily Energy Expenditure) is everything you burn across a full 24-hour day</strong> once walking, digestion, standing, and workouts are added on top.</p>
 
-      <h2>The Four Distinct Pillars of Total Daily Energy Expenditure</h2>
-      <p>Total Daily Energy Expenditure is not a monolithic number; it is the mathematical sum of four distinct physiological processes:</p>
+      <h2>The Four Components of Total Daily Energy Expenditure</h2>
+      <p>TDEE is the sum of four biological and behavioral processes, each contributing a different share depending on your routine:</p>
       <div class="my-6 space-y-4">
         <div class="p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)]">
           <h3 class="text-base font-bold text-[#464feb]">1. Basal Metabolic Rate (BMR): ~60% to 70% of TDEE</h3>
-          <p class="text-sm text-[var(--foreground)] mt-1">BMR quantifies the basal caloric cost of sustaining vegetative life over 24 hours in a thermoneutral environment. This fuels cellular ATP production, cardiac myocardial contraction, pulmonary alveolar respiration, and hepatic/renal filtration.</p>
+          <p class="text-sm text-[var(--foreground)] mt-1">BMR measures the minimum energy spent at physical and digestive rest in a comfortable room temperature to sustain heart contractions, breathing, brain ion gradients, liver metabolism, and kidney filtration.</p>
         </div>
         <div class="p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)]">
-          <h3 class="text-base font-bold text-[#464feb]">2. Non-Exercise Activity Thermogenesis (NEAT): ~15% to 20% of TDEE</h3>
-          <p class="text-sm text-[var(--foreground)] mt-1">NEAT encompasses all spontaneous physical movement that is not structured athletic exercise: taking stairs, pacing, typing, household chores, and maintaining posture.</p>
+          <h3 class="text-base font-bold text-[#464feb]">2. Non-Exercise Activity Thermogenesis (NEAT): ~15% to 30% of TDEE</h3>
+          <p class="text-sm text-[var(--foreground)] mt-1">NEAT covers all non-workout physical activity—walking around the house or office, cooking, climbing stairs, posture, and standing. As Levine (2002; PMID: 12468415) documented, NEAT is far more variable between individuals than gym workouts.</p>
         </div>
         <div class="p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)]">
           <h3 class="text-base font-bold text-[#464feb]">3. Thermic Effect of Food (TEF): ~8% to 10% of TDEE</h3>
-          <p class="text-sm text-[var(--foreground)] mt-1">The metabolic cost of digesting macronutrients: protein requires 20–30% of its caloric value to process, carbohydrates 5–10%, and dietary fats 0–3%.</p>
+          <p class="text-sm text-[var(--foreground)] mt-1">Digesting, absorbing, and storing nutrients uses calories: protein requires roughly 20%–30% of its ingested energy to process, carbohydrates roughly 5%–10%, and dietary fats roughly 0%–3%.</p>
         </div>
         <div class="p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)]">
           <h3 class="text-base font-bold text-[#464feb]">4. Exercise Activity Thermogenesis (EAT): ~5% to 15% of TDEE</h3>
-          <p class="text-sm text-[var(--foreground)] mt-1">Calories burned during intentional cardiovascular conditioning, resistance training, or competitive sports.</p>
+          <p class="text-sm text-[var(--foreground)] mt-1">Energy spent during intentional structured training such as lifting weights, running, cycling, or sports.</p>
         </div>
       </div>
 
@@ -61,38 +61,59 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Characteristic</th>
+              <th class="p-3 border border-[#e6e6e6]">Feature</th>
               <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Basal Metabolic Rate (BMR)</th>
               <th class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Total Daily Energy Expenditure (TDEE)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Physiological Scope</td>
-              <td class="p-3 border border-[#e6e6e6]">Cellular survival and autonomic organ function at complete rest</td>
-              <td class="p-3 border border-[#e6e6e6]">Complete 24-hour total energy cost (BMR + NEAT + TEF + EAT)</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">What It Represents</td>
+              <td class="p-3 border border-[#e6e6e6]">Baseline organ and cellular maintenance at total rest</td>
+              <td class="p-3 border border-[#e6e6e6]">Full 24-hour calorie burn (BMR + NEAT + TEF + EAT)</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Typical Adult Range</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono">1,300 – 1,900 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono">1,800 – 3,200 kcal/day</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">What Moves It Most</td>
+              <td class="p-3 border border-[#e6e6e6]">Lean body mass, height, age, biological sex, thyroid status</td>
+              <td class="p-3 border border-[#e6e6e6]">Daily step count, occupation, exercise volume, total body mass</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Role in Calorie Planning</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Floor Threshold: Never consume below BMR long-term</td>
-              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Baseline Anchor: Deficit or surplus is calculated from TDEE</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Reference Floor: avoid long-term intakes below BMR</td>
+              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Planning Anchor: subtract deficits or add surpluses from TDEE</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>The Dangerous Mistake: Eating Below Your BMR</h2>
-      <p>When chronic energy intake falls below basal survival requirements (e.g., a 1,000 kcal crash diet for someone with a 1,500 kcal BMR), the body initiates <strong>adaptive thermogenesis</strong>: thyroid hormone T3 drops, leptin collapses while ghrelin surges, spontaneous NEAT drops by up to 500 kcal/day, and muscle tissue is catabolized to provide glucose.</p>
+      <h2>Worked Comparison: Identical BMR, Nearly 500 kcal Different TDEE</h2>
+      <p>Consider two 32-year-old women who are both <strong>165 cm</strong> tall and weigh <strong>70 kg</strong>. Using the Mifflin-St Jeor formula, both have the exact same BMR of <code>(10 &times; 70) + (6.25 &times; 165) - (5 &times; 32) - 161 = <strong>1,410 kcal/day</strong></code>:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Person A (Sedentary Office Routine):</strong> Drives to work, averages 3,500 daily steps, no structured workouts (PAL 1.20) &rarr; <code>TDEE = 1,410 &times; 1.20 = <strong>1,692 kcal/day</strong></code>.</li>
+        <li><strong>Person B (Active Routine):</strong> Averages 9,500 daily steps and trains three times per week (PAL 1.55) &rarr; <code>TDEE = 1,410 &times; 1.55 = <strong>2,186 kcal/day</strong></code>.</li>
+      </ul>
+      <p>Even with identical heights, weights, ages, and BMRs, Person B burns roughly <strong>494 kcal/day more</strong> than Person A purely through daily movement. Setting Person B's diet at 1,400 kcal (her BMR) creates an unnecessary ~786 kcal deficit, while Person B thrives losing steady fat on 1,750–1,800 kcal/day.</p>
+
+      <h2>Why Eating Below Your BMR Backfires</h2>
+      <p>Chronically eating below your BMR forces aggressive energy conservation: spontaneous daily movement (NEAT) slows down unconsciously, gym recovery deteriorates, hunger signals rise, and skeletal muscle losses make body composition worse rather than leaner (Hall et al., 2011). Always size modest deficits (300–500 kcal) down from TDEE—not from BMR.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">If I am very sedentary, can a healthy deficit still land near BMR?</h3>
+          <p>For smaller or older sedentary adults whose TDEE is only ~1,550–1,650 kcal, subtracting 500 kcal can dip below BMR. In that situation, pairing a smaller dietary cut (250–300 kcal) with 3,000–4,000 extra daily walking steps increases TDEE without starving vital nutrition.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Can I boost my BMR directly with supplements or spicy food?</h3>
+          <p>Stimulants and thermogenic foods raise daily expenditure by a negligible amount (often under 20–50 kcal/day). Building lean skeletal muscle via resistance training and increasing daily NEAT steps make far larger, sustainable differences to total daily burn.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> Am J Clin Nutr 1990; 51(2):241-247. PMID: 2305711.</li>
         <li>Levine JA. <em>Non-exercise activity thermogenesis (NEAT).</em> Best Pract Res Clin Endocrinol Metab 2002; 16(4):679-702. PMID: 12468415.</li>
+        <li>Hall KD, et al. <em>Quantification of the effect of energy imbalance on bodyweight.</em> The Lancet 2011; 378(9793):826-837. PMID: 21872751.</li>
       </ul>
 `,
       "hi": `
@@ -213,64 +234,102 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>Mathematical Framework for Calculating TDEE</h2>
-      <p>Calculating Total Daily Energy Expenditure (TDEE) begins with determining Basal Metabolic Rate using the validated <strong>Mifflin-St Jeor equation</strong>, followed by applying an empirical <strong>Physical Activity Level (PAL) multiplier</strong> established by the Food and Agriculture Organization (FAO) and World Health Organization (WHO):</p>
+      <h2>What TDEE Actually Measures (The 4 Components of Daily Burn)</h2>
+      <p><strong>Total Daily Energy Expenditure (TDEE)</strong> is the total number of calories your body burns over 24 hours across every biological function and movement. Rather than guessing a single calorie number from a fitness watch, nutritionists model TDEE by combining four distinct components:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Basal Metabolic Rate (BMR, ~60%–70%):</strong> Energy required at complete rest to run vital organs (brain, heart, liver, kidneys, breathing, and cell turnover).</li>
+        <li><strong>Non-Exercise Activity Thermogenesis (NEAT, ~15%–30%):</strong> Calories burned through everyday non-gym motion—walking, standing, household chores, stairs, and posture shifts. NEAT varies enormously between a desk worker and a retail/trades worker of the exact same weight.</li>
+        <li><strong>Thermic Effect of Food (TEF, ~10%):</strong> Energy expended digesting, absorbing, and storing nutrients (highest for protein, moderate for carbohydrates, lowest for dietary fat).</li>
+        <li><strong>Exercise Activity Thermogenesis (EAT, ~5%–10% for most adults):</strong> Structured gym workouts, running, cycling, or sports.</li>
+      </ul>
       <div class="my-4 p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)] font-mono text-sm">
         <code>TDEE = Basal Metabolic Rate (BMR) &times; Physical Activity Level (PAL)</code>
       </div>
 
-      <h2>Standard FAO/WHO Physical Activity Level Multipliers</h2>
+      <h2>Choosing the Right Physical Activity Level (PAL) Multiplier</h2>
+      <p>Once resting expenditure is estimated with the <strong>Mifflin-St Jeor equation</strong>, multiplying by an empirical activity factor approximates BMR + TEF + NEAT + EAT together. Overestimating PAL is the most common reason people hit weight-loss plateaus on paper deficits:</p>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Activity Level</th>
+              <th class="p-3 border border-[#e6e6e6]">Activity Tier</th>
               <th class="p-3 border border-[#e6e6e6] font-mono text-blue-500">PAL Multiplier</th>
-              <th class="p-3 border border-[#e6e6e6]">Lifestyle & Activity Description</th>
+              <th class="p-3 border border-[#e6e6e6]">Real-World Daily Routine</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Sedentary</td>
               <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">1.20</td>
-              <td class="p-3 border border-[#e6e6e6]">Desk job, under 5,000 steps/day, zero structured workouts</td>
+              <td class="p-3 border border-[#e6e6e6]">Desk job, driving commute, under ~5,000 steps/day, no formal exercise</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Lightly Active</td>
               <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">1.375</td>
-              <td class="p-3 border border-[#e6e6e6]">Light walking, 5,000–8,000 steps/day, 1–3 light workout sessions/week</td>
+              <td class="p-3 border border-[#e6e6e6]">Mostly seated day plus 5,000–7,500 daily steps or 1–3 light workouts/week</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Moderately Active</td>
               <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">1.55</td>
-              <td class="p-3 border border-[#e6e6e6]">8,000–12,000 steps/day, 3–5 moderate-to-vigorous training sessions/week</td>
+              <td class="p-3 border border-[#e6e6e6]">8,000–11,000 steps/day alongside 3–5 purposeful workouts per week</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Very Active</td>
               <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">1.725</td>
-              <td class="p-3 border border-[#e6e6e6]">Physical occupation or 6–7 intense training sessions weekly</td>
+              <td class="p-3 border border-[#e6e6e6]">On-feet physical job (nursing, hospitality, trades) or 6–7 intense sessions/week</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Extremely Active</td>
               <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">1.90</td>
-              <td class="p-3 border border-[#e6e6e6]">Competitive endurance athletes, double training sessions daily</td>
+              <td class="p-3 border border-[#e6e6e6]">Heavy manual labor combined with daily endurance or double sports practices</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Step-by-Step Calculation Example</h2>
-      <p>Consider a 30-year-old male weighing 80 kg, height 180 cm, who works an office desk job but lifts weights 4 times per week (Moderately Active, PAL = 1.55):</p>
-      <ul>
-        <li><strong>Step 1 (Calculate BMR):</strong> <code>(10 &times; 80) + (6.25 &times; 180) - (5 &times; 30) + 5 = 800 + 1125 - 150 + 5 = 1,780 kcal/day</code></li>
-        <li><strong>Step 2 (Apply PAL):</strong> <code>1,780 &times; 1.55 = 2,759 kcal/day (TDEE)</code></li>
-        <li><strong>Step 3 (Set Calorie Deficit):</strong> For steady fat loss of ~0.5 kg/week, subtract 500 kcal: <code>2,759 - 500 = 2,259 kcal/day</code></li>
+      <h2>Two Worked Step-by-Step Examples</h2>
+      <p><strong>Example 1 (Male, Moderately Active):</strong> A 30-year-old man weighing 80 kg at 180 cm tall works a desk job, averages 9,000 steps daily, and lifts weights four times per week (PAL = 1.55):</p>
+      <ol class="space-y-1.5 my-3">
+        <li><strong>Compute BMR:</strong> <code>(10 &times; 80) + (6.25 &times; 180) - (5 &times; 30) + 5 = 800 + 1,125 - 150 + 5 = <strong>1,780 kcal/day</strong></code></li>
+        <li><strong>Multiply by PAL (1.55):</strong> <code>1,780 &times; 1.55 = <strong>2,759 kcal/day (TDEE)</strong></code></li>
+        <li><strong>Apply Goal Adjustment:</strong> Eating around 2,250–2,350 kcal/day creates a sustainable ~400–500 kcal deficit without tanking workout recovery.</li>
+      </ol>
+      <p><strong>Example 2 (Female, Lightly Active):</strong> A 35-year-old woman weighing 65 kg at 165 cm works at a computer and walks or attends Pilates twice weekly (PAL = 1.375):</p>
+      <ol class="space-y-1.5 my-3">
+        <li><strong>Compute BMR:</strong> <code>(10 &times; 65) + (6.25 &times; 165) - (5 &times; 35) - 161 = 650 + 1,031.25 - 175 - 161 = 1,345.25 &approx; <strong>1,345 kcal/day</strong></code></li>
+        <li><strong>Multiply by PAL (1.375):</strong> Using the unrounded BMR keeps intermediate math exact: <code>1,345.25 &times; 1.375 = 1,849.72 &approx; <strong>1,850 kcal/day (TDEE)</strong></code></li>
+        <li><strong>Apply Goal Adjustment:</strong> A modest 350 kcal deficit lands at <code>1,500 kcal/day</code>—preserving energy and micronutrients instead of dropping recklessly low.</li>
+      </ol>
+
+      <h2>How to Calibrate Your Real TDEE in 2–3 Weeks</h2>
+      <p>Every formula has roughly ±10% individual variance from genetics, fidgeting, and exact body composition. Treat your calculated TDEE as an informed starting baseline, then run a simple 14-day feedback loop:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Log food honestly for 14 days</strong> at your estimated target (weighing calorie-dense oils, nuts, and sauces).</li>
+        <li><strong>Weigh yourself 3–7 mornings per week</strong> after using the restroom and compare the Week 1 average against the Week 2 average (ignoring single-day salt or water spikes).</li>
+        <li><strong>Adjust by 150–200 kcal if needed:</strong> If you wanted maintenance and gained 0.4 kg over 2 weeks after water settles, nudge intake down slightly; if losing faster than intended with fatigue, nudge up.</li>
       </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Should I eat back the calories my smartwatch shows after a workout?</h3>
+          <p>Usually no, if you already chose an active PAL multiplier (1.375, 1.55, or higher). Your PAL factor already builds your workouts into TDEE; adding smartwatch workout calories on top double-counts exercise energy.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Does lifting weights 45 minutes make me "Very Active" (1.725)?</h3>
+          <p>No. Four 45-minute resistance sessions spend roughly 200–350 kcal per session—averaged across seven days, that adds ~140–200 kcal/day. If you sit the other 23 hours of the day, 1.375 or 1.45–1.55 fits much better than 1.725.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Why does TDEE drop after losing 10 kg?</h3>
+          <p>A smaller body requires fewer calories at rest (lower BMR) and burns less moving across a room, plus dieting subtly reduces spontaneous NEAT movement. Re-running TDEE every 5–7 kg lost keeps calorie targets realistic.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure.</em> Am J Clin Nutr 1990; 51(2):241-247.</li>
+        <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> Am J Clin Nutr 1990; 51(2):241-247. PMID: 2305711.</li>
         <li>FAO/WHO/UNU. <em>Human energy requirements: Report of a Joint Expert Consultation.</em> Rome: FAO Food and Nutrition Technical Report Series 2004; 1.</li>
+        <li>Hall KD, et al. <em>Quantification of the effect of energy imbalance on bodyweight.</em> The Lancet 2011; 378(9793):826-837. PMID: 21872751.</li>
       </ul>
 `,
       "hi": `
@@ -382,18 +441,18 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Evolution of Predictive Metabolic Equations</h2>
-      <p>Estimating Resting Energy Expenditure (REE / BMR) is essential for nutrition planning and energy balance. Direct and indirect calorimetry represent the physical laboratory standards, but require expensive metabolic carts. For non-laboratory settings, researchers rely on validated regression formulas:</p>
+      <h2>BMR vs. RMR: Why Resting Calorie Equations Differ</h2>
+      <p><strong>Basal Metabolic Rate (BMR)</strong> technically refers to energy expenditure measured first thing in the morning in a dark, thermoneutral room after an overnight 12-hour fast, whereas <strong>Resting Metabolic Rate (RMR)</strong> is measured in a wakeful, rested state without strict overnight inpatient conditions (and typically reads roughly 5%–10% higher than strict BMR). Because indirect calorimetry metabolic carts are mainly confined to labs and hospitals, nutrition planning relies on predictive equations built from height, weight, age, and biological sex—or lean body mass.</p>
 
-      <h2>The Major BMR Predictive Equations Compared</h2>
+      <h2>Mifflin-St Jeor, Harris-Benedict &amp; Katch-McArdle Compared</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
               <th class="p-3 border border-[#e6e6e6]">Equation</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men Formula</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women Formula</th>
-              <th class="p-3 border border-[#e6e6e6]">Research Validation</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men (W kg, H cm, A yrs)</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women (W kg, H cm, A yrs)</th>
+              <th class="p-3 border border-[#e6e6e6]">Key Research Context</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6] font-mono text-xs">
@@ -401,31 +460,63 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
               <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-[#464feb]">Mifflin-St Jeor (1990)</td>
               <td class="p-3 border border-[#e6e6e6] text-blue-500">10 &times; W + 6.25 &times; H - 5 &times; A + 5</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-500">10 &times; W + 6.25 &times; H - 5 &times; A - 161</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-bold text-emerald-600">Gold Standard (ADA recommended, &plusmn;10% accuracy for 82% of adults)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Developed on 498 healthy adults; most consistent accuracy in Frankenfield 2005 systematic review</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Harris-Benedict (Revised 1984)</td>
               <td class="p-3 border border-[#e6e6e6] text-blue-500">88.362 + 13.397W + 4.799H - 5.677A</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-500">447.593 + 9.247W + 3.098H - 4.330A</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Historically common; overestimates BMR by ~5% in modern sedentary populations</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Roza &amp; Shizgal re-evaluation of 1918 equation; often predicts ~4%–5% higher than Mifflin-St Jeor</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-[#464feb]">Katch-McArdle (1977)</td>
-              <td class="p-3 border border-[#e6e6e6] colspan-2 text-[#464feb]">370 + 21.6 &times; Lean Body Mass (kg)</td>
-              <td class="p-3 border border-[#e6e6e6] text-[#464feb]">370 + 21.6 &times; Lean Body Mass (kg)</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Best for muscular athletes where body fat % is precisely known</td>
+              <td class="p-3 border border-[#e6e6e6] text-[#464feb]" colspan="2">370 + 21.6 &times; Lean Body Mass (kg)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Sex-neutral; ideal for muscular athletes whose body fat % is reliably known</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Why Mifflin-St Jeor is the Universal Modern Standard</h2>
-      <p>A comprehensive systematic review by the <strong>Academy of Nutrition and Dietetics (ADA)</strong> evaluated all published predictive equations against indirect calorimetry. The panel concluded that the <strong>Mifflin-St Jeor formula is the most reliable equation</strong>, yielding the narrowest error range across both normal-weight and obese individuals.</p>
+      <h2>Worked Calculation Side-by-Side</h2>
+      <p>Let us run the exact math for two realistic adult profiles to see how closely the formulas agree—and where they separate:</p>
+      <ul class="space-y-2 my-3">
+        <li><strong>Profile A (Man, 80 kg, 180 cm, Age 30):</strong>
+          Mifflin-St Jeor = <code>(10 &times; 80) + (6.25 &times; 180) - (5 &times; 30) + 5 = <strong>1,780 kcal/day</strong></code>.
+          Revised Harris-Benedict = <code>88.362 + (13.397 &times; 80) + (4.799 &times; 180) - (5.677 &times; 30) = <strong>1,854 kcal/day</strong></code> (74 kcal higher).</li>
+        <li><strong>Profile B (Woman, 65 kg, 165 cm, Age 35, 26% body fat / 48.1 kg LBM):</strong>
+          Mifflin-St Jeor = <code>(10 &times; 65) + (6.25 &times; 165) - (5 &times; 35) - 161 = <strong>1,345 kcal/day</strong></code>.
+          Revised Harris-Benedict = <code><strong>1,408 kcal/day</strong></code>.
+          Katch-McArdle = <code>370 + (21.6 &times; 48.1) = <strong>1,409 kcal/day</strong></code>.</li>
+      </ul>
+
+      <h2>What the Frankenfield (2005) Systematic Review Found</h2>
+      <p>In a widely cited systematic review published in the <em>Journal of the American Dietetic Association</em> (PMID: 15883556), Frankenfield, Roth-Yousey, and Compher compared Harris-Benedict, Mifflin-St Jeor, Owen, and WHO/FAO/UNU equations against measured indirect calorimetry across healthy non-obese and obese adults. They concluded that <strong>Mifflin-St Jeor was the most reliable equation</strong>, predicting resting metabolic rate within &plusmn;10% of measured lab values for more individuals and displaying the narrowest error range across both normal-weight and obese groups.</p>
+      <p>Importantly, the authors also documented clear limitations: older adults and several U.S. ethnic minority groups were underrepresented in validation cohorts, meaning every formula remains an educational estimate rather than an exact individual metabolic readout.</p>
+
+      <h2>Which Formula Should You Choose?</h2>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Choose Mifflin-St Jeor</strong> as your default if you do not have an accurate body-fat measurement or fall in typical population ranges.</li>
+        <li><strong>Choose Katch-McArdle</strong> if you are very lean or carry unusually high muscle mass (from DEXA or careful calipers/U.S. Navy tape), because weight-based formulas underestimate active lean tissue in muscular athletes and overestimate resting burn in individuals with high body fat.</li>
+        <li><strong>Remember BMR is not your calorie goal:</strong> Never eat at or below your resting BMR blindly; multiply BMR by your activity level (PAL) first to get TDEE before setting a deficit or surplus.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Why does age reduce predicted BMR in every equation?</h3>
+          <p>Both Mifflin-St Jeor (-5 kcal per year) and Harris-Benedict (-4.3 to -5.7 kcal per year) reflect the gradual loss of metabolically active organ and skeletal muscle mass typically seen across adulthood—though regular resistance training helps blunt that decline.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">How large is the real-world difference between Mifflin-St Jeor and Harris-Benedict?</h3>
+          <p>For most adults, Revised Harris-Benedict estimates roughly 60–100 kcal higher per day (~4%–5%). Over 6 months, a 100 kcal overestimate can stall a mild diet unless you monitor real scale trends over 2–3 weeks and adjust.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure.</em> Am J Clin Nutr 1990; 51(2):241-247. PMID: 2305711.</li>
-        <li>Frankenfield D, Roth-Yousey L, Compher C. <em>Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults.</em> J Am Diet Assoc 2005; 105(5):775-789. PMID: 15883556.</li>
+        <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> Am J Clin Nutr 1990; 51(2):241-247. PMID: 2305711.</li>
+        <li>Frankenfield D, Roth-Yousey L, Compher C. <em>Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults: a systematic review.</em> J Am Diet Assoc 2005; 105(5):775-789. PMID: 15883556.</li>
+        <li>Roza AM, Shizgal HM. <em>The Harris Benedict equation reevaluated: resting energy requirements and the body cell mass.</em> Am J Clin Nutr 1984; 40(1):168-182. PMID: 6741850.</li>
       </ul>
 `,
       "hi": `
@@ -523,53 +614,75 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Physiology of a Sustainable Calorie Deficit</h2>
-      <p>Fat loss requires energy balance deficit, but aggressive caloric restriction triggers catastrophic metabolic adaptation. Modern clinical research by Dr. Kevin Hall at the <strong>National Institutes of Health (NIH)</strong> disproved the simplistic 3,500 kcal rule (Wishnofsky 1958), proving that human metabolism dynamically adapts as weight drops.</p>
+      <h2>Why Dynamic Physiology Replaces the Old 3,500 kcal Rule</h2>
+      <p>For decades, weight-loss guides repeated a simple linear rule: cut 500 kcal per day (3,500 kcal per week) and you will lose exactly 1 pound every week forever. In 2011, Dr. Kevin Hall and colleagues at the National Institutes of Health (NIH) published a landmark mathematical model in <em>The Lancet</em> (PMID: 21872751) showing why human bodies do not obey straight-line math.</p>
+      <p>As body mass decreases, your resting metabolic rate drops, carrying your lighter body burns fewer calories during daily movement, and spontaneous fidgeting/activity (NEAT) often declines subconsciously. Hall et al. modeled that body weight adjusts gradually toward a new steady state with a half-time of roughly one year—explaining why a constant calorie target naturally slows over time and requires periodic recalculation.</p>
 
-      <h2>Optimal Deficit Tiers for Fat Loss</h2>
+      <h2>Choosing a Sustainable Calorie Deficit Tier</h2>
+      <p>Research in physique and athletic nutrition (Helms et al., <em>JISSN</em> 2014; PMID: 24864135) supports sizing deficits as a realistic percentage of body weight—roughly <strong>0.5% to 1.0% of body weight per week</strong>—rather than racing to crash-diet extremes:</p>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Deficit Tier</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Daily Deficit below TDEE</th>
-              <th class="p-3 border border-[#e6e6e6]">Weekly Fat Loss Rate</th>
-              <th class="p-3 border border-[#e6e6e6]">Muscle Retention Probability</th>
+              <th class="p-3 border border-[#e6e6e6]">Deficit Approach</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Cut Below TDEE</th>
+              <th class="p-3 border border-[#e6e6e6]">Typical Pace</th>
+              <th class="p-3 border border-[#e6e6e6]">Adherence &amp; Muscle Protection</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-emerald-600 font-bold">Conservative (Recommended)</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold text-emerald-600 font-bold">Mild / Lean-Preserving</td>
               <td class="p-3 border border-[#e6e6e6] font-mono text-[#464feb]">300 – 400 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">~0.3 – 0.4 kg/week (0.4% body weight)</td>
-              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">&gt; 95% lean mass preserved</td>
+              <td class="p-3 border border-[#e6e6e6]">~0.3 – 0.4 kg/week</td>
+              <td class="p-3 border border-[#e6e6e6]">Minimal hunger, high gym performance, best for leaner adults</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold text-blue-500 font-bold">Moderate Standard</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono text-[#464feb]">500 – 600 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">~0.5 – 0.6 kg/week (0.7% body weight)</td>
-              <td class="p-3 border border-[#e6e6e6]">Excellent with 1.8–2.2 g/kg protein</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono text-[#464feb]">450 – 550 kcal/day</td>
+              <td class="p-3 border border-[#e6e6e6]">~0.4 – 0.6 kg/week</td>
+              <td class="p-3 border border-[#e6e6e6]">Strong balance of steady fat loss and muscle retention with high protein</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-rose-600 font-bold">Aggressive Crash</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold text-rose-600 font-bold">Aggressive Deficit</td>
               <td class="p-3 border border-[#e6e6e6] font-mono text-rose-500">&gt; 800 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">&gt; 1.0 kg/week (&gt; 1.5% body weight)</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">High muscle loss, severe metabolic slowdown</td>
+              <td class="p-3 border border-[#e6e6e6]">Rapid initial drop</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-600">Greater lean tissue loss, fatigue, micronutrient gaps, and rebound hunger</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Preserving Muscle During a Deficit: The Two Critical Rules</h2>
-      <ul>
-        <li><strong>High Protein Intake:</strong> Consume 1.6 to 2.2 grams of protein per kilogram of body weight daily (or 2.0 to 2.4 g/kg of Lean Body Mass) to trigger muscle protein synthesis.</li>
-        <li><strong>Progressive Resistance Training:</strong> Lift weights 3–4 times weekly to signal to the body that skeletal muscle tissue is vital and must not be oxidized for fuel.</li>
-      </ul>
+      <h2>Worked Example: Setting an 8-Week Deficit Without Burnout</h2>
+      <p>Suppose a 78 kg adult has an estimated maintenance TDEE of <strong>2,450 kcal/day</strong> and wants a manageable 8-week fat-loss block (~0.5% to 0.7% body weight per week, or ~0.4–0.5 kg/week):</p>
+      <ol class="space-y-1.5 my-3">
+        <li><strong>Target Calories:</strong> Subtract 450 kcal &rarr; <code>2,450 - 450 = <strong>2,000 kcal/day</strong></code>. (Unless supervised by a physician, general nutrition guidance avoids dropping below 1,500 kcal/day for men or 1,200 kcal/day for women due to micronutrient and hormonal risks.)</li>
+        <li><strong>Protein Floor:</strong> Target ~1.6 g/kg total weight per Morton et al. (2018) (<code>78 &times; 1.6 = ~125 g protein/day</code>, or 500 kcal from protein), up to ~2.0 g/kg if training hard while relatively lean.</li>
+        <li><strong>Resistance &amp; Steps Floor:</strong> Lift weights 2–4 sessions weekly and keep a daily step baseline (for example 7,500–8,500 steps) so subconscious NEAT fatigue does not erase half the dietary deficit.</li>
+        <li><strong>Week 4 Check-In:</strong> Compare Week 1 and Week 4 weekly weight averages; only adjust calories by 100–150 kcal if fat loss has stalled across two full consecutive weeks.</li>
+      </ol>
+
+      <h2>Practical Ways to Control Hunger Without Starving</h2>
+      <p>Two 2,000 kcal menus feel completely different to appetite hormones. Focusing on high-volume, minimally processed whole foods (vegetables, berries, legumes, lean meats, Greek yogurt, potatoes, oats) boosts gastric stretch and chewing time while moderating energy density compared with ultra-processed snacks (Hall et al., <em>Cell Metab</em> 2019; PMID: 31105044). Spreading 25–35 g of protein across 3–4 meals also improves fullness throughout the day.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Why did the scale go up 0.8 kg after one salty dinner during a calorie deficit?</h3>
+          <p>A single restaurant meal rarely contains enough surplus calories to store meaningful fat overnight, but extra sodium and carbohydrates bind substantial water and glycogen. Keep following your normal deficit and watch the 7-day rolling weight average settle back down.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">How long should I stay in a continuous calorie deficit?</h3>
+          <p>Most adults adhere better to 8–12 week fat-loss phases followed by 1–2 weeks at estimated maintenance calories ("diet breaks") to stabilize training output, sleep, and hunger cues before resuming if further loss is desired.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Hall KD, et al. <em>Quantification of the effect of energy imbalance on bodyweight.</em> The Lancet 2011; 378(9793):826-837. PMID: 21872751.</li>
-        <li>Helms ER, et al. <em>Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation.</em> J Int Soc Sports Nutr 2014; 11:20.</li>
+        <li>Helms ER, Aragon AA, Fitschen PJ. <em>Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation.</em> J Int Soc Sports Nutr 2014; 11:20. PMID: 24864135.</li>
+        <li>Morton RW, et al. <em>A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.</em> Br J Sports Med 2018; 52(6):376-384. PMID: 28698222.</li>
+        <li>Hall KD, et al. <em>Ultra-processed diets cause excess calorie intake and weight gain: an inpatient randomized controlled trial of ad libitum food intake.</em> Cell Metab 2019; 30(1):67-77. PMID: 31105044.</li>
       </ul>
 `,
       "hi": `
@@ -670,63 +783,77 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Neuroendocrine Architecture of Sleep and Metabolism</h2>
-      <p>In metabolic science, sleep is increasingly recognized as the fourth pillar of human health, sitting alongside nutrition, physical activity, and stress regulation. When individuals experience acute or chronic sleep restriction (fewer than 7 hours per night), the body's neuroendocrine signaling undergoes profound shifts that disrupt energy homeostasis, hunger signaling, and glucose disposal.</p>
-      <p>Laboratory sleep restriction studies conducted at the University of Chicago and published in the <em>Annals of Internal Medicine</em> demonstrate that restricting sleep to 4.5 to 5.5 hours per night for just one week produces a <strong>drop in systemic insulin sensitivity comparable to 10 to 20 years of chronological aging</strong>. When sleep-deprived subjects consume meals, their skeletal muscle cells fail to clear blood glucose efficiently, prompting prolonged postprandial hyperinsulinemia and preferential lipid storage in intra-abdominal visceral adipose tissue.</p>
+      <h2>Why Sleep Controls Both Appetite Hormones and Calorie Burn</h2>
+      <p>Healthy weight management is built around nutrition, daily movement, and recovery—and sleep directly regulates all three. When adults get fewer than 7 hours of sleep regularly, endocrine appetite cues, glucose handling, and next-day physical energy expenditure shift measurably against fat loss and lean muscle preservation.</p>
+      <p>In a landmark laboratory trial published in <em>Science Translational Medicine</em>, Buxton et al. (2012; PMID: 22496545) exposed healthy adults to three weeks of combined sleep restriction (5.6 hours per 24 hours) and circadian disruption simulating shift work. Resting metabolic rate declined significantly, post-meal blood glucose spiked higher due to inadequate pancreatic insulin secretion, and—encouragingly—all metabolic changes normalized after nine days of recovery sleep and stable circadian alignment.</p>
 
-      <h2>The Leptin and Ghrelin Seesaw: Why Tired Brains Crave Calories</h2>
-      <p>Two primary peripheral peptide hormones govern central appetite signaling in the hypothalamus:</p>
+      <h2>Leptin and Ghrelin: What Controlled Sleep Studies Actually Show</h2>
+      <p>Two opposing hormones link sleep duration to appetite in the brain's hypothalamus:</p>
       <ul>
-        <li><strong>Leptin (Satiety Hormone):</strong> Synthesized primarily by subcutaneous adipocytes, leptin circulates in proportion to energy reserves and signals satiety to the arcuate nucleus of the hypothalamus. Sleep restriction suppresses circulating leptin levels by 15% to 20%, generating a persistent false starvation signal.</li>
-        <li><strong>Ghrelin (Hunger Hormone):</strong> Secreted by oxyntic cells in the gastric fundus, ghrelin stimulates appetite, gut motility, and food-seeking behavior. Sleep deprivation elevates circulating ghrelin by 20% to 30%, triggering heightened hedonic cravings for ultra-processed, energy-dense carbohydrates and saturated fats.</li>
+        <li><strong>Leptin (Satiety Signal):</strong> Released by adipose tissue in proportion to stored energy reserves, leptin tells your brain when you have eaten enough.</li>
+        <li><strong>Ghrelin (Hunger Signal):</strong> Secreted primarily by the stomach, ghrelin stimulates hunger and food-seeking drive ahead of meals.</li>
       </ul>
+      <p>In a controlled crossover trial at the University of Chicago (Spiegel et al., <em>Ann Intern Med</em> 2004; PMID: 15583226), twelve healthy young men completed two nights of 4 hours in bed versus two nights of 10 hours in bed under strictly matched calorie intake and physical activity. Restricting sleep caused an <strong>18% drop in circulating leptin</strong> alongside a <strong>28% rise in ghrelin</strong>—driving significantly stronger hunger and specific cravings for energy-dense, carbohydrate-rich foods.</p>
 
-      <h2>Metabolic Impact of Sleep Quality vs. Sleep Duration</h2>
+      <h2>Healthy Sleep vs. Chronic Short Sleep: Practical Impact</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Sleep Parameter</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Optimal Range (7–9 Hours)</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Sleep Deprived (&lt; 6 Hours)</th>
-              <th class="p-3 border border-[#e6e6e6]">Metabolic Consequence</th>
+              <th class="p-3 border border-[#e6e6e6]">Metabolic Factor</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">7–9 Hours Stable Sleep</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Chronic Short Sleep (&lt; 6 Hours)</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Morning Fasting Cortisol</td>
-              <td class="p-3 border border-[#e6e6e6]">Normal circadian spike &amp; rapid daytime decline</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Prolonged evening elevation</td>
-              <td class="p-3 border border-[#e6e6e6]">Promotes skeletal muscle catabolism and visceral lipogenesis</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Appetite Signals (Leptin/Ghrelin)</td>
+              <td class="p-3 border border-[#e6e6e6]">Balanced post-meal fullness cues</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Lower leptin and higher ghrelin drive stronger cravings</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Growth Hormone (GH) Secretion</td>
-              <td class="p-3 border border-[#e6e6e6]">Robust pulse during slow-wave stage 3 sleep</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Attenuated by 50% to 70%</td>
-              <td class="p-3 border border-[#e6e6e6]">Impairs cellular tissue repair and nitrogen retention</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Post-Meal Glucose Handling</td>
+              <td class="p-3 border border-[#e6e6e6]">Efficient insulin response</td>
+              <td class="p-3 border border-[#e6e6e6]">Reduced insulin secretion &amp; elevated post-meal glucose</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Spontaneous Daily NEAT</td>
-              <td class="p-3 border border-[#e6e6e6]">Vibrant unconscious movement and posture</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Suppressed by 200–400 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">Reduces overall Total Daily Energy Expenditure (TDEE)</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Daily Energy Expenditure (NEAT &amp; Training)</td>
+              <td class="p-3 border border-[#e6e6e6]">Higher voluntary step counts &amp; gym intensity</td>
+              <td class="p-3 border border-[#e6e6e6]">Lethargy lowers spontaneous walking and lifting effort</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Resting Metabolic Rate (with Circadian Disruption)</td>
+              <td class="p-3 border border-[#e6e6e6]">Stable baseline resting expenditure</td>
+              <td class="p-3 border border-[#e6e6e6]">Measurable drop in resting burn (Buxton et al., 2012)</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Evidence-Based Sleep Hygiene Rules for Metabolic Health</h2>
+      <h2>Practical Sleep Habits That Support Weight &amp; Energy Balance</h2>
       <ol class="space-y-2 my-4 list-decimal pl-5 text-sm text-[var(--muted-foreground)]">
-        <li><strong>Maintain a Consistent Sleep-Wake Schedule:</strong> Waking up at the same hour seven days a week locks in the master circadian clock located in the suprachiasmatic nucleus (SCN).</li>
-        <li><strong>Eliminate Evening Blue-Light Exposure:</strong> Blue wavelengths (450–480 nm) emitted by smartphones, laptops, and tablets suppress pineal melatonin secretion for up to 90 minutes.</li>
-        <li><strong>Thermal Sleep Environment:</strong> Cooler bedroom ambient temperatures (around 18°C to 19°C / 65°F to 67°F) facilitate the physiological core body temperature drop required for deep stage 3 slow-wave sleep.</li>
-        <li><strong>Avoid Late Caffeine and Heavy Meals:</strong> Caffeine has a half-life of 5 to 7 hours; consuming caffeine within 8 hours of bedtime fragments REM and slow-wave sleep architecture.</li>
+        <li><strong>Anchor your wake-up time within 30–45 minutes daily:</strong> Keeping a steady morning anchor—even on weekends—prevents "social jetlag" from blunting circadian insulin sensitivity.</li>
+        <li><strong>Time morning daylight and evening screens:</strong> Natural bright light within 30 minutes of waking anchors alertness, while dimming bright blue-rich screens 60 minutes before bed helps melatonin rise naturally.</li>
+        <li><strong>Keep the bedroom cool and quiet:</strong> Cooler sleeping temperatures (~18°C–19°C / 65°F–67°F) support the mild core temperature drop needed for restorative slow-wave sleep.</li>
+        <li><strong>Set a caffeine cutoff 8–10 hours before bed:</strong> Even if you fall asleep after late coffee, residual caffeine fragments deep slow-wave sleep stages.</li>
       </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Can sleeping longer burn fat on its own without a calorie deficit?</h3>
+          <p>No—fat loss still requires an overall calorie deficit. However, getting 7–8+ hours of quality sleep reduces late-night snack cravings and preserves energy for walking and strength training, making any dietary deficit far easier to sustain.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">What can shift workers do to protect metabolism when hours rotate?</h3>
+          <p>Stabilizing meal timing to daytime/waking blocks when feasible, prioritizing a dark quiet sleep environment with blackout curtains, aiming for 7+ hours per 24-hour block, and staying active via light walking all help blunt circadian disruption.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Spiegel K, Tasali E, Penev P, Van Cauter E. <em>Brief communication: Sleep curtailment in healthy young men is associated with decreased leptin levels, elevated ghrelin levels, and increased hunger and appetite.</em> Ann Intern Med 2004; 141(11):846-850. PMID: 15583226.</li>
-        <li>Buxton OM, et al. <em>Adverse metabolic consequences in humans of prolonged sleep restriction combined with circadian disruption.</em> Sci Transl Med 2012; 4(129):129ra43. PMID: 22496545.</li>
+        <li>Buxton OM, Cain SW, O'Connor SP, et al. <em>Adverse metabolic consequences in humans of prolonged sleep restriction combined with circadian disruption.</em> Sci Transl Med 2012; 4(129):129ra43. PMID: 22496545.</li>
       </ul>
 `,
       "hi": `
@@ -791,64 +918,75 @@ export const metabolismArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Overlooked Power of Non-Exercise Activity Thermogenesis (NEAT)</h2>
-      <p>When most people think about burning calories to lose weight or improve cardiovascular fitness, they imagine vigorous gym workouts, high-intensity interval training (HIIT), or strenuous running. However, in exercise physiology and metabolic balance, intentional workouts—known as <strong>Exercise Activity Thermogenesis (EAT)</strong>—typically account for only <strong>5% to 10% of Total Daily Energy Expenditure (TDEE)</strong> in average adults.</p>
-      <p>In contrast, <strong>Non-Exercise Activity Thermogenesis (NEAT)</strong>—the energy expended for everything we do that is not sleeping, eating, or sports-like exercise—can vary by up to <strong>1,000 to 2,000 calories per day between two individuals of identical body size</strong>. Pioneered by Dr. James Levine at the Mayo Clinic, NEAT research proves that ordinary daily physical activity, led primarily by walking step volume, is the single greatest adjustable variable in human daily energy expenditure.</p>
+      <h2>Why Everyday Movement Beats Occasional Gym Sessions for Daily Burn</h2>
+      <p>Structured workouts—known as <strong>Exercise Activity Thermogenesis (EAT)</strong>—typically make up only ~5%–15% of total daily energy burn for non-athletes. By contrast, <strong>Non-Exercise Activity Thermogenesis (NEAT)</strong> covers every calorie spent walking, standing, carrying groceries, climbing stairs, and pacing throughout the day. Research by Dr. James Levine (<em>Best Pract Res Clin Endocrinol Metab</em> 2002; PMID: 12468415) highlighted that NEAT can differ by hundreds to well over 1,000 calories per day between adults of similar height and weight depending on occupation and daily routines.</p>
 
-      <h2>How Walking Burns Calories: The Biomechanics and MET Values</h2>
-      <p>Walking is a low-impact, highly sustainable aerobic movement powered primarily by the oxidation of free fatty acids. Energy expenditure during walking is quantified in <strong>Metabolic Equivalents of Task (METs)</strong>:</p>
+      <h2>Exact Walking Calorie Formula &amp; Worked Comparison</h2>
+      <p>Exercise physiologists estimate walking burn using <strong>Metabolic Equivalents of Task (METs)</strong> and body mass:</p>
+      <div class="my-4 p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)] font-mono text-sm">
+        <code>Calories/min = (MET &times; 3.5 &times; Body Weight in kg) / 200</code>
+      </div>
       <ul>
-        <li><strong>Casual walking (3.2 km/h / 2.0 mph):</strong> 2.5 METs (~150 kcal/hour for a 70 kg individual)</li>
-        <li><strong>Moderate walking (4.8 km/h / 3.0 mph):</strong> 3.3 METs (~230 kcal/hour for a 70 kg individual)</li>
-        <li><strong>Brisk walking (6.4 km/h / 4.0 mph):</strong> 5.0 METs (~350 kcal/hour for a 70 kg individual)</li>
+        <li><strong>Casual Stroll (~2.0 mph / 3.2 km/h, 2.5 METs):</strong> Lower orthopedic strain; easy recovery habit.</li>
+        <li><strong>Moderate Walk (~3.0 mph / 4.8 km/h, 3.3 METs):</strong> A 70 kg adult burns <code>(3.3 &times; 3.5 &times; 70) / 200 = 4.04 kcal/min</code> &rarr; <strong>~243 kcal in 60 minutes</strong>.</li>
+        <li><strong>Brisk Power Walk (~4.0 mph / 6.4 km/h, 5.0 METs):</strong> A 75 kg adult burns <strong>~295 kcal in 45 minutes</strong>.</li>
       </ul>
 
-      <h2>Step Volume vs. Daily Caloric Expenditure Reference Table</h2>
+      <h2>45-Minute Walk Burn by Body Weight &amp; Daily Step Benchmarks</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Daily Steps</th>
-              <th class="p-3 border border-[#e6e6e6]">Activity Category</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Approx. Walking Caloric Burn (70 kg)</th>
-              <th class="p-3 border border-[#e6e6e6]">Cardiometabolic Health Impact</th>
+              <th class="p-3 border border-[#e6e6e6]">Body Weight</th>
+              <th class="p-3 border border-[#e6e6e6]">45 Min Moderate Walk (3.3 METs)</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">45 Min Brisk Walk (5.0 METs)</th>
+              <th class="p-3 border border-[#e6e6e6]">Practical Longevity Context</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">&lt; 5,000</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Sedentary Lifestyle</td>
-              <td class="p-3 border border-[#e6e6e6]">&lt; 150 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">Elevated risk of insulin resistance and endothelial stiffness</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">60 kg (132 lbs)</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono">~156 kcal</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">~236 kcal</td>
+              <td class="p-3 border border-[#e6e6e6]">~4,500–5,500 steps added per 45-min brisk walk</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">5,000 – 7,499</td>
-              <td class="p-3 border border-[#e6e6e6]">Low-Active Baseline</td>
-              <td class="p-3 border border-[#e6e6e6]">150 – 250 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">Baseline threshold associated with reduced all-cause mortality</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">75 kg (165 lbs)</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono">~195 kcal</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">~295 kcal</td>
+              <td class="p-3 border border-[#e6e6e6]">Substantial boost without joint fatigue or spiking hunger</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">7,500 – 9,999</td>
-              <td class="p-3 border border-[#e6e6e6] text-[#464feb] font-bold">Somewhat Active</td>
-              <td class="p-3 border border-[#e6e6e6]">250 – 350 kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">Significant improvement in arterial elasticity and lipid clearance</td>
-            </tr>
-            <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-emerald-600 font-bold">&ge; 10,000</td>
-              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Highly Active</td>
-              <td class="p-3 border border-[#e6e6e6] font-bold text-emerald-600">350 – 500+ kcal/day</td>
-              <td class="p-3 border border-[#e6e6e6]">Optimal blood glucose stabilization and long-term weight maintenance</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">90 kg (198 lbs)</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono">~234 kcal</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">~354 kcal</td>
+              <td class="p-3 border border-[#e6e6e6]">Low-impact aerobic base protecting knees and ankles</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Practical Strategies to Increase Daily NEAT Effortlessly</h2>
-      <ul class="space-y-2 my-4 list-disc pl-5 text-sm text-[var(--muted-foreground)]">
-        <li><strong>Take Short Walking Breaks Every Hour:</strong> Standing up and walking for 2 minutes every hour reactivates skeletal muscle lipoprotein lipase (LPL) enzymes that clear triglycerides from the bloodstream.</li>
-        <li><strong>Pace During Phone Calls:</strong> Turning 30 minutes of daily phone conversations into a walking habit adds 1,500 to 2,000 steps without taking dedicated workout time.</li>
-        <li><strong>Park Further and Choose Stairs:</strong> Simple environmental choices compound over weeks to create an effortless caloric deficit without triggering metabolic adaptation.</li>
+      <h2>How Many Daily Steps Actually Improve Longevity?</h2>
+      <p>The popular "10,000 steps per day" slogan originated as a 1965 Japanese pedometer marketing campaign rather than a medical study. To pinpoint evidence-based thresholds, Paluch et al. (<em>The Lancet Public Health</em> 2022; PMID: 35247352) pooled individual-level data across 15 international cohorts covering nearly 50,000 adults. Higher daily steps progressively lowered all-cause mortality risk until leveling off at age-specific plateaus:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Adults aged 60 and older:</strong> Mortality benefits leveled off around <strong>6,000 to 8,000 steps per day</strong>.</li>
+        <li><strong>Adults under age 60:</strong> Mortality benefits continued rising up to roughly <strong>8,000 to 10,000 steps per day</strong>.</li>
       </ul>
+
+      <h2>Countering Diet-Induced NEAT Drop &amp; Practical Habits</h2>
+      <p>During a calorie deficit, people frequently become subtly slower and sit more without noticing—erasing 150–300 kcal of intended daily burn. Tracking a simple step floor (such as aiming for at least 7,500 steps/day), taking a 10–15 minute post-dinner walk (which also helps post-meal blood glucose control), and walking during routine phone calls preserve total daily expenditure without causing workout burnout.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Is walking 10,000 steps better than running 30 minutes for fat loss?</h3>
+          <p>Running burns more calories per minute, while walking produces far less joint wear, soreness, and hunger compensation. Over a full week, brisk daily walking (7 days &times; ~250 kcal = ~1,750 kcal) often matches or exceeds two intense runs while staying much easier to recover from.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Why does walking feel harder to track accurately on wrist fitness bands?</h3>
+          <p>Pushing a shopping cart, stroller, or holding a phone still can make wrist accelerometers undercount steps, while bumpy driving can overcount. Pocket smartphone pedometers or consistent outdoor loop routes give steadier weekly step trends.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">

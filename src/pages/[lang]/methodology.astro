@@ -378,20 +378,20 @@ const methodologyMatrix: MethodologyItem[] = [
     "name": "3D BMI Calculator",
     "slug": "3d-bmi-calculator",
     "formula": {
-      "en": "3D Anthropometric Mesh Deformation Algorithm (Height-to-Weight Volume Mapping)",
-      "hi": "3D बायोमेट्रिक मेष विरूपण मॉडल (कद-वजन आयतन समोच्च मैपिंग)",
-      "es": "Algoritmo de Deformación de Malla Antropométrica 3D (Mapeo de Volumen)",
-      "fr": "Algorithme de Déformation de Maillage 3D (Modélisation Volumétrique)",
-      "de": "3D-anthropometrischer Gitter-Deformationsalgorithmus (Volumen-Mapping)",
-      "ko": "3D 인체 체형 메시 변형 알고리즘 (신장-체중 부피 매핑)"
+      "en": "Proposed Oxford 2.5 BMI = 1.3 × Weight (kg) / [Height (m)]^2.5 (contrasted with Conventional BMI = Weight (kg) / [Height (m)]²)",
+      "hi": "प्रस्तावित ऑक्सफोर्ड 2.5 बीएमआई = 1.3 × वजन (kg) / [ऊंचाई (m)]^2.5 (मानक बीएमआई = वजन / [ऊंचाई]² से तुलनात्मक)",
+      "es": "IMC Oxford 2.5 Propuesto = 1.3 × Peso (kg) / [Altura (m)]^2.5 (frente al IMC convencional = Peso / Altura²)",
+      "fr": "IMC d'Oxford 2,5 Proposé = 1,3 × Poids (kg) / [Taille (m)]^2,5 (comparé à l'IMC classique = Poids / Taille²)",
+      "de": "Vorgeschlagener Oxford 2,5-BMI = 1,3 × Gewicht (kg) / [Größe (m)]^2,5 (im Vergleich zum Standard-BMI = Gewicht / Größe²)",
+      "ko": "제안된 옥스포드 2.5 BMI = 1.3 × 체중 (kg) / [신장 (m)]^2.5 (표준 BMI = 체중 / 신장²와 비교)"
     },
     "source": {
-      "en": "WHO TRS 854 & Computational Biomechanics Morphometry Standards",
-      "hi": "WHO TRS 854 एवं कंप्यूटेशनल बायोमैकेनिक्स मॉर्फोमेट्री अध्ययन",
-      "es": "OMS TRS 854 y Estándares de Morfometría Biomecánica Computacional",
-      "fr": "OMS TRS 854 & Normes de Morphométrie Biomécanique Numérique",
-      "de": "WHO TRS 854 & Standards der computergestützten Biomechanik",
-      "ko": "WHO TRS 854 및 컴퓨터 생체역학 형태 측정 표준"
+      "en": "Trefethen LN, Mathematical Institute, University of Oxford (2013) — Proposed Height-Adjusted BMI; WHO TRS 854 (conventional 2D reference only)",
+      "hi": "ट्रेफेथेन एल.एन., ऑक्सफोर्ड विश्वविद्यालय (2013) — प्रस्तावित ऊंचाई-समायोजित बीएमआई; WHO TRS 854 (केवल मानक 2D संदर्भ)",
+      "es": "Trefethen LN, Universidad de Oxford (2013) — IMC propuesto ajustado por altura; OMS TRS 854 (solo referencia 2D convencional)",
+      "fr": "Trefethen LN, Université d'Oxford (2013) — IMC proposé ajusté à la taille ; OMS TRS 854 (référence 2D classique uniquement)",
+      "de": "Trefethen LN, Universität Oxford (2013) — Vorgeschlagener größenangepasster BMI; WHO TRS 854 (nur klassische 2D-Referenz)",
+      "ko": "Trefethen LN, 옥스포드 대학교 (2013) — 신장 보정 BMI 제안 모델; WHO TRS 854 (표준 2D BMI 참고 전용)"
     },
     "inputs": {
       "en": "Height, Weight, Biological Sex",
@@ -402,20 +402,20 @@ const methodologyMatrix: MethodologyItem[] = [
       "ko": "신장, 체중, 생물학적 성별"
     },
     "output": {
-      "en": "Interactive 3D Body Simulation, BMI Score & Risk Heatmap",
-      "hi": "इंटरएक्टिव 3D बॉडी सिमुलेशन, बीएमआई मान एवं स्वास्थ्य जोखिम क्षेत्र",
-      "es": "Simulación Corporal 3D Interactiva, Puntuación de IMC y Mapa de Calor",
-      "fr": "Simulation Corporelle 3D Interactive, Score d'IMC et Zones de Risque",
-      "de": "Interaktive 3D-Körpersimulation, BMI-Wert & Risikozonen-Heatmap",
-      "ko": "인터랙티브 3D 체형 시뮬레이션, BMI 수치 및 건강 위험 영역"
+      "en": "Oxford 2.5 BMI Score, Standard 2D BMI, Height Correction Delta (pts) & Interactive Canvas Silhouette",
+      "hi": "ऑक्सफोर्ड 2.5 बीएमआई, मानक 2D बीएमआई, ऊंचाई सुधार अंतर (pts) एवं शैक्षिक कैनवास सिल्हूट",
+      "es": "Puntuación Oxford 2.5, IMC 2D Estándar, Corrección de Altura (pts) y Silueta Educativa en Lienzo",
+      "fr": "Score Oxford 2,5, IMC 2D Classique, Écart de Taille (pts) et Silhouette Éducative sur Canevas",
+      "de": "Oxford 2,5-Wert, Standard-2D-BMI, Größenkorrektur (Punkte) & interaktive Canvas-Silhouette",
+      "ko": "옥스포드 2.5 점수, 표준 2D BMI, 신장 보정 차이(pts) 및 교육용 캔버스 실루엣"
     },
     "limitations": {
-      "en": "Visual body simulation for learning. It does not show individual bone widths or exact fat stores.",
-      "hi": "दृश्य सिमुलेशन जनसंख्या औसत पर आधारित है; यह व्यक्तिगत हड्डियों की बनावट या वसा वितरण को पूरी तरह नहीं दर्शाता।",
-      "es": "Simulación visual basada en promedios poblacionales; no refleja variaciones óseas individuales ni depósitos localizados.",
-      "fr": "Simulation visuelle basée sur des moyennes statistiques ; ne remplace pas une imagerie médicale diagnostique.",
-      "de": "Auf Populationsdurchschnitten basierende visuelle Simulation; erfasst keinen individuellen Knochenbau.",
-      "ko": "인구 집단 평균에 기반한 시각적 시뮬레이션이며, 개인의 골격 구조나 국소 지방 축적을 완전히 반영하지는 않습니다."
+      "en": "Conventional WHO BMI cutoffs (18.5, 25.0, 30.0 kg/m²) are validated only for Weight/Height² and are NOT validated clinical thresholds for the proposed Oxford 2.5 index. The browser canvas silhouette is an educational mathematical visualization, not medical imaging or a body-composition scan.",
+      "hi": "पारंपरिक WHO कटऑफ (18.5, 25.0, 30.0 kg/m²) केवल मानक वजन/ऊंचाई² के लिए मान्य हैं और ऑक्सफोर्ड 2.5 सूचकांक के लिए चिकित्सकीय रूप से प्रमाणित सीमाएं नहीं हैं। ब्राउज़र कैनवास अवतार एक शैक्षिक ज्यामितीय दृश्य है, न कि कोई मेडिकल स्कैन या इमेजिंग।",
+      "es": "Los puntos de corte de la OMS (18.5, 25.0, 30.0 kg/m²) solo están validados para Peso/Altura² y NO son umbrales clínicos validados para el índice Oxford 2.5. La silueta del navegador es una visualización matemática educativa, no una exploración médica ni imagen diagnóstica.",
+      "fr": "Les seuils de l'OMS (18,5, 25,0, 30,0 kg/m²) ne sont validés que pour Poids/Taille² et ne constituent pas des seuils cliniques validés pour l'indice d'Oxford 2,5. La silhouette dans le navigateur est une visualisation mathématique éducative, et non une imagerie ou un scan médical.",
+      "de": "Herkömmliche WHO-Grenzwerte (18,5, 25,0, 30,0 kg/m²) sind nur für Gewicht/Größe² validiert und gelten nicht als klinische Grenzwerte für den vorgeschlagenen Oxford-2,5-Index. Die Browser-Silhouette ist eine anschauliche mathematische Visualisierung und keine medizinische Bildgebung.",
+      "ko": "기존 WHO 분류 기준치(18.5, 25.0, 30.0 kg/m²)는 표준 체중/신장² 공식에만 검증된 기준이며 옥스포드 2.5 지수의 임상 기준치가 아닙니다. 브라우저 캔버스 실루엣은 의학적 영상 검사나 체성분 스캔이 아닌 교육용 수학 시각화입니다."
     }
   },
   {
@@ -798,12 +798,12 @@ const methodologyMatrix: MethodologyItem[] = [
       "ko": "신장, 목둘레, 허리둘레, 엉덩이둘레(여성 필수)"
     },
     "output": {
-      "en": "Body Fat Percentage (%), Fat Mass (kg/lbs), Lean Mass, and Essential Fat Category",
-      "hi": "शरीर में वसा का अनुमानित प्रतिशत (Body Fat %) एवं वसा श्रेणी",
-      "es": "Porcentaje de Grasa Corporal (%), Masa Grasa, Masa Magra y Categoría de Grasa",
-      "fr": "Pourcentage de Graisse Corporelle (%), Masse Grasse, Masse Maigre et Catégorie",
-      "de": "Körperfettanteil (%), Fettmasse (kg/lbs), fettfreie Masse & Einstufungskategorie",
-      "ko": "체지방률(%), 체지방량, 제지방량(LBM) 및 ACE 체지방 단계 분류"
+      "en": "Body Fat Percentage (%), ACE Category, Lean Mass Ratio (%), and US Navy Formula Label",
+      "hi": "शरीर में वसा प्रतिशत (%), ACE श्रेणी, लीन मास अनुपात (%) एवं विधि विवरण",
+      "es": "Porcentaje de Grasa Corporal (%), Categoría ACE, Ratio de Masa Magra (%) y Método",
+      "fr": "Pourcentage de Graisse Corporelle (%), Catégorie ACE, Ratio de Masse Maigre (%) et Méthode",
+      "de": "Körperfettanteil (%), ACE-Kategorie, fettfreier Anteil (%) & Methodenangabe",
+      "ko": "체지방률(%), ACE 등급, 제지방 비율(%) 및 측정 방식"
     },
     "limitations": {
       "en": "Tape measure tension can shift results by 3% to 4% compared to lab tests.",
@@ -1258,36 +1258,36 @@ const methodologyMatrix: MethodologyItem[] = [
     "name": "1RM Strength Calculator",
     "slug": "1rm-calculator",
     "formula": {
-      "en": "Brzycki Equation: 1RM = Weight Lifted / [ 1.0278 - (0.0278 × Repetitions) ]",
-      "hi": "ब्रज़ीकी समीकरण: वजन ÷ [ 1.0278 - (0.0278 × दोहराव) ]",
-      "es": "Ecuación de Brzycki: 1RM = Peso Levantado / [ 1.0278 - (0.0278 × Repeticiones) ]",
-      "fr": "Formule de Brzycki : 1RM = Charge / [ 1.0278 - (0.0278 × Répétitions) ]",
-      "de": "Brzycki-Formel: 1RM = Gehobenes Gewicht / [ 1,0278 - (0,0278 × Wiederholungen) ]",
-      "ko": "Brzycki 공식: 1RM = 든 무게 / [ 1.0278 - (0.0278 × 반복 횟수) ]"
+      "en": "Epley: W × (1 + R / 30) | Brzycki: W × [36 / (37 - R)] | Lander: (100 × W) / (101.3 - 2.67123 × R)",
+      "hi": "Epley: W × (1 + R / 30) | Brzycki: W × [36 / (37 - R)] | Lander: (100 × W) / (101.3 - 2.67123 × R)",
+      "es": "Epley: P × (1 + R / 30) | Brzycki: P × [36 / (37 - R)] | Lander: (100 × P) / (101.3 - 2.67123 × R)",
+      "fr": "Epley : C × (1 + R / 30) | Brzycki : C × [36 / (37 - R)] | Lander : (100 × C) / (101.3 - 2.67123 × R)",
+      "de": "Epley: G × (1 + Wdh / 30) | Brzycki: G × [36 / (37 - Wdh)] | Lander: (100 × G) / (101.3 - 2.67123 × Wdh)",
+      "ko": "Epley: W × (1 + R / 30) | Brzycki: W × [36 / (37 - R)] | Lander: (100 × W) / (101.3 - 2.67123 × R)"
     },
     "source": {
-      "en": "Brzycki M. Strength testing—predicting a one-rep max from reps-to-fatigue. JOPERD. 1993; 64(1): 88–90",
-      "hi": "ब्रज़ीकी एम., जर्नल ऑफ फिजिकल एजुकेशन, रिक्रिएशन एंड डांस (1993; 64: 88–90)",
-      "es": "Brzycki M. JOPERD. 1993; 64(1): 88–90",
-      "fr": "Brzycki M. JOPERD. 1993; 64(1): 88–90",
-      "de": "Brzycki M. JOPERD. 1993; 64(1): 88–90",
-      "ko": "Brzycki M. JOPERD. 1993; 64(1): 88–90"
+      "en": "Epley B. (1985); Brzycki M. JOPERD. 1993; 64(1): 88–90; Lander J. NSCA J. 1985",
+      "hi": "एप्ले (1985); ब्रज़ीकी (JOPERD 1993; 64: 88–90); लैंडर (NSCA J. 1985)",
+      "es": "Epley B. (1985); Brzycki M. JOPERD. 1993; 64(1): 88–90; Lander J. NSCA J. 1985",
+      "fr": "Epley B. (1985) ; Brzycki M. JOPERD. 1993 ; 64(1) : 88–90 ; Lander J. NSCA J. 1985",
+      "de": "Epley B. (1985); Brzycki M. JOPERD. 1993; 64(1): 88–90; Lander J. NSCA J. 1985",
+      "ko": "Epley B. (1985); Brzycki M. JOPERD. 1993; 64(1): 88–90; Lander J. NSCA J. 1985"
     },
     "inputs": {
-      "en": "Weight Lifted (kg or lbs), Number of Repetitions Completed to Fatigue (1 to 10 reps)",
-      "hi": "उठाया गया भार (किग्रा / पाउंड), पूर्ण दोहरावों (Reps) की संख्या (1 से 10)",
-      "es": "Peso Levantado (kg o lbs), Repeticiones Completadas hasta el Fallo (1 a 10)",
-      "fr": "Poids Soulevé (kg ou lbs), Répétitions Effectuées à Échec Propre (1 à 10)",
-      "de": "Gehobenes Gewicht (kg oder lbs), Wiederholungen bis zur Erschöpfung (1 bis 10)",
-      "ko": "들어 올린 무게(kg 또는 lbs), 실패 지점까지 성공한 반복 횟수(1~10회)"
+      "en": "Weight Lifted (kg or lbs), Number of Repetitions Completed to Fatigue (1 to 10 reps recommended)",
+      "hi": "उठाया गया भार (किग्रा / पाउंड), पूर्ण दोहरावों (Reps) की संख्या (1 से 10 अनुशंसित)",
+      "es": "Peso Levantado (kg o lbs), Repeticiones Completadas hasta el Fallo (1 a 10 recomendadas)",
+      "fr": "Poids Soulevé (kg ou lbs), Répétitions Effectuées à Échec Propre (1 à 10 recommandées)",
+      "de": "Gehobenes Gewicht (kg oder lbs), Wiederholungen bis zur Erschöpfung (1 bis 10 empfohlen)",
+      "ko": "들어 올린 무게(kg 또는 lbs), 실패 지점까지 반복 횟수(1~10회 권장)"
     },
     "output": {
-      "en": "Predicted One-Repetition Maximum (1RM) and Full Percentage Load Chart (50% to 95% of 1RM)",
-      "hi": "अधिकतम एक बार उठाने योग्य भार (1RM) एवं प्रशिक्षण प्रतिशत तालिका (50%–95%)",
-      "es": "Una Repetición Máxima Estimada (1RM) y Tabla Completa de Cargas de Entrenamiento (50% a 95%)",
-      "fr": "Charge Maximale Estimée (1RM) et Grille d'Entraînement en Pourcentages (50 % à 95 %)",
-      "de": "Geschätztes Einer-Wiederholungsmaximum (1RM) und Trainingslast-Tabelle (50 % bis 95 %)",
-      "ko": "예측 1회 최대 반복 중량(1RM) 및 백분율별(50%~95%) 훈련 부하 표"
+      "en": "Estimated 1RM (Epley, Brzycki, and Lander) plus Training Load Targets (90%, 85%, and 75% of 1RM)",
+      "hi": "अनुमानित 1RM (Epley, Brzycki, Lander) एवं प्रशिक्षण भार लक्ष्य (90%, 85%, 75% 1RM)",
+      "es": "1RM Estimado (Epley, Brzycki y Lander) y Cargas de Entrenamiento (90%, 85% y 75% de 1RM)",
+      "fr": "1RM Estimé (Epley, Brzycki et Lander) et Charges d'Entraînement (90 %, 85 % et 75 % du 1RM)",
+      "de": "Geschätztes 1RM (Epley, Brzycki und Lander) & Trainingslasten (90 %, 85 % und 75 % 1RM)",
+      "ko": "추정 1RM (Epley, Brzycki, Lander) 및 훈련 목표 중량 (90%, 85%, 75% 1RM)"
     },
     "limitations": {
       "en": "Most accurate between 1 and 10 reps. Sets above 10 reps test endurance rather than max strength.",
@@ -1302,44 +1302,44 @@ const methodologyMatrix: MethodologyItem[] = [
     "name": "Pregnancy Weight Gain Calculator",
     "slug": "pregnancy-weight-gain-calculator",
     "formula": {
-      "en": "Pre-Pregnancy BMI-Stratified Trimester Trajectory Model (IOM/NRC Guidelines)",
-      "hi": "प्री-प्रेग्नेंसी बीएमआई श्रेणी आधारित त्रैमासिक वजन वृद्धि मॉडल (IOM/NRC दिशानिर्देश)",
-      "es": "Modelo de Trayectoria Trimestral Estratificado por IMC Preconcepcional (Directrices IOM/NRC)",
-      "fr": "Modèle de Trajectoire Trimestrielle selon l'IMC Pré-Grossesse (Lignes Directrices IOM/NRC)",
-      "de": "Trimester-Gewichtskurvenmodell stratifiziert nach Prägraviditäts-BMI (IOM/NRC)",
-      "ko": "임신 전 BMI 등급별 분기별 임신 체중 증가 궤적 모델 (IOM/NRC 권고안)"
+      "en": "Simplified Linear Reference Estimate: Current Gain = Current Weight - Pre-Pregnancy Weight | Week Range = (Week / 40) × (11.5 to 16.0 kg)",
+      "hi": "सरलीकृत रैखिक संदर्भ अनुमान: वर्तमान वृद्धि = वर्तमान वजन - पूर्व-गर्भावस्था वजन | साप्ताहिक सीमा = (सप्ताह / 40) × (11.5 से 16.0 किग्रा)",
+      "es": "Estimación Lineal Simplificada: Ganancia = Peso Actual - Peso Previo | Rango Semanal = (Semana / 40) × (11.5 a 16.0 kg)",
+      "fr": "Estimation Linéaire Simplifiée : Gain = Poids Actuel - Poids Avant Grossesse | Plage = (Semaine / 40) × (11,5 à 16,0 kg)",
+      "de": "Vereinfachte lineare Schätzung: Zunahme = Aktuelles Gewicht - Ausgangsgewicht | Bereich = (Woche / 40) × (11,5 bis 16,0 kg)",
+      "ko": "단순 선형 참고 추정: 현재 증가량 = 현재 체중 - 임신 전 체중 | 주수별 범위 = (임신 주수 / 40) × (11.5 ~ 16.0 kg)"
     },
     "source": {
-      "en": "Institute of Medicine (IOM) & National Research Council (NRC). Weight Gain During Pregnancy: Reexamining the Guidelines (2009 / PMID: 20669500)",
-      "hi": "इंस्टीट्यूट ऑफ मेडिसिन (IOM) एवं नेशनल रिसर्च काउंसिल (2009 आम सहमति रिपोर्ट / PMID: 20669500)",
-      "es": "Instituto de Medicina (IOM) y Consejo Nacional de Investigación (NRC). Directrices de Aumento de Peso en el Embarazo (2009 / PMID: 20669500)",
-      "fr": "Institute of Medicine (IOM) & National Research Council (NRC). Prise de Poids pendant la Grossesse (2009 / PMID: 20669500)",
-      "de": "Institute of Medicine (IOM) & National Research Council (NRC). Gewichtszunahme in der Schwangerschaft (2009 / PMID: 20669500)",
-      "ko": "미국 의학연구소(IOM) 및 국립연구회(NRC). 임신 중 체중 증가 가이드라인 (2009 / PMID: 20669500)"
+      "en": "Institute of Medicine (IOM) & National Research Council (NRC). Normal-BMI Singleton 40-Week Reference (2009 / PMID: 20669500)",
+      "hi": "इंस्टीट्यूट ऑफ मेडिसिन (IOM) एवं NRC 2009 सामान्य-बीएमआई एकल गर्भावस्था संदर्भ (PMID: 20669500)",
+      "es": "Instituto de Medicina (IOM) y NRC. Referencia de Embarazo Único con IMC Normal (2009 / PMID: 20669500)",
+      "fr": "Institute of Medicine (IOM) & NRC. Référence Grossesse Unique IMC Normal (2009 / PMID: 20669500)",
+      "de": "Institute of Medicine (IOM) & NRC. Einlings-Referenz bei Normal-BMI (2009 / PMID: 20669500)",
+      "ko": "미국 의학연구소(IOM) 및 NRC 정상 BMI 단태아 40주 기준치 (2009 / PMID: 20669500)"
     },
     "inputs": {
-      "en": "Pre-Pregnancy Weight, Height, Gestational Age (weeks 1 to 40), Pregnancy Type (Singleton vs. Twins)",
-      "hi": "प्री-प्रेग्नेंसी वजन, कद, गर्भावस्था का सप्ताह (1 से 40), एकल या जुड़वां गर्भावस्था",
-      "es": "Peso Previo al Embarazo, Altura, Semana de Gestación (1 a 40), Embarazo Único o Gemelar",
-      "fr": "Poids Pré-Grossesse, Taille, Semaine d'Aménorrhée/Grossesse (1 à 40), Grossesse Unique ou Gémellaire",
-      "de": "Vor-Schwangerschaftsgewicht, Größe, Schwangerschaftswoche (1 bis 40), Einlings- oder Zwillingsschwangerschaft",
-      "ko": "임신 전 체중, 신장, 현재 임신 주수(1~40주), 임신 유형(단태아 vs 쌍둥이)"
+      "en": "Current Weight (kg or lbs), Pre-Pregnancy Weight (kg or lbs), Gestational Week (1 to 40)",
+      "hi": "वर्तमान वजन (किग्रा/पाउंड), गर्भावस्था से पहले का वजन (किग्रा/पाउंड), गर्भावस्था सप्ताह (1 से 40)",
+      "es": "Peso Actual (kg o lbs), Peso Previo al Embarazo (kg o lbs), Semana de Gestación (1 a 40)",
+      "fr": "Poids Actuel (kg ou lbs), Poids Avant Grossesse (kg ou lbs), Semaine de Grossesse (1 à 40)",
+      "de": "Aktuelles Gewicht (kg/lbs), Ausgangsgewicht vor Schwangerschaft (kg/lbs), Schwangerschaftswoche (1 bis 40)",
+      "ko": "현재 체중 (kg/lbs), 임신 전 체중 (kg/lbs), 임신 주수 (1~40주)"
     },
     "output": {
-      "en": "Target Weight Gain Range for Current Gestational Week and Total Recommended Term Goal (kg/lbs)",
-      "hi": "वर्तमान सप्ताह हेतु अनुशंसित वजन वृद्धि सीमा एवं कुल गर्भावस्था लक्ष्य (किग्रा/पाउंड)",
-      "es": "Rango Recomendado de Aumento de Peso para la Semana Gestacional Actual y Meta Total al Término",
-      "fr": "Fourchette de Prise de Poids Recommandée pour la Semaine Actuelle et Objectif Total à Terme",
-      "de": "Empfohlener Gewichtszunahmebereich für die aktuelle Schwangerschaftswoche & Gesamtziel bis zur Geburt",
-      "ko": "현재 임신 주수에 따른 권장 적정 체중 증가 범위 및 만삭 시점의 총 권장 증량 목표치"
+      "en": "Current Weight Gain, Proportional Week Target Range, and 40-Week Normal-BMI Singleton Reference Goal (kg/lbs)",
+      "hi": "वर्तमान वजन वृद्धि, साप्ताहिक आनुपातिक संदर्भ सीमा एवं 40-सप्ताह का सामान्य-बीएमआई एकल लक्ष्य (किग्रा/पाउंड)",
+      "es": "Ganancia Actual, Rango Proporcional Semanal y Referencia Total de 40 Semanas para Embarazo Único con IMC Normal (kg/lbs)",
+      "fr": "Prise de Poids Actuelle, Fourchette Proportionnelle de la Semaine et Objectif de Référence 40 Semaines IMC Normal (kg/lbs)",
+      "de": "Aktuelle Gewichtszunahme, proportionaler Wochenbereich und 40-Wochen-Referenzziel bei Normal-BMI (kg/lbs)",
+      "ko": "현재 체중 증가량, 해당 주수 비례 참고 범위 및 40주 정상 BMI 단태아 기준 목표치 (kg/lbs)"
     },
     "limitations": {
-      "en": "General guide for healthy singleton pregnancies. Gestational diabetes or health risks require direct medical care.",
-      "hi": "सामान्य एकल व जुड़वां गर्भावस्था हेतु जनसंख्या दिशानिर्देश; गर्भावधि मधुमेह या उच्च रक्तचाप में व्यक्तिगत ओब्स्टेट्रिशियन सलाह अनिवार्य है।",
-      "es": "Pautas poblacionales para embarazos sin complicaciones; diabetes gestacional o preeclampsia requieren seguimiento obstétrico individualizado.",
-      "fr": "Recommandations valables pour les grossesses sans complication ; le diabète gestationnel ou la prééclampsie exigent un suivi médical personnalisé.",
-      "de": "Populationsrichtlinien für unkomplizierte Schwangerschaften; Gestationsdiabetes oder Präeklampsie erfordern individuelle fachärztliche Betreuung.",
-      "ko": "합병증이 없는 일반 임신 기준이며, 임신성 당뇨, 전자간증(임신중독증), 다태아 고위험 임신은 담당 산부인과 전문의의 개별 관리를 받아야 합니다."
+      "en": "Simplified educational estimate using only the normal pre-pregnancy BMI (18.5–24.9 kg/m²) singleton pregnancies 40-week total range (11.5–16.0 kg) scaled linearly across weeks 1–40. It does not stratify by underweight, overweight, obesity, twin pregnancies, or trimester pace; consult your obstetric provider.",
+      "hi": "यह एक सरलीकृत शैक्षिक अनुमान है जो केवल सामान्य पूर्व-गर्भावस्था बीएमआई (18.5–24.9 kg/m²) वाली एकल गर्भावस्था (singleton pregnancies) के 40-सप्ताह के कुल मानक (11.5–16.0 किग्रा) को 1–40 सप्ताहों में रैखिक रूप से विभाजित करता है। यह कम वजन, अधिक वजन, मोटापे या जुड़वां गर्भावस्था के लिए समायोजित नहीं करता है; अपने चिकित्सक से परामर्श लें।",
+      "es": "Estimación educativa simplificada que aplica de forma lineal el rango total de 40 semanas (11.5–16.0 kg) para embarazos únicos (singleton pregnancies) con IMC previo normal (18.5–24.9 kg/m²). No ajusta por bajo peso, sobrepeso, obesidad ni embarazo gemelar; consulte a su obstetra.",
+      "fr": "Estimation éducative simplifiée appliquant linéairement la plage totale de 40 semaines (11,5–16,0 kg) des grossesses uniques (singleton pregnancies) avec IMC normal (18,5–24,9 kg/m²). N'ajuste pas selon le sous-poids, surpoids, obésité ou grossesse gémellaire ; consultez votre médecin.",
+      "de": "Vereinfachte pädagogische Schätzung mit linearer Skalierung des 40-Wochen-Gesamtbereichs (11,5–16,0 kg) für Einlingsschwangerschaften (singleton pregnancies) mit normalem Ausgangs-BMI (18,5–24,9 kg/m²). Berücksichtigt weder Unter-/Übergewicht noch Zwillinge; bitte ärztlich abklären.",
+      "ko": "임신 전 정상 BMI(18.5–24.9 kg/m²) 단태아(singleton pregnancies) 40주 권장 총량(11.5–16.0 kg)만을 1~40주에 걸쳐 단순 선형 비례로 추정한 교육용 도구입니다. 저체중/과체중/비만, 쌍둥이 또는 분기별 가중치는 반영하지 않으므로 담당 산부인과 의사와 상담하세요."
     }
   }
 ];
@@ -1366,7 +1366,7 @@ const activeMethodology = methodologyMatrix;
     title={currentI18n.pageTitle}
     eyebrow={currentI18n.eyebrow}
     description={currentI18n.pageDesc}
-    returnUrl={`/${lang}/`}
+    returnUrl={lang === 'en' ? '/' : `/${lang}/`}
     returnLabel={currentI18n.returnLabel}
   >
     <div class="space-y-12">
@@ -1406,7 +1406,8 @@ const activeMethodology = methodologyMatrix;
 
           <!-- Interactive Search Input -->
           <div class="relative w-full sm:max-w-xs shrink-0">
-            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--muted-foreground)]">
+            <label for="methodologySearchInput" class="sr-only">{searchPlaceholders[lang] || searchPlaceholders.en}</label>
+            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[var(--muted-foreground)]" aria-hidden="true">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>

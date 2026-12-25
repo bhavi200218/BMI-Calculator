@@ -361,10 +361,12 @@ export function getInputVariablesGuide(inputs: InputField[] = [], lang: Locale, 
 }
 
 export function getToolInterpretationAndLimitations(slug: string, lang: Locale): DomainInterpretationGuide {
-  const isRegional = ['bmi-calculator-for-indians', 'asian-bmi-calculator', 'bmi-calculator-india'].includes(slug);
+  const isIndianRegional = ['bmi-calculator-for-indians', 'bmi-calculator-india'].includes(slug);
+  const isRegional = slug === 'asian-bmi-calculator';
   const isHydration = slug === 'water-intake-calculator';
   const isCalorieDeficit = slug === 'calorie-calculator';
   const isTdee = slug === 'tdee-calculator';
+  const isThreeDBmi = slug === '3d-bmi-calculator';
   const isBmiChart = slug === 'bmi-chart';
   const isBmr = slug === 'bmr-calculator';
   const isMetabolic = slug === 'maintenance-calorie-calculator';
@@ -384,7 +386,9 @@ export function getToolInterpretationAndLimitations(slug: string, lang: Locale):
 
   let domain = 'bmi';
   if (isBmiChart) domain = 'bmiChart';
-  if (isBmr) domain = 'bmr';
+  else if (isThreeDBmi) domain = 'threeDBmi';
+  else if (isBmr) domain = 'bmr';
+  else if (isIndianRegional) domain = 'indianRegional';
   else if (isRegional) domain = 'regional';
   else if (isHydration) domain = 'hydration';
   else if (isMacro) domain = 'macro';
@@ -746,6 +750,74 @@ export function getToolInterpretationAndLimitations(slug: string, lang: Locale):
         medicalNoticeText: 'बीएमआई चार्ट केवल शैक्षिक दृश्य स्क्रीनिंग प्रदान करते हैं। समग्र हृदय व चयापचय स्वास्थ्य के लिए डॉक्टर से परामर्श लें।'
       }
     },
+    threeDBmi: {
+      en: {
+        domain: 'threeDBmi',
+        sectionTitle: 'Oxford 2.5 Scaling & 3D Body Modeling Guide',
+        sectionSubtitle: 'How the 2.5 power exponent adjusts height distortion and powers the 3D avatar.',
+        interpretationTitle: 'Why Oxford 2.5 Diverges From Standard 2D Quetelet Math',
+        interpretationText: 'Standard BMI divides weight by height squared, treating the body like a flat two-dimensional sheet. Mathematician Prof. Nick Trefethen (University of Oxford, 2013) proposed scaling weight by height^2.5 with factor 1.3 so scores align at ~1.69 m (169 cm) while adjusting down for taller adults (> 185 cm) and up for shorter adults (< 160 cm).',
+        limitationsTitle: 'Volumetric Avatar Visualization vs. Clinical Cutoffs',
+        limitationsText: 'The interactive browser avatar visualizes approximate torso, shoulder, and hip proportions generated mathematically from height, weight, and calculated score—not an X-ray scan of muscle or visceral fat. Meanwhile, WHO medical cutoffs (18.5, 25.0, 30.0) remain officially calibrated for 2D kg/m², so treat Oxford 3D BMI as an educational height-perspective check.',
+        medicalNoticeTitle: 'Mathematical Model & Educational Scope Notice',
+        medicalNoticeText: 'Oxford 3D BMI and WebGL avatar silhouettes are educational geometry models run locally in your browser; neither constitutes a medical scan or diagnosis.'
+      },
+      es: {
+        domain: 'threeDBmi',
+        sectionTitle: 'Modelo Oxford 2.5 y Visualización Corporal 3D',
+        sectionSubtitle: 'Cómo el exponente 2.5 corrige la distorsión de estatura y genera el avatar interactivo.',
+        interpretationTitle: 'Diferencia Geométrica frente al IMC 2D de Quetelet',
+        interpretationText: 'Mientras el IMC clásico divide el peso entre la estatura al cuadrado, la ecuación de Trefethen (Oxford 2013) usa estatura^2.5 con factor 1.3, coincidiendo cerca de 1.69 m y compensando el sesgo en adultos muy altos o muy bajos.',
+        limitationsTitle: 'Avatar Matemático frente a Diagnóstico Médico',
+        limitationsText: 'El modelo 3D representa proporciones matemáticas generales en el navegador y no mide grasa visceral ni masa muscular real. Las clasificaciones clínicas oficiales de la OMS siguen basándose en 2D kg/m².',
+        medicalNoticeTitle: 'Aviso Educativo del Modelo 3D',
+        medicalNoticeText: 'La visualización tridimensional y el índice de Oxford son modelos geométricos educativos ejecutados localmente en su navegador y no sustituyen una evaluación médica.'
+      },
+      fr: {
+        domain: 'threeDBmi',
+        sectionTitle: 'Modèle d’Oxford 2,5 et Avatar Corporel 3D',
+        sectionSubtitle: 'Comment l’exposant 2,5 corrige le biais de taille et anime le modèle 3D.',
+        interpretationTitle: 'Pourquoi l’Équation d’Oxford 2,5 Diffère de l’IMC 2D',
+        interpretationText: 'Contrairement au carré de la taille (Quetelet), la formule proposée par Nick Trefethen (Oxford 2013) divise 1,3 × poids par taille^2,5, s’alignant autour de 1,69 m tout en corrigeant la surestimation chez les personnes très grandes.',
+        limitationsTitle: 'Silhouettes 3D Mathématiques vs Seuils OMS',
+        limitationsText: 'L’avatar interactif estime des proportions géométriques générales sans mesurer la graisse viscérale ou le muscle réel, et les seuils cliniques officiels de l’OMS restent basés sur l’IMC 2D.',
+        medicalNoticeTitle: 'Portée Éducative de la Visualisation 3D',
+        medicalNoticeText: 'L’avatar 3D et le score d’Oxford sont des outils géométriques locaux purement éducatifs et ne remplacent jamais un examen clinique.'
+      },
+      de: {
+        domain: 'threeDBmi',
+        sectionTitle: 'Oxford 2,5-Skalierung & 3D-Körpermodellierung',
+        sectionSubtitle: 'Wie der Exponent 2,5 Größenverzerrungen korrigiert und den 3D-Avatar steuert.',
+        interpretationTitle: 'Geometrischer Unterschied zum klassischen 2D-BMI',
+        interpretationText: 'Anders als das Quadrat der Körpergröße skaliert Trefethens Oxford-Gleichung (2013) mit Größe^2,5 und Faktor 1,3: Bei ~1,69 m stimmen beide Werte überein, während große Menschen (> 185 cm) nicht künstlich erhöht eingestuft werden.',
+        limitationsTitle: '3D-Modellgrenzen & WHO-Grenzwerte',
+        limitationsText: 'Der interaktive Browser-Avatar bildet mathematische Durchschnittsproportionen ab, keine tatsächliche Fett- oder Muskelmessung; medizinische WHO-Schwellenwerte beziehen sich weiterhin auf den 2D-BMI.',
+        medicalNoticeTitle: 'Hinweis zur mathematischen 3D-Simulation',
+        medicalNoticeText: 'Oxford-3D-BMI und WebGL-Avatar dienen ausschließlich der anschaulichen Größenorientierung im Browser und stellen keine ärztliche Diagnostik dar.'
+      },
+      ko: {
+        domain: 'threeDBmi',
+        sectionTitle: '옥스포드 2.5 보정 및 3D 아바타 모델 가이드',
+        sectionSubtitle: '2.5 지수 공식이 신장 왜곡을 보정하고 3D 체형을 구현하는 원리.',
+        interpretationTitle: '표준 2D BMI와 옥스포드 2.5 공식의 차이',
+        interpretationText: '표준 BMI는 신장의 제곱을 사용하지만, 옥스포드 대학교 트레페텐 교수(2013)가 제안한 공식은 신장의 2.5제곱과 계수 1.3을 적용해 평균 신장(~169 cm)에서는 동일하게, 장신(> 185 cm) 및 단신(< 160 cm)의 체격 왜곡을 완화합니다.',
+        limitationsTitle: '3D 아바타 시각화 한계 및 임상 기준',
+        limitationsText: '브라우저 내 3D 아바타는 입력된 키와 체중으로 추정한 기하학적 비율을 보여주며 실제 체지방이나 근육량을 스캔하지 않습니다. WHO 공식 진단 기준은 여전히 2D kg/m²를 사용합니다.',
+        medicalNoticeTitle: '교육용 기하학 모델 안내',
+        medicalNoticeText: '옥스포드 3D BMI 및 아바타 시각화는 브라우저에서 로컬 실행되는 교육용 추정 도구이며 의학적 진단을 대체하지 않습니다.'
+      },
+      hi: {
+        domain: 'threeDBmi',
+        sectionTitle: 'ऑक्सफोर्ड 2.5 स्केलिंग और 3D बॉडी मॉडल गाइड',
+        sectionSubtitle: 'समझें कि 2.5 घातांक ऊंचाई की विसंगति को कैसे सुधारता है और 3D अवतार बनाता है।',
+        interpretationTitle: 'मानक 2D बनाम ऑक्सफोर्ड 2.5 गणितीय अंतर',
+        interpretationText: 'मानक बीएमआई ऊंचाई के वर्ग का उपयोग करता है, जबकि प्रो. निक ट्रेफेथेन (ऑक्सफोर्ड, 2013) का सूत्र 1.3 × वजन / ऊंचाई^2.5 का उपयोग करता है, जो ~169 सेमी पर समान रहता है और लंबे (>185 सेमी) या छोटे (<160 सेमी) वयस्कों में स्केल का पूर्वाग्रह कम करता है।',
+        limitationsTitle: '3D विज़ुअलाइज़र की सीमाएं और WHO मानक',
+        limitationsText: 'इंटरएक्टिव 3D अवतार केवल ऊंचाई और वजन से गणितीय शारीरिक अनुपात दिखाता है, यह वास्तविक वसा या मांसपेशियों का स्कैन नहीं करता। आधिकारिक चिकित्सा श्रेणियां अभी भी 2D बीएमआई (kg/m²) पर आधारित हैं।',
+        medicalNoticeTitle: 'शैक्षिक ज्यामितीय मॉडल सूचना',
+        medicalNoticeText: 'ऑक्सफोर्ड 3D बीएमआई और ब्राउज़र अवतार केवल शैक्षिक दृश्य अनुमान हैं, न कि कोई चिकित्सकीय निदान।'
+      }
+    },
     bmi: {
       en: {
         domain: 'bmi',
@@ -814,17 +886,85 @@ export function getToolInterpretationAndLimitations(slug: string, lang: Locale):
         medicalNoticeText: 'यह कैलकुलेटर केवल शैक्षिक स्क्रीनिंग संदर्भ प्रदान करता है। व्यक्तिगत स्वास्थ्य मूल्यांकन के लिए पंजीकृत चिकित्सक से परामर्श करें और रक्तचाप, ब्लड शुगर तथा लिपिड प्रोफाइल की जांच कराएं।'
       }
     },
+    indianRegional: {
+      en: {
+        domain: 'indianRegional',
+        sectionTitle: 'Indian ICMR Cutoffs & Abdominal Risk Context',
+        sectionSubtitle: 'Why Indian clinical consensus applies a 25.0 kg/m² obesity threshold and waist limits.',
+        interpretationTitle: 'ICMR Consensus (2009) & South Asian Cardiometabolic Risk',
+        interpretationText: 'Under the Indian Consensus Group guidelines (Misra et al., 2009), healthy BMI for Indian adults sits between 18.5 and 22.9 kg/m², overweight spans 23.0 to 24.9 kg/m², and obesity begins at 25.0 kg/m². Clinical studies in Indian populations document higher visceral fat, hepatic fat, and early insulin resistance despite smaller limb musculature.',
+        limitationsTitle: 'Mandatory Waist & Diet Context in India',
+        limitationsText: 'Because normal-BMI adults in India can still carry visceral abdominal fat, doctors pair BMI with waist size—flagging higher risk at 90 cm or above in Indian men and 80 cm or above in Indian women. Refined-grain diets and low physical activity can elevate central fat even when total body weight looks unremarkable.',
+        medicalNoticeTitle: 'Indian Preventive Screening Guidance',
+        medicalNoticeText: 'If your Indian BMI is 23.0 kg/m² or higher—or your waist reaches 90 cm (men) / 80 cm (women)—consider routine fasting glucose, HbA1c, blood pressure, and lipid screening with a physician.'
+      },
+      es: {
+        domain: 'indianRegional',
+        sectionTitle: 'Puntos de Corte ICMR para India y Riesgo Abdominal',
+        sectionSubtitle: 'Por qué el consenso clínico indio aplica obesidad desde 25.0 kg/m² y control de cintura.',
+        interpretationTitle: 'Consenso ICMR (2009) para Adultos Indios',
+        interpretationText: 'Según el consenso indio (Misra et al., 2009), el rango saludable es 18.5–22.9 kg/m², sobrepeso 23.0–24.9 kg/m² y obesidad desde 25.0 kg/m² debido a la mayor grasa visceral abdominal en adultos del sur de Asia.',
+        limitationsTitle: 'Control Obligatorio de Cintura',
+        limitationsText: 'Además del IMC, las guías indias vigilan la circunferencia de cintura a partir de ≥ 90 cm en hombres y ≥ 80 cm en mujeres para detectar resistencia a la insulina temprana.',
+        medicalNoticeTitle: 'Recomendación de Cribado Clínico',
+        medicalNoticeText: 'Con un IMC ≥ 23.0 kg/m² en adultos indios, consulte con su médico controles de glucemia, HbA1c y perfil lipídico.'
+      },
+      fr: {
+        domain: 'indianRegional',
+        sectionTitle: 'Seuils Indiens ICMR et Risque Abdominal',
+        sectionSubtitle: 'Pourquoi le consensus indien fixe l’obésité dès 25,0 kg/m² avec suivi du tour de taille.',
+        interpretationTitle: 'Consensus ICMR (2009) pour l’Inde',
+        interpretationText: 'Selon le consensus indien (Misra et al., 2009), la zone saine est 18,5–22,9 kg/m², le surpoids 23,0–24,9 kg/m² et l’obésité commence à 25,0 kg/m² en raison d’une adiposité viscérale plus précoce.',
+        limitationsTitle: 'Tour de Taille Complémentaire',
+        limitationsText: 'Le suivi associe le tour de taille (risque dès ≥ 90 cm chez l’homme et ≥ 80 cm chez la femme en Inde) afin de dépister l’insulinorésistance même à poids modéré.',
+        medicalNoticeTitle: 'Suivi Préventif',
+        medicalNoticeText: 'En cas d’IMC ≥ 23,0 kg/m², un bilan glycémique (HbA1c) et lipidique régulier est conseillé avec un médecin.'
+      },
+      de: {
+        domain: 'indianRegional',
+        sectionTitle: 'Indische ICMR-Grenzwerte & Bauchumfangskontrolle',
+        sectionSubtitle: 'Warum indische Leitlinien Adipositas bereits ab 25,0 kg/m² einstufen.',
+        interpretationTitle: 'ICMR-Konsens (2009) für indische Erwachsene',
+        interpretationText: 'Nach dem indischen Konsens (Misra et al., 2009) liegt Normalgewicht bei 18,5–22,9 kg/m², Übergewicht bei 23,0–24,9 kg/m² und Adipositas ab 25,0 kg/m² wegen erhöhter viszeraler Fettverteilung.',
+        limitationsTitle: 'Ergänzende Taillenmessung',
+        limitationsText: 'Ergänzend wird der Taillenumfang kontrolliert (erhöhtes Risiko ab ≥ 90 cm bei Männern, ≥ 80 cm bei Frauen), um metabolische Risiken frühzeitig zu erkennen.',
+        medicalNoticeTitle: 'Medizinischer Vorsorgehinweis',
+        medicalNoticeText: 'Ab einem BMI von 23,0 kg/m² empfiehlt sich eine ärztliche Kontrolle von Blutzucker, HbA1c und Blutfetten.'
+      },
+      ko: {
+        domain: 'indianRegional',
+        sectionTitle: '인도 ICMR 기준치 및 복부 비만 관리',
+        sectionSubtitle: '인도 합의 지침이 비만 기준을 25.0 kg/m²로 낮추고 허리둘레를 병행하는 이유.',
+        interpretationTitle: '인도 ICMR 합의 기준 (Misra et al., 2009)',
+        interpretationText: '인도 의학계 합의 기준에 따라 정상 범위는 18.5~22.9 kg/m², 과체중은 23.0~24.9 kg/m², 비만은 25.0 kg/m² 이상으로 정의되어 남아시아인의 조기 내장지방 축적을 반영합니다.',
+        limitationsTitle: '허리둘레 병행 측정 필요성',
+        limitationsText: '정상 BMI라도 복부 비만이 동반될 수 있으므로 남성 90cm, 여성 80cm 이상의 허리둘레 기준을 함께 확인해야 합니다.',
+        medicalNoticeTitle: '예방적 건강 검진 권고',
+        medicalNoticeText: 'BMI 23.0 kg/m² 이상이거나 허리둘레 기준을 초과하는 경우 공복 혈당 및 HbA1c 검사를 권장합니다.'
+      },
+      hi: {
+        domain: 'indianRegional',
+        sectionTitle: 'भारतीय ICMR मानक और पेट की चर्बी का जोखिम',
+        sectionSubtitle: 'भारत में 25.0 kg/m² पर मोटापा श्रेणी और कमर माप की जांच क्यों जरूरी है।',
+        interpretationTitle: 'ICMR और भारतीय आम सहमति दिशानिर्देश (2009)',
+        interpretationText: 'भारतीय आम सहमति (मिश्रा व अन्य, 2009) के अनुसार भारतीय वयस्कों में 18.5–22.9 kg/m² सामान्य, 23.0–24.9 kg/m² ओवरवेट और 25.0 kg/m² से अधिक मोटापा माना जाता है, क्योंकि भारतीय आबादी में कम वजन पर भी पेट के भीतर चर्बी अधिक जमा होती है।',
+        limitationsTitle: 'कमर के घेरे की जांच क्यों जरूरी है?',
+        limitationsText: 'सामान्य बीएमआई होने पर भी भारतीय वयस्कों में पेट की चर्बी हो सकती है। इसलिए पुरुषों में 90 सेमी और महिलाओं में 80 सेमी या उससे अधिक कमर होने पर स्वास्थ्य जांच करानी चाहिए।',
+        medicalNoticeTitle: 'चिकित्सीय जांच सलाह',
+        medicalNoticeText: 'यदि आपका बीएमआई 23.0 kg/m² या कमर 90/80 सेमी से अधिक है, तो डॉक्टर से फास्टिंग शुगर, HbA1c और लिपिड जांच कराएं।'
+      }
+    },
     regional: {
       en: {
         domain: 'regional',
-        sectionTitle: 'Regional Action Points & Population Specificity',
-        sectionSubtitle: 'Distinguishing international WHO classifications from population-specific public-health intervention triggers.',
-        interpretationTitle: 'WHO Asian Action Points (2004) & ICMR Guidelines (2009)',
-        interpretationText: 'Research shows that Asian adults face higher risks of diabetes and heart issues at lower BMI scores. The WHO set 23.0 kg/m² as a point of increased risk. It set 27.5 kg/m² as high risk for Asian populations. In India, health guidelines suggest keeping your BMI between 18.5 and 22.9 kg/m² for the best long-term wellness.',
-        limitationsTitle: 'Public-Health Triggers vs Individual Diagnosis',
-        limitationsText: 'These regional thresholds serve as public health guides, not personal medical diagnoses. Many people of Asian background carry more belly fat with less muscle. Because of this shape, doctors also check waist size. Health risks rise when waist size passes 90 cm for men or 80 cm for women.',
-        medicalNoticeTitle: 'Cardiometabolic Screening Recommendation',
-        medicalNoticeText: 'A healthy regional BMI does not rule out all health issues. Regular checkups for blood sugar and cholesterol remain essential for lasting heart health.'
+        sectionTitle: 'WHO Asian Action Points & Multi-Country Context',
+        sectionSubtitle: 'How WHO public-health triggers (23.0 and 27.5) guide screening across East and Southeast Asia.',
+        interpretationTitle: 'WHO Expert Consultation Continuum (Lancet 2004)',
+        interpretationText: 'The 2004 WHO Expert Consultation preserved 18.5–24.9 kg/m² as the universal international reference while introducing stepped Asian public-health action triggers at 23.0 kg/m² (moderate risk) and 27.5 kg/m² (high risk). Country-level epidemiology across East Asia applies similar shifts, such as the Working Group on Obesity in China (Zhou, 2002) using 24.0 kg/m² (overweight) and 28.0 kg/m² (obesity).',
+        limitationsTitle: 'Public-Health Triggers vs. Body-Build Diversity',
+        limitationsText: 'Because Asia spans distinct populations from East Asia to Southeast Asia and the Indian Subcontinent, no single cutoff fits every country identically. Adults evaluating abdominal risk can also check waist-to-height ratio (using the Ashwell & Gibson < 0.50 screening boundary) rather than relying on total weight alone.',
+        medicalNoticeTitle: 'Pan-Asian Cardiometabolic Screening Notice',
+        medicalNoticeText: 'Regional action triggers indicate earlier lifestyle follow-up rather than an automatic clinical diagnosis. Pair scores above 23.0 kg/m² with blood glucose, lipid, and blood pressure checkups.'
       },
       es: {
         domain: 'regional',
@@ -885,14 +1025,14 @@ export function getToolInterpretationAndLimitations(slug: string, lang: Locale):
     calorieDeficit: {
       en: {
         domain: 'calorieDeficit',
-        sectionTitle: 'Safe Calorie Cuts & Fat Loss Guide',
-        sectionSubtitle: 'Steady fat loss targets that protect energy and lean muscle.',
-        interpretationTitle: 'The 3,500 kcal Rule vs. Real Weight Loss',
-        interpretationText: 'A calorie deficit means eating less food fuel than you burn each day. Old rules said cut 3,500 calories to drop one pound of fat. Real weight loss slows gently as your body gets lighter. A cut of 300 to 500 calories per day works best for most adults. Eat good protein and lift weights to hold muscle while dropping fat.',
-        limitationsTitle: 'Hunger Shifts & Weight Plateaus',
-        limitationsText: 'Food math relies on honest daily logs. Over weeks, your body may feel hungrier or move less without you noticing. That can slow down scale drops. Track trends every four weeks and adjust calories calmly.',
-        medicalNoticeTitle: 'Low-Calorie Safety Notice',
-        medicalNoticeText: 'Diets under 1,200 calories a day need doctor care. Crash diets cause weak energy and missed nutrients. Speak with a doctor or dietitian before starting strict meal cuts.'
+        sectionTitle: 'Goal Calorie Deficits & Dynamic Weight Loss',
+        sectionSubtitle: 'Why daily calorie targets adjust dynamically as weight drops.',
+        interpretationTitle: 'Dynamic NIH Energy Modeling vs. Static 3,500 kcal Estimates',
+        interpretationText: 'Traditional dieting assumed cutting 3,500 kcal always removes exactly one pound forever. Research by Dr. Kevin Hall at the National Institutes of Health (NIH) shows that as scale weight falls, both resting burn and movement cost drop gently—meaning fat loss tapers unless targets are reviewed every 5 to 7 kg lost. Choosing a 300 to 500 kcal deficit paired with resistance training and adequate protein helps protect lean muscle.',
+        limitationsTitle: 'Individual Energy Floors & Planned Diet Breaks',
+        limitationsText: 'Minimum safe calorie intake varies substantially with body size, lean mass, and daily activity rather than a single universal number, though public-health summaries commonly caution against dropping below roughly 1,200 kcal/day (women) or 1,500 kcal/day (men) outside medical supervision due to protein and micronutrient shortfalls. Planned 1-to-2-week breaks at estimated maintenance may help ease psychological diet fatigue for some people, though clinical trials show mixed outcomes on total fat loss or resting metabolism compared with continuous dieting.',
+        medicalNoticeTitle: 'Calorie Target Safety Notice',
+        medicalNoticeText: 'These meal goals are educational starting points for healthy adults. Consult a physician or registered dietitian before attempting rapid weight loss or very-low-calorie plans.'
       },
       es: {
         domain: 'calorieDeficit',
@@ -1294,14 +1434,14 @@ export function getToolInterpretationAndLimitations(slug: string, lang: Locale):
 metabolic: {
       en: {
         domain: 'metabolic',
-        sectionTitle: 'Daily Calories & Energy Burn Guide',
-        sectionSubtitle: 'How your body burns calories at rest and during daily exercise.',
-        interpretationTitle: 'Daily Burn and Energy Balance',
-        interpretationText: 'Your resting burn (BMR) is what your body burns just staying alive. It powers basic needs like breathing, heart rate, and cell repair. Your daily burn (TDEE) adds the energy you use walking and working out. Eating at maintenance keeps your weight steady. Eating less creates a calorie deficit to lose fat. Eating more helps you gain muscle.',
-        limitationsTitle: 'Formula Accuracy and Body Variance',
-        limitationsText: 'Calorie formulas give a close estimate, usually within 10% to 15% of your true burn. Real needs vary from person to person. Muscle mass, age, and genetics all play a role. Track your daily weight for three weeks. Then adjust your food based on real results.',
-        medicalNoticeTitle: 'Nutrition Guidance Notice',
-        medicalNoticeText: 'Calorie targets are educational guides. Speak with a doctor or dietitian before starting a strict diet, especially if you have a health condition.'
+        sectionTitle: 'Weight Equilibrium & Scale Calibration Guide',
+        sectionSubtitle: 'How to verify your true weight-stability intake across 21 days.',
+        interpretationTitle: 'Finding Your Personal Equilibrium Point',
+        interpretationText: 'Maintenance calories represent energy equilibrium: the daily calorie intake at which average body fat and scale weight remain level over weeks. Unlike structured fat-loss diets, maintaining weight supports full gym recovery, thyroid balance, and comfortable hunger signals—making it an ideal baseline before starting a cut or during scheduled diet breaks.',
+        limitationsTitle: 'Verifying Formula Output With 3-Week Averages',
+        limitationsText: 'Predictive equations land within roughly 10% to 15% of measured lab expenditure for most adults. Because day-to-day scale weight swings with sodium, carbohydrates, and hydration, test your calculated maintenance number for 14 to 21 days by comparing weekly morning averages and adjusting by 150 kcal if your trend drifts.',
+        medicalNoticeTitle: 'Maintenance Calibration Notice',
+        medicalNoticeText: 'Weight-stability targets apply to healthy adults. Unexplained weight shifts despite steady eating should be evaluated by a physician.'
       },
       es: {
         domain: 'metabolic',
@@ -1498,14 +1638,14 @@ metabolic: {
     cardio: {
       en: {
         domain: 'cardio',
-        sectionTitle: 'Heart Rate Training Zones & Intensity Guide',
-        sectionSubtitle: 'How to use target pulse levels for safe, effective workouts.',
-        interpretationTitle: 'Training Intensity & The Karvonen Method',
-        interpretationText: 'Heart zones help you train at the right pace. Lower zones build your aerobic base and burn fat. Higher zones build speed and muscle power. The Karvonen formula uses your resting pulse. This gives you a more accurate workout target than simple age formulas.',
-        limitationsTitle: 'Factors That Change Your Pulse',
-        limitationsText: 'Age formulas give a good start. But your true peak pulse can vary by 10 to 12 beats per minute. Blood pressure medicine, caffeine, water intake, heat, and stress all change your pulse. Slow down if you feel dizzy or short of breath.',
-        medicalNoticeTitle: 'Cardiovascular Safety Notice',
-        medicalNoticeText: 'Talk to your doctor before starting hard workouts. This is vital if you have high blood pressure or heart conditions.'
+        sectionTitle: 'Karvonen Heart Rate Reserve (HRR) Conditioning Guide',
+        sectionSubtitle: 'Measuring true morning resting pulse to personalize aerobic effort zones.',
+        interpretationTitle: 'Why Resting Heart Rate Refines Your Target Zones',
+        interpretationText: 'Unlike simple age-only formulas that assign identical Zone 2 numbers to a sedentary office worker and a marathoner of the same age, the Karvonen equation weights your usable reserve (HRmax minus Resting Heart Rate). Because regular endurance training enlarges stroke volume and lowers morning pulse into the 45–58 bpm range, adding Resting HR back in shifts training brackets appropriately so fit hearts avoid under-training.',
+        limitationsTitle: 'Measuring True Morning RHR & Medication Caveats',
+        limitationsText: 'Measure resting heart rate upon waking while still lying quietly in bed across three mornings before coffee or standing up. Notice that beta-blocker medications blunt exercise pulse curves (making the Talk Test or perceived exertion safer than HR formulas), and summer heat or dehydration can push pulse upward mid-run.',
+        medicalNoticeTitle: 'Karvonen Cardiovascular Clearance Notice',
+        medicalNoticeText: 'Consult your physician before vigorous threshold or sprint intervals, especially if you experience chest tightness, dizziness, hypertension, or take heart-rate lowering medications.'
       },
       es: {
         domain: 'cardio',

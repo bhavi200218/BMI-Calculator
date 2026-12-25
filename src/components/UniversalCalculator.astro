@@ -104,7 +104,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
       if (input.type === 'select') {
         return (
           <div class="space-y-2">
-            <label class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)]">{labelStr}</label>
+            <label for={`input-${calculator.slug}-${input.id}`} class="block text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)]">{labelStr}</label>
             <select id={`input-${calculator.slug}-${input.id}`} class="matte-input w-full px-3.5 sm:px-4 py-3 sm:py-3.5 text-base sm:text-lg font-bold rounded-[var(--radius-sm)] cursor-pointer h-[50px] sm:h-[56px] border-[1.5px] border-[var(--border)] bg-[var(--input)] text-[var(--foreground)]">
               {input.options?.map(opt => (
                 <option value={opt.value} class="bg-[var(--card)] text-[var(--foreground)] font-bold text-base">
@@ -125,7 +125,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
           <div class="space-y-2">
             <!-- Metric Height -->
             <div id={`metricHeightGroup-${calculator.slug}`} class="space-y-2">
-              <label class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
+              <label for={`input-${calculator.slug}-height`} class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
                 <span>{labelStr}</span>
                 <span class="text-[var(--accent)] font-bold">{cmLabel}</span>
               </label>
@@ -136,19 +136,21 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
 
             <!-- Imperial Height -->
             <div id={`imperialHeightGroup-${calculator.slug}`} class="hidden space-y-2">
-              <label class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)]">{labelStr}</label>
+              <span class="block text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)]">{labelStr}</span>
               <div class="grid grid-cols-2 gap-2 sm:gap-3">
                 <div class="relative">
+                  <label for={`input-${calculator.slug}-height-ft`} class="sr-only">{`${labelStr} (${ftLabel})`}</label>
                   <input type="number" id={`input-${calculator.slug}-height-ft`} placeholder=""
                     class="matte-input w-full px-3.5 sm:px-4 py-3 sm:py-3.5 text-xl sm:text-2xl font-bold rounded-[var(--radius-sm)]"
                     inputmode="decimal" />
-                  <span class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-xs font-display font-bold text-[var(--accent)] uppercase">{ftLabel}</span>
+                  <span aria-hidden="true" class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-xs font-display font-bold text-[var(--accent)] uppercase">{ftLabel}</span>
                 </div>
                 <div class="relative">
+                  <label for={`input-${calculator.slug}-height-in`} class="sr-only">{`${labelStr} (${inLabel})`}</label>
                   <input type="number" id={`input-${calculator.slug}-height-in`} placeholder=""
                     class="matte-input w-full px-3.5 sm:px-4 py-3 sm:py-3.5 text-xl sm:text-2xl font-bold rounded-[var(--radius-sm)]"
                     inputmode="decimal" />
-                  <span class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-xs font-display font-bold text-[var(--accent)] uppercase">{inLabel}</span>
+                  <span aria-hidden="true" class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-xs font-display font-bold text-[var(--accent)] uppercase">{inLabel}</span>
                 </div>
               </div>
             </div>
@@ -162,7 +164,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
         const lbLabel = { en: 'lbs', es: 'lbs', fr: 'lbs', de: 'lbs', ko: 'lbs', hi: 'पाउंड' }[lang];
         return (
           <div class="space-y-2">
-            <label class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
+            <label for={`input-${calculator.slug}-${input.id}`} class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
               <span>{labelStr}</span>
               <span id={`weightUnitLabel-${calculator.slug}-${input.id}`} class="text-[var(--accent)] font-bold">{kgLabel}</span>
             </label>
@@ -178,7 +180,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
         const bpmLabel = { en: 'BPM', es: 'BPM', fr: 'BPM', de: 'BPM', ko: 'BPM', hi: 'बीपीएम' }[lang];
         return (
           <div class="space-y-2">
-            <label class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
+            <label for={`input-${calculator.slug}-${input.id}`} class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
               <span>{labelStr}</span>
               <span class="text-[var(--accent)] font-bold">{bpmLabel}</span>
             </label>
@@ -193,13 +195,14 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
       if (['waist', 'hip', 'neck'].includes(input.id)) {
         const cmLabel = { en: 'cm', es: 'cm', fr: 'cm', de: 'cm', ko: 'cm', hi: 'सेमी' }[lang];
         const inLabel = { en: 'in', es: 'in', fr: 'in', de: 'in', ko: '인치', hi: 'इंच' }[lang];
+        const hideInitialHip = calculator.slug === 'body-fat-calculator' && input.id === 'hip';
         return (
-          <div class="space-y-2">
-            <label class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
+          <div id={`inputGroup-${calculator.slug}-${input.id}`} class={`space-y-2 ${hideInitialHip ? 'hidden' : ''}`}>
+            <label for={`input-${calculator.slug}-${input.id}`} class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)] flex items-center justify-between">
               <span>{labelStr}</span>
               <span id={`unitLabel-${calculator.slug}-${input.id}`} class="text-[var(--accent)] font-bold" data-metric-unit={cmLabel} data-imperial-unit={inLabel}>{cmLabel}</span>
             </label>
-            <input type="number" id={`input-${calculator.slug}-${input.id}`} placeholder="" required
+            <input type="number" id={`input-${calculator.slug}-${input.id}`} placeholder="" required={!hideInitialHip}
               class="matte-input w-full px-3.5 sm:px-4 py-3 sm:py-3.5 text-xl sm:text-2xl font-bold rounded-[var(--radius-sm)]"
               inputmode="decimal" />
           </div>
@@ -209,7 +212,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
       // Default Numeric input
       return (
         <div class="space-y-2">
-          <label class="text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)]">{labelStr}</label>
+          <label for={`input-${calculator.slug}-${input.id}`} class="block text-xs font-display font-bold uppercase tracking-[0.2em] text-[var(--foreground)]">{labelStr}</label>
           <input type="number" id={`input-${calculator.slug}-${input.id}`} placeholder="" required
             class="matte-input w-full px-3.5 sm:px-4 py-3 sm:py-3.5 text-xl sm:text-2xl font-bold rounded-[var(--radius-sm)]"
             inputmode="numeric" />
@@ -399,9 +402,29 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
     if (iBtn) iBtn.addEventListener('click', () => applyUnitSystem('imperial'));
 
     // Initialize
+    function syncSexSpecificFields() {
+      if (slug !== 'body-fat-calculator') return;
+      const genderSelect = document.getElementById(`input-${slug}-gender`);
+      const hipGroup = document.getElementById(`inputGroup-${slug}-hip`);
+      const hipInput = document.getElementById(`input-${slug}-hip`);
+      if (!genderSelect || !hipGroup || !hipInput) return;
+      const isFemale = genderSelect.value === 'female';
+      hipGroup.classList.toggle('hidden', !isFemale);
+      hipInput.required = isFemale;
+    }
+
+    const genderSelectEl = document.getElementById(`input-${slug}-gender`);
+    if (genderSelectEl) {
+      genderSelectEl.addEventListener('change', () => {
+        syncSexSpecificFields();
+        if (hasCalculated) runCalculation(false);
+      });
+    }
+
     function initUserUnit() {
       const stored = localStorage.getItem('bmiUnit') || 'metric';
       applyUnitSystem(stored);
+      syncSexSpecificFields();
     }
     initUserUnit();
 
@@ -454,16 +477,33 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
         if (isNaN(wVal) || wVal <= 0 || isNaN(hVal) || hVal <= 0) missing = true;
       }
 
-      // Body fat check (waist and neck required)
+      // Body fat check (waist and neck required; hip required for female only)
       if (slug === 'body-fat-calculator') {
         const wVal = parseFloat(val('waist'));
         const nVal = parseFloat(val('neck'));
+        const gVal = val('gender');
         if (isNaN(wVal) || wVal <= 0 || isNaN(nVal) || nVal <= 0) missing = true;
+        if (gVal === 'female') {
+          const hipVal = parseFloat(val('hip'));
+          if (isNaN(hipVal) || hipVal <= 0) missing = true;
+        }
+      }
+
+      // Waist check for diabetes risk screener
+      if (slug === 'diabetes-risk-calculator') {
+        const wVal = parseFloat(val('waist'));
+        if (isNaN(wVal) || wVal <= 0) missing = true;
+      }
+
+      // Resting heart rate check for Karvonen
+      if (slug === 'karvonen-heart-rate-calculator') {
+        const rVal = parseFloat(val('rhr'));
+        if (isNaN(rVal) || rVal <= 0) missing = true;
       }
 
       // Age check for age-dependent calculators
       const ageEl = document.getElementById(`input-${slug}-age`);
-      if (ageEl && ['bmr-calculator', 'tdee-calculator', 'calorie-calculator', 'maintenance-calorie-calculator', 'heart-rate-zone-calculator', 'karvonen-heart-rate-calculator',  'pregnancy-weight-gain-calculator'].includes(slug)) {
+      if (ageEl && ['bmr-calculator', 'tdee-calculator', 'calorie-calculator', 'maintenance-calorie-calculator', 'heart-rate-zone-calculator', 'karvonen-heart-rate-calculator', 'pregnancy-weight-gain-calculator', 'diabetes-risk-calculator', '1rm-calculator'].includes(slug)) {
         const aVal = parseFloat(val('age'));
         if (isNaN(aVal) || aVal <= 0) missing = true;
       }
@@ -806,33 +846,45 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
           };
         }
         else if (slug === 'karvonen-heart-rate-calculator') {
-          const rhrVal = parseFloat(val('rhr')) || 60;
+          const rhrVal = parseFloat(val('rhr')) || 0;
           const maxHr = 220 - ageNum;
+          if (rhrVal <= 0 || rhrVal >= maxHr) {
+            if (errorMsgEl) {
+              const rhrErrs = {
+                en: 'Resting heart rate must be lower than estimated max heart rate (220 - age).',
+                es: 'La frecuencia cardíaca en reposo debe ser menor que la FC máxima estimada (220 - edad).',
+                fr: 'La fréquence cardiaque au repos doit être inférieure à la FC maximale estimée (220 - âge).',
+                de: 'Der Ruhepuls muss unter der geschätzten maximalen Herzfrequenz (220 - Alter) liegen.',
+                ko: '안정시 심박수는 추정 최대 심박수(220 - 나이)보다 낮아야 합니다.',
+                hi: 'विश्राम हृदय गति अनुमानित अधिकतम हृदय गति (220 - आयु) से कम होनी चाहिए।'
+              };
+              errorMsgEl.textContent = rhrErrs[lang] || rhrErrs.en;
+              errorMsgEl.classList.remove('hidden');
+            }
+            return;
+          }
           const hrr = Math.max(0, maxHr - rhrVal);
 
           const zone1Min = Math.round(rhrVal + (hrr * 0.5));
           const zone1Max = Math.round(rhrVal + (hrr * 0.6));
           const zone2Min = Math.round(rhrVal + (hrr * 0.6));
           const zone2Max = Math.round(rhrVal + (hrr * 0.7));
+          const zone3Min = Math.round(rhrVal + (hrr * 0.7));
+          const zone3Max = Math.round(rhrVal + (hrr * 0.8));
+          const zone4Min = Math.round(rhrVal + (hrr * 0.8));
+          const zone4Max = Math.round(rhrVal + (hrr * 0.9));
+          const zone5Min = Math.round(rhrVal + (hrr * 0.9));
+          const zone5Max = Math.round(rhrVal + (hrr * 1.0));
 
           calculated = {
             primary: { value: `${zone2Min} - ${zone2Max}`, label: { en: 'Karvonen Fat Burn Zone (60-70%)', es: 'Zona Quema Grasa (60-70%)', fr: 'Zone Brûle-Graisse (60-70%)', de: 'Karvonen Fettverbrennung (60-70%)', ko: 'Karvonen 지방 연소 구간 (60-70%)', hi: 'कार्वोनेन फैट बर्न ज़ोन (60-70%)' }, unit: 'bpm' },
             secondary: [
-              { label: { en: 'Zone 1: Warm-up (50-60%)', es: 'Zona 1: Calentamiento (50-60%)', fr: 'Zone 1: Échauffement (50-60%)', de: 'Zone 1: Aufwärmen (50-60%)', ko: 'Zone 1: 웜업/회복 (50-60%)', hi: 'ज़ोन 1: वार्म-अप (50-60%)' }, value: `${zone1Min} - ${zone1Max}`, unit: 'bpm' },
+              { label: { en: 'Zone 1: Warm-up / Recovery (50-60%)', es: 'Zona 1: Calentamiento (50-60%)', fr: 'Zone 1: Échauffement (50-60%)', de: 'Zone 1: Aufwärmen (50-60%)', ko: 'Zone 1: 웜업/회복 (50-60%)', hi: 'ज़ोन 1: वार्म-अप (50-60%)' }, value: `${zone1Min} - ${zone1Max}`, unit: 'bpm' },
+              { label: { en: 'Zone 2: Endurance / Fat Loss (60-70%)', es: 'Zona 2: Resistencia (60-70%)', fr: 'Zone 2: Endurance (60-70%)', de: 'Zone 2: Ausdauer (60-70%)', ko: 'Zone 2: 지구력/지방연소 (60-70%)', hi: 'ज़ोन 2: एंड्योरेंस (60-70%)' }, value: `${zone2Min} - ${zone2Max}`, unit: 'bpm' },
+              { label: { en: 'Zone 3: Aerobic Cardio (70-80%)', es: 'Zona 3: Cardio Aeróbico (70-80%)', fr: 'Zone 3: Cardio Aérobie (70-80%)', de: 'Zone 3: Aerobes Training (70-80%)', ko: 'Zone 3: 유산소 카디오 (70-80%)', hi: 'ज़ोन 3: एरोबिक कार्डियो (70-80%)' }, value: `${zone3Min} - ${zone3Max}`, unit: 'bpm' },
+              { label: { en: 'Zone 4: Anaerobic Threshold (80-90%)', es: 'Zona 4: Umbral Anaeróbico (80-90%)', fr: 'Zone 4: Seuil Anaérobie (80-90%)', de: 'Zone 4: Anaerobe Schwelle (80-90%)', ko: 'Zone 4: 무산소 역치 (80-90%)', hi: 'ज़ोन 4: एनएरोबिक थ्रेशोल्ड (80-90%)' }, value: `${zone4Min} - ${zone4Max}`, unit: 'bpm' },
+              { label: { en: 'Zone 5: Maximum Peak (90-100%)', es: 'Zona 5: Pico Maximum (90-100%)', fr: 'Zone 5: Pic Maximum (90-100%)', de: 'Zone 5: Maximalleistung (90-100%)', ko: 'Zone 5: 최대 피크 (90-100%)', hi: 'ज़ोन 5: अधिकतम पीक (90-100%)' }, value: `${zone5Min} - ${zone5Max}`, unit: 'bpm' },
               { label: { en: 'Heart Rate Reserve (HRR)', es: 'Reserva de Frecuencia Cardíaca', fr: 'Réserve Cardiaque (HRR)', de: 'Herzfrequenzreserve', ko: '심박 예비능 (HRR)', hi: 'हार्ट रेट रिजर्व' }, value: hrr, unit: 'bpm' }
-            ]
-          };
-        }
-        else if (slug === '1rm-calculator' ) {
-          const liftW = parseFloat(val('weight')) || 0;
-          const reps = parseInt(val('age')) || 1;
-          const epley1RM = liftW * (1 + (reps / 30));
-          const brzycki1RM = reps < 37 ? liftW * (36 / (37 - reps)) : epley1RM;
-
-          calculated = {
-            primary: { value: Math.round(epley1RM), label: { en: 'Estimated 1RM (Epley)', es: '1RM Estimado (Epley)', fr: '1RM Estimé (Epley)', de: 'Geschätzter 1RM (Epley)', ko: 'Epley 추정 1RM', hi: 'अनुमानित 1RM (Epley)' }, unit: currentUnitSystem === 'imperial' ? 'lbs' : 'kg' },
-            secondary: [
-              { label: { en: 'Brzycki Formula 1RM', es: 'Fórmula Brzycki 1RM', fr: 'Formule Brzycki 1RM', de: 'Brzycki Formel 1RM', ko: 'Brzycki 추정 1RM', hi: 'ब्रज़िकी 1RM' }, value: Math.round(brzycki1RM), unit: currentUnitSystem === 'imperial' ? 'lbs' : 'kg' }
             ]
           };
         }
@@ -842,13 +894,12 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
           const waistLimit = isM ? 94 : 80;
           const waistHigh = isM ? 102 : 88;
 
-          // 4-Factor Educational Scoring (0 to 13 points total)
-          // 1. Age points (0-4)
+          // 4-Factor Educational Scoring (0 to 13 points total, matched identically to calculators.ts)
+          // 1. Age points (<45 -> 0, 45-54 -> 2, 55-64 -> 3, 65+ -> 4)
           let agePts = 0;
           if (ageNum >= 65) agePts = 4;
           else if (ageNum >= 55) agePts = 3;
           else if (ageNum >= 45) agePts = 2;
-          else if (ageNum >= 35) agePts = 1;
 
           // 2. BMI points (0-3)
           let bmiPts = 0;
@@ -875,20 +926,27 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
             hi: 'अंक'
           }[lang] || 'Points';
 
-          const waistStatusStr = waistCm > 0
-            ? (waistCm >= waistLimit
-                ? ({ en: 'Above Reference', es: 'Sobre Referencia', fr: 'Au-dessus Référence', de: 'Über Referenzwert', ko: '기준치 초과', hi: 'संदर्भ से अधिक' }[lang] || 'Above Reference')
-                : ({ en: 'Within Reference', es: 'En Referencia', fr: 'Dans la Norme', de: 'Im Normbereich', ko: '기준치 이내', hi: 'संदर्भ के भीतर' }[lang] || 'Within Reference'))
-            : ({ en: 'Not Provided', es: 'No Proporcionado', fr: 'Non Fourni', de: 'Nicht Angegeben', ko: '미입력', hi: 'उपलब्ध नहीं' }[lang] || 'Not Provided');
+          const waistStatusStr = waistCm >= waistLimit
+            ? ({ en: 'Elevated Visceral Risk', es: 'Riesgo Visceral Elevado', fr: 'Risque Viscéral Élevé', de: 'Erhöhtes viszerales Risiko', ko: '복부 내장지방 주의', hi: 'उच्च आंतरिक वसा जोखिम' }[lang] || 'Elevated Visceral Risk')
+            : ({ en: 'Standard Healthy Waist', es: 'Cintura Estándar Saludable', fr: 'Tour de Taille Normal', de: 'Normale Taillenweite', ko: '정상 건강 둘레', hi: 'सामान्य स्वस्थ कमर' }[lang] || 'Standard Healthy Waist');
 
-          const toolStatusStr = {
-            en: 'Unvalidated Educational Score',
-            es: 'Puntuación Educativa No Validada',
-            fr: 'Score Éducatif Non Validé',
-            de: 'Nicht validierter pädagogischer Score',
-            ko: '검증되지 않은 교육용 점수',
-            hi: 'गैर-सत्यापित शैक्षिक स्कोर'
-          }[lang] || 'Unvalidated Educational Score';
+          const assessmentTypeStr = {
+            en: '4-Factor Lifestyle Index (Unvalidated)',
+            es: 'Índice de Estilo de Vida de 4 Factores (No Validado)',
+            fr: 'Indice de Mode de Vie à 4 Facteurs (Non Validé)',
+            de: '4-Faktoren-Lebensstil-Index (Nicht validiert)',
+            ko: '4요소 생활습관 지표 (검증되지 않은 교육용 도구)',
+            hi: '4-कारक जीवनशैली सूचकांक (गैर-सत्यापित)'
+          }[lang] || '4-Factor Lifestyle Index (Unvalidated)';
+
+          const advisoryNoticeStr = {
+            en: 'Unvalidated educational score; does not predict diabetes probability or 10-year risk. Diagnostic laboratory blood testing (such as HbA1c or fasting glucose) by a licensed healthcare professional is required to evaluate diabetes status.',
+            es: 'Puntuación educativa no validada; no predice la probabilidad ni el riesgo de diabetes a 10 años. Se requieren análisis de laboratorio (como HbA1c o glucosa en ayunas) supervisados por un médico para evaluar el estado glucémico.',
+            fr: 'Score éducatif non validé ; ne prédit pas la probabilité ni le risque de diabète à 10 ans. Des examens sanguins de laboratoire (tels que l\'HbA1c ou la glycémie à jeun) prescrits par un médecin sont nécessaires pour évaluer l\'état de santé.',
+            de: 'Nicht validierter pädagogischer Wert; prognostiziert kein tatsächliches Diabetesrisiko oder 10-Jahres-Risiko. Zur verlässlichen Beurteilung sind ärztliche Labortests (wie HbA1c oder Nüchternblutzucker) erforderlich.',
+            ko: '검증되지 않은 교육용 점수이며 실제 당뇨 발병 확률이나 10년 위험도를 예측하지 않습니다. 정확한 의학적 진단을 위해서는 전문 의료진의 혈액 검사(당화혈색소 HbA1c 또는 공복 혈당)가 필수적입니다.',
+            hi: 'गैर-सत्यापित शैक्षिक स्कोर; यह मधुमेह की वास्तविक संभावना या 10-वर्षीय जोखिम का अनुमान नहीं लगाता है। स्थिति के औपचारिक मूल्यांकन हेतु डॉक्टर द्वारा रक्त परीक्षण (जैसे HbA1c या फास्टिंग ग्लूकोज) अनिवार्य है।'
+          }[lang] || 'Unvalidated educational score; does not predict diabetes probability or 10-year risk.';
 
           calculated = {
             primary: {
@@ -903,9 +961,10 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
               }
             },
             secondary: [
+              { label: { en: 'Assessment Type', es: 'Tipo de Evaluación', fr: 'Type d\'Évaluation', de: 'Bewertungsart', ko: '평가 유형', hi: 'मूल्यांकन प्रकार' }, value: assessmentTypeStr },
               { label: { en: 'Calculated BMI', es: 'IMC Calculado', fr: 'IMC Calculé', de: 'Berechneter BMI', ko: '산출 BMI', hi: 'गणना किया गया बीएमआई' }, value: bmi.toFixed(1) },
-              { label: { en: 'Waist Reference Status', es: 'Estado de Cintura', fr: 'Statut Tour de Taille', de: 'Taillenstatus', ko: '허리둘레 상태', hi: 'कमर स्थिति' }, value: waistStatusStr },
-              { label: { en: 'Tool Classification', es: 'Tipo de Herramienta', fr: 'Classification Outil', de: 'Einstufung', ko: '도구 분류', hi: 'उपकरण वर्गीकरण' }, value: toolStatusStr }
+              { label: { en: 'Waist Status', es: 'Estado de Cintura', fr: 'Statut Tour de Taille', de: 'Taillenstatus', ko: '허리둘레 판정', hi: 'कमर स्थिति' }, value: waistStatusStr },
+              { label: { en: 'Advisory Notice', es: 'Aviso Informativo', fr: 'Avis Informatif', de: 'Wichtiger Hinweis', ko: '안내 사항', hi: 'परामर्श सूचना' }, value: advisoryNoticeStr }
             ]
           };
         }
@@ -942,24 +1001,75 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
           let fat = 0;
           if (isM) {
             const diff = waistCm - neckCm;
-            if (diff > 0) {
-              fat = 495 / (1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(heightCm)) - 450;
+            if (diff <= 0 || heightCm <= 0) {
+              if (errorMsgEl) {
+                const maleErrs = {
+                  en: 'Waist circumference must exceed neck circumference for the US Navy formula.',
+                  es: 'La circunferencia de cintura debe superar la del cuello para la fórmula US Navy.',
+                  fr: 'Le tour de taille doit être supérieur au tour de cou pour la formule US Navy.',
+                  de: 'Der Taillenumfang muss für die US-Navy-Formel größer als der Halsumfang sein.',
+                  ko: '미 해군 공식 계산을 위해 허리둘레는 목둘레보다 커야 합니다.',
+                  hi: 'यूएस नेवी फॉर्मूले के लिए कमर की परिधि गर्दन से अधिक होनी चाहिए।'
+                };
+                errorMsgEl.textContent = maleErrs[lang] || maleErrs.en;
+                errorMsgEl.classList.remove('hidden');
+              }
+              return;
             }
+            fat = 495 / (1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(heightCm)) - 450;
           } else {
             const diff = waistCm + hipCm - neckCm;
-            if (diff > 0) {
-              fat = 495 / (1.29579 - 0.35004 * Math.log10(diff) + 0.22100 * Math.log10(heightCm)) - 450;
+            if (diff <= 0 || heightCm <= 0) {
+              if (errorMsgEl) {
+                const femErrs = {
+                  en: 'Waist plus hip circumference must exceed neck circumference for the US Navy formula.',
+                  es: 'La suma de cintura y cadera debe superar la circunferencia del cuello para la fórmula US Navy.',
+                  fr: 'La somme taille + hanches doit dépasser le tour de cou pour la formule US Navy.',
+                  de: 'Taillen- plus Hüftumfang müssen für die US-Navy-Formel größer als der Halsumfang sein.',
+                  ko: '미 해군 공식 계산을 위해 허리둘레와 엉덩이둘레의 합이 목둘레보다 커야 합니다.',
+                  hi: 'यूएस नेवी फॉर्मूले के लिए कमर और कूल्हे का योग गर्दन से अधिक होना चाहिए।'
+                };
+                errorMsgEl.textContent = femErrs[lang] || femErrs.en;
+                errorMsgEl.classList.remove('hidden');
+              }
+              return;
             }
+            fat = 495 / (1.29579 - 0.35004 * Math.log10(diff) + 0.22100 * Math.log10(heightCm)) - 450;
           }
           fat = Math.max(2, Math.min(fat, 60));
-          const fatM = weightKg * (fat / 100);
-          const dFatM = currentUnitSystem === 'imperial' ? fatM * 2.20462 : fatM;
+
+          let bfCategory: Record<string, string> = {
+            en: 'Fitness', es: 'Fitness', fr: 'Fitness', de: 'Fitness', ko: '피트니스', hi: 'फिटनेस'
+          };
+          if (isM) {
+            if (fat < 6) bfCategory = { en: 'Essential Fat (2-5%)', es: 'Grasa Esencial (2-5%)', fr: 'Graisse Essentielle (2-5%)', de: 'Essentielles Fett (2-5%)', ko: '필수 지방 (2-5%)', hi: 'आवश्यक वसा (2-5%)' };
+            else if (fat < 14) bfCategory = { en: 'Athletes (6-13%)', es: 'Atletas (6-13%)', fr: 'Athlètes (6-13%)', de: 'Athleten (6-13%)', ko: '운동선수 (6-13%)', hi: 'एथलीट (6-13%)' };
+            else if (fat < 18) bfCategory = { en: 'Fitness (14-17%)', es: 'Fitness (14-17%)', fr: 'Fitness (14-17%)', de: 'Fitness (14-17%)', ko: '피트니스 (14-17%)', hi: 'फिटनेस (14-17%)' };
+            else if (fat < 25) bfCategory = { en: 'Average (18-24%)', es: 'Promedio (18-24%)', fr: 'Moyen (18-24%)', de: 'Durchschnitt (18-24%)', ko: '일반 평균 (18-24%)', hi: 'औसत (18-24%)' };
+            else bfCategory = { en: 'Obese (25%+)', es: 'Obesidad (25%+)', fr: 'Obésité (25%+)', de: 'Adipositas (25%+)', ko: '비만 (25%+)', hi: 'मोटापा (25%+)' };
+          } else {
+            if (fat < 14) bfCategory = { en: 'Essential Fat (10-13%)', es: 'Grasa Esencial (10-13%)', fr: 'Graisse Essentielle (10-13%)', de: 'Essentielles Fett (10-13%)', ko: '필수 지방 (10-13%)', hi: 'आवश्यक वसा (10-13%)' };
+            else if (fat < 21) bfCategory = { en: 'Athletes (14-20%)', es: 'Atletas (14-20%)', fr: 'Athlètes (14-20%)', de: 'Athleten (14-20%)', ko: '운동선수 (14-20%)', hi: 'एथलीट (14-20%)' };
+            else if (fat < 25) bfCategory = { en: 'Fitness (21-24%)', es: 'Fitness (21-24%)', fr: 'Fitness (21-24%)', de: 'Fitness (21-24%)', ko: '피트니스 (21-24%)', hi: 'फिटनेस (21-24%)' };
+            else if (fat < 32) bfCategory = { en: 'Average (25-31%)', es: 'Promedio (25-31%)', fr: 'Moyen (25-31%)', de: 'Durchschnitt (25-31%)', ko: '일반 평균 (25-31%)', hi: 'औसत (25-31%)' };
+            else bfCategory = { en: 'Obese (32%+)', es: 'Obesidad (32%+)', fr: 'Obésité (32%+)', de: 'Adipositas (32%+)', ko: '비만 (32%+)', hi: 'मोटापा (32%+)' };
+          }
+
+          const tapeMethod = {
+            en: 'Anthropometric Tape Method',
+            es: 'Método de Cinta Antropométrica',
+            fr: 'Méthode Ruban Anthropométrique',
+            de: 'Anthropometrische Maßbandmethode',
+            ko: '인체측정 줄자 측정법',
+            hi: 'मानवमिति टेप विधि'
+          }[lang] || 'Anthropometric Tape Method';
 
           calculated = {
-            primary: { value: fat.toFixed(1), label: { en: 'Body Fat', es: 'Porcentaje de Grasa', fr: 'Taux de Matière Grasse', de: 'Körperfettanteil', ko: '체지방량 비율', hi: 'शारीरिक वसा प्रतिशत' }, unit: '%' },
+            primary: { value: fat.toFixed(1), label: { en: 'Body Fat Percentage', es: 'Porcentaje de Grasa', fr: 'Taux de Matière Grasse', de: 'Körperfettanteil', ko: '체지방률', hi: 'बॉडी फैट प्रतिशत' }, unit: '%' },
             secondary: [
-              { label: { en: 'Fat Mass', es: 'Masa Grasa', fr: 'Masse Grasse', de: 'Fettmasse', ko: '지방 질량', hi: 'वसा द्रव्यमान' }, value: dFatM.toFixed(1), unit: currentUnitSystem === 'imperial' ? 'lbs' : 'kg' },
-              { label: { en: 'Lean Mass Ratio', es: 'Masa Magra', fr: 'Masse Maigre', de: 'Fettfreie Masse', ko: '제지방체중', hi: 'लीन मास अनुपात' }, value: (100 - fat).toFixed(1), unit: '%' }
+              { label: { en: 'ACE Category', es: 'Categoría ACE', fr: 'Catégorie ACE', de: 'ACE-Kategorie', ko: 'ACE 분류 등급', hi: 'ACE श्रेणी' }, value: bfCategory[lang] || bfCategory.en },
+              { label: { en: 'Lean Mass Ratio', es: 'Masa Magra', fr: 'Masse Maigre', de: 'Fettfreie Masse', ko: '제지방체중 비율', hi: 'लीन मास अनुपात' }, value: (100 - fat).toFixed(1), unit: '%' },
+              { label: { en: 'US Navy Formula', es: 'Fórmula US Navy', fr: 'Formule US Navy', de: 'US Navy Formel', ko: '미 해군 공식 적용', hi: 'यूएस नेवी फॉर्मूला' }, value: tapeMethod }
             ]
           };
         } 
@@ -987,14 +1097,23 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
 
           const devine = isM ? 50.0 + (2.3 * over5Ft) : 45.5 + (2.3 * over5Ft);
           const robinson = isM ? 52.0 + (1.9 * over5Ft) : 49.0 + (1.7 * over5Ft);
+          const miller = isM ? 56.2 + (1.41 * over5Ft) : 53.1 + (1.36 * over5Ft);
+          const hamwi = isM ? 48.0 + (2.7 * over5Ft) : 45.5 + (2.2 * over5Ft);
 
-          const dDev = currentUnitSystem === 'imperial' ? devine * 2.20462 : devine;
-          const dRob = currentUnitSystem === 'imperial' ? robinson * 2.20462 : robinson;
+          const hM = heightCm / 100;
+          const minBmiWeight = 18.5 * (hM * hM);
+          const maxBmiWeight = 24.9 * (hM * hM);
+
+          const conv = (kgVal: number) => currentUnitSystem === 'imperial' ? kgVal / 0.453592 : kgVal;
+          const unitStr = currentUnitSystem === 'imperial' ? 'lbs' : 'kg';
 
           calculated = {
-            primary: { value: dDev.toFixed(1), label: { en: 'Ideal Weight (Devine)', es: 'Peso Ideal (Devine)', fr: 'Poids Idéal (Devine)', de: 'Gewicht (Devine)', ko: '권장 권고 체중(Devine)', hi: 'आदर्श वजन (Devine)' }, unit: currentUnitSystem === 'imperial' ? 'lbs' : 'kg' },
+            primary: { value: conv(devine).toFixed(1), label: { en: 'Ideal Body Weight (Devine)', es: 'Peso Ideal (Devine)', fr: 'Poids Idéal (Devine)', de: 'Idealgewicht (Devine)', ko: '권장 이상 체중 (Devine)', hi: 'आदर्श वजन (Devine)' }, unit: unitStr },
             secondary: [
-              { label: { en: 'Robinson Formula', es: 'Fórmula Robinson', fr: 'Formule Robinson', de: 'Robinson-Formel', ko: '로빈슨 공식 결과', hi: 'रॉबीन्सन फॉर्मूला' }, value: dRob.toFixed(1), unit: currentUnitSystem === 'imperial' ? 'lbs' : 'kg' }
+              { label: { en: 'Robinson Formula', es: 'Fórmula Robinson', fr: 'Formule Robinson', de: 'Robinson-Formel', ko: '로빈슨 공식 결과', hi: 'रॉबिन्सन फॉर्मूला' }, value: conv(robinson).toFixed(1), unit: unitStr },
+              { label: { en: 'Miller Formula', es: 'Fórmula Miller', fr: 'Formule Miller', de: 'Miller-Formel', ko: '밀러 공식 결과', hi: 'मिलर फॉर्मूला' }, value: conv(miller).toFixed(1), unit: unitStr },
+              { label: { en: 'Hamwi Formula', es: 'Fórmula Hamwi', fr: 'Formule Hamwi', de: 'Hamwi-Formel', ko: '함위 공식 결과', hi: 'हमवी फॉर्मूला' }, value: conv(hamwi).toFixed(1), unit: unitStr },
+              { label: { en: 'Healthy BMI Weight Range', es: 'Rango de Peso Saludable', fr: 'Plage de Poids Santé', de: 'Gesunder Gewichtsbereich', ko: '건강한 체중 범위', hi: 'स्वास्थ्यप्रद वजन सीमा' }, value: `${conv(minBmiWeight).toFixed(1)} - ${conv(maxBmiWeight).toFixed(1)}`, unit: unitStr }
             ]
           };
         } 
@@ -1123,7 +1242,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
             ]
           };
         } 
-        else if (slug === '1rm-calculator' ) {
+        else if (slug === '1rm-calculator') {
           const liftW = parseFloat(val('weight')) || 0;
           const reps = parseInt(ageVal) || 1;
           const epley1RM = liftW * (1 + (reps / 30));
@@ -1136,30 +1255,32 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
             secondary: [
               { label: { en: 'Brzycki Formula 1RM', es: 'Fórmula Brzycki 1RM', fr: 'Formule Brzycki 1RM', de: 'Brzycki Formel 1RM', ko: 'Brzycki 추정 1RM', hi: 'ब्रज़िकी 1RM' }, value: Math.round(brzycki1RM), unit: unit },
               { label: { en: 'Lander Formula 1RM', es: 'Fórmula Lander 1RM', fr: 'Formule Lander 1RM', de: 'Lander Formel 1RM', ko: 'Lander 추정 1RM', hi: 'लैंडर 1RM' }, value: Math.round(lander1RM), unit: unit },
-              { label: { en: '90% 1RM (3-4 Reps Strength)', es: '90% del Máximo (3-4 Reps)', fr: '90% du 1RM (3-4 Reps)', de: '90% 1RM (3-4 Wdh)', ko: '90% 훈련 무게 (3~4회)', hi: '90% 1RM (3-4 रेप्स)' }, value: Math.round(epley1RM * 0.90), unit: unit },
-              { label: { en: '85% 1RM (5-6 Reps Strength)', es: '85% del Máximo (5-6 Reps)', fr: '85% du 1RM (5-6 Reps)', de: '85% 1RM (5-6 Wdh)', ko: '85% 훈련 무게 (5~6회)', hi: '85% 1RM (5-6 रेप्स)' }, value: Math.round(epley1RM * 0.85), unit: unit },
-              { label: { en: '80% 1RM (7-8 Reps Hypertrophy)', es: '80% del Máximo (7-8 Reps)', fr: '80% du 1RM (7-8 Reps)', de: '80% 1RM (7-8 Wdh)', ko: '80% 훈련 무게 (7~8회)', hi: '80% 1RM (7-8 रेप्स)' }, value: Math.round(epley1RM * 0.80), unit: unit },
-              { label: { en: '70% 1RM (11-12 Reps Endurance)', es: '70% del Máximo (11-12 Reps)', fr: '70% du 1RM (11-12 Reps)', de: '70% 1RM (11-12 Wdh)', ko: '70% 훈련 무게 (11~12회)', hi: '70% 1RM (11-12 रेप्स)' }, value: Math.round(epley1RM * 0.70), unit: unit }
+              { label: { en: '90% 1RM Heavy Strength (3 Reps)', es: '90% del Máximo (3 Reps)', fr: '90% du 1RM (3 Reps)', de: '90% 1RM (3 Wdh)', ko: '90% 훈련 무게 (3회)', hi: '90% 1RM Target' }, value: Math.round(epley1RM * 0.90), unit: unit },
+              { label: { en: '85% 1RM Muscle Hypertrophy (5 Reps)', es: '85% del Máximo (5 Reps)', fr: '85% du 1RM (5 Reps)', de: '85% 1RM (5 Wdh)', ko: '85% 훈련 무게 (5회)', hi: '85% 1RM Target' }, value: Math.round(epley1RM * 0.85), unit: unit },
+              { label: { en: '75% 1RM Endurance Volume (10 Reps)', es: '75% del Máximo (10 Reps)', fr: '75% du 1RM (10 Reps)', de: '75% 1RM (10 Wdh)', ko: '75% 훈련 무게 (10회)', hi: '75% 1RM Target' }, value: Math.round(epley1RM * 0.75), unit: unit }
             ]
           };
-        } 
+        }
         else if (slug === 'pregnancy-weight-gain-calculator') {
           const curW = parseFloat(val('weight')) || 0;
-          const preW = parseFloat(val('preweight')) || parseFloat(val('weight')) || 0;
-          const week = parseInt(ageVal) || 1;
+          const preW = parseFloat(val('preweight')) || 0;
+          const week = Math.min(40, Math.max(1, parseInt(ageVal) || 1));
 
           const diff = curW - preW;
           const isImp = currentUnitSystem === 'imperial';
-          const minGainKg = (week / 40) * 11.5;
-          const maxGainKg = (week / 40) * 16.0;
-          const minGain = isImp ? minGainKg * 2.20462 : minGainKg;
-          const maxGain = isImp ? maxGainKg * 2.20462 : maxGainKg;
+          const minTotalKg = 11.5;
+          const maxTotalKg = 16.0;
+          const minTotal = isImp ? minTotalKg * 2.20462 : minTotalKg;
+          const maxTotal = isImp ? maxTotalKg * 2.20462 : maxTotalKg;
+          const minGain = (week / 40) * minTotal;
+          const maxGain = (week / 40) * maxTotal;
           const unitStr = isImp ? 'lbs' : 'kg';
 
           calculated = {
-            primary: { value: diff.toFixed(1), label: { en: 'Current Gain', es: 'Ganancia Actual', fr: 'Gain Actuel', de: 'Aktuelle Zunahme', ko: '현재 증량 무게', hi: 'वर्तमान वजन बढ़ना' }, unit: unitStr },
+            primary: { value: diff.toFixed(1), label: { en: 'Current Weight Gain', es: 'Ganancia Actual', fr: 'Gain Actuel', de: 'Aktuelle Zunahme', ko: '현재 증량 무게', hi: 'वर्तमान वजन बढ़ना' }, unit: unitStr },
             secondary: [
-              { label: { en: 'Target Range for Week', es: 'Rango Recomendado para la Semana', fr: 'Fourchette Cible pour la Semaine', de: 'Empfohlene Zunahme für diese Woche', ko: '해당 주수의 적정 권장 범위', hi: 'सप्ताह के लिए लक्षित सीमा' }, value: `${minGain.toFixed(1)} - ${maxGain.toFixed(1)}`, unit: unitStr }
+              { label: { en: `Target Range for Week ${week}`, es: `Rango Recomendado para la Semana ${week}`, fr: `Fourchette Cible pour la Semaine ${week}`, de: `Empfohlene Zunahme für diese Woche ${week}`, ko: `${week}주차 적정 권장 범위`, hi: `सप्ताह ${week} के लिए लक्षित सीमा` }, value: `${minGain.toFixed(1)} - ${maxGain.toFixed(1)}`, unit: unitStr },
+              { label: { en: 'Total Recommended 40-Week Target', es: 'Meta Total Recomendada (40 Semanas)', fr: 'Objectif Total Recommandé (40 Semaines)', de: 'Gesamtziel für 40 Wochen', ko: '40주 전체 적정 권장 범위', hi: '40 सप्ताह का कुल लक्षित वजन' }, value: `${minTotal.toFixed(1)} - ${maxTotal.toFixed(1)}`, unit: unitStr }
             ]
           };
         }
@@ -1180,7 +1301,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
       }
     }
 
-    // Event Delegation for Calculate and Reset buttons
+    // Event Delegation for Calculate, Reset, and Enter-key in numeric/text inputs
     const calcBtn = document.getElementById('runCalcBtn-' + slug);
     if (calcBtn) {
       calcBtn.addEventListener('click', (e) => {
@@ -1188,6 +1309,16 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
         runCalculation(true);
       });
     }
+
+    container.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' || e.isComposing || e.repeat) return;
+      const target = e.target as HTMLElement | null;
+      if (!target || target.tagName !== 'INPUT') return;
+      const inputType = ((target as HTMLInputElement).type || 'text').toLowerCase();
+      if (inputType !== 'number' && inputType !== 'text') return;
+      e.preventDefault();
+      runCalculation(true);
+    });
 
     const resetBtn = document.getElementById('resetCalcBtn-' + slug);
     if (resetBtn) {
@@ -1202,6 +1333,7 @@ const bmiReferenceLabel = { en: 'Reference', es: 'Referencia', fr: 'Référence'
             select.selectedIndex = 0;
           });
         }
+        syncSexSpecificFields();
         const errorMsg = document.getElementById('calcErrorMsg-' + slug);
         if (errorMsg) {
           errorMsg.textContent = '';

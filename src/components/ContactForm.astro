@@ -12,6 +12,26 @@ interface DeptItem {
 }
 
 interface ContactDict {
+  formTitle: string;
+  formSubtitle: string;
+  nameLabel: string;
+  namePlaceholder: string;
+  emailLabel: string;
+  emailPlaceholder: string;
+  topicLabel: string;
+  generalTopic: string;
+  messageLabel: string;
+  messagePlaceholder: string;
+  submitBtn: string;
+  sendingBtn: string;
+  deliveredTitle: string;
+  deliveredNote: string;
+  fallbackTitle: string;
+  fallbackNote: string;
+  openMailtoWithMsg: string;
+  copyMsgBtn: string;
+  copiedMsgToast: string;
+  validationNetworkError: string;
   emailTitle: string;
   emailAddress: string;
   openEmailApp: string;
@@ -25,14 +45,34 @@ interface ContactDict {
 
 const dicts: Record<string, ContactDict> = {
   en: {
-    emailTitle: 'Official Support Inbox',
+    formTitle: 'Send a Direct Message',
+    formSubtitle: 'Submit your inquiry via our contact form. You will see immediate confirmation if automated server delivery succeeds, or pre-filled fallback email options if server relay is unavailable.',
+    nameLabel: 'Your Name',
+    namePlaceholder: 'e.g. Alex Morgan',
+    emailLabel: 'Your Email Address',
+    emailPlaceholder: 'you@example.com',
+    topicLabel: 'Inquiry Topic',
+    generalTopic: 'General Question or Calculator Feedback',
+    messageLabel: 'Message (10–3,000 characters)',
+    messagePlaceholder: 'Include the calculator URL, formula reference, or browser details if reporting an issue...',
+    submitBtn: 'Send Message',
+    sendingBtn: 'Sending...',
+    deliveredTitle: 'Delivered via Contact Server',
+    deliveredNote: 'Thank you — your message was successfully accepted and delivered to support@realbmicalculator.com.',
+    fallbackTitle: 'Direct Email Fallback Needed (Not Auto-Delivered)',
+    fallbackNote: 'Online server email relay is currently not active in this environment, so your message was not delivered automatically. Use either direct option below to send your typed message:',
+    openMailtoWithMsg: 'Open Pre-Filled Email in Mail App →',
+    copyMsgBtn: 'Copy Formatted Message',
+    copiedMsgToast: '✓ Message copied! Paste it into an email to support@realbmicalculator.com.',
+    validationNetworkError: 'Please enter a valid name (2+ chars), email address, and message (10+ chars).',
+    emailTitle: 'Direct Email & Alternative Contact',
     emailAddress: 'support@realbmicalculator.com',
-    openEmailApp: 'Compose Email via Mail App →',
+    openEmailApp: 'Open Empty Email in Mail App →',
     copyEmail: 'Copy Email Address',
     copiedToast: '✓ Email address copied to clipboard!',
     responseTime: 'Typical Response Time: Within 24–48 business hours',
-    departmentsTitle: 'Select an Inquiry Topic (Pre-Configures Subject Line):',
-    departmentsSubtext: 'Click an inquiry topic below to open a pre-addressed email draft with the appropriate subject line.',
+    departmentsTitle: 'Select a Topic (Auto-Fills Form Subject):',
+    departmentsSubtext: 'Click any topic below to select it in the message form above.',
     departments: [
       {
         title: 'Formula Feedback & Academic Research',
@@ -57,14 +97,34 @@ const dicts: Record<string, ContactDict> = {
     ]
   },
   de: {
-    emailTitle: 'Offizielles Support-Postfach',
+    formTitle: 'Direktnachricht senden',
+    formSubtitle: 'Senden Sie Ihre Anfrage über das Kontaktformular. Bei aktiver Server-Zustellung erhalten Sie eine direkte Bestätigung; andernfalls stehen Ihnen vorausgefüllte E-Mail-Alternativen bereit.',
+    nameLabel: 'Ihr Name',
+    namePlaceholder: 'z. B. Lukas Weber',
+    emailLabel: 'Ihre E-Mail-Adresse',
+    emailPlaceholder: 'sie@beispiel.de',
+    topicLabel: 'Thema der Anfrage',
+    generalTopic: 'Allgemeine Frage oder Rechner-Feedback',
+    messageLabel: 'Nachricht (10–3.000 Zeichen)',
+    messagePlaceholder: 'Geben Sie bei Fehlermeldungen oder Formel-Feedback bitte die URL und Details an...',
+    submitBtn: 'Nachricht senden',
+    sendingBtn: 'Wird gesendet...',
+    deliveredTitle: 'Über Kontakt-Server zugestellt',
+    deliveredNote: 'Vielen Dank – Ihre Nachricht wurde erfolgreich an support@realbmicalculator.com übermittelt.',
+    fallbackTitle: 'Direkte E-Mail-Alternative erforderlich (nicht automatisch versendet)',
+    fallbackNote: 'Das automatische Server-Relay ist in dieser Umgebung aktuell nicht aktiv. Nutzen Sie eine der folgenden Optionen, um Ihre eingegebene Nachricht direkt zu senden:',
+    openMailtoWithMsg: 'Vorausgefüllte E-Mail im Mail-Programm öffnen →',
+    copyMsgBtn: 'Formatierte Nachricht kopieren',
+    copiedMsgToast: '✓ Nachricht kopiert! Senden Sie sie an support@realbmicalculator.com.',
+    validationNetworkError: 'Bitte geben Sie einen gültigen Namen (mind. 2 Zeichen), eine E-Mail-Adresse und eine Nachricht (mind. 10 Zeichen) ein.',
+    emailTitle: 'Direkte E-Mail-Adresse (Alternative)',
     emailAddress: 'support@realbmicalculator.com',
-    openEmailApp: 'E-Mail im Mail-Programm öffnen →',
+    openEmailApp: 'Leere E-Mail im Mail-Programm öffnen →',
     copyEmail: 'E-Mail-Adresse kopieren',
     copiedToast: '✓ E-Mail-Adresse in die Zwischenablage kopiert!',
     responseTime: 'Antwortzeit: Binnen 24–48 Geschäftsstunden',
-    departmentsTitle: 'Thema der Anfrage auswählen (Öffnet vorbereitete E-Mail):',
-    departmentsSubtext: 'Wählen Sie unten ein Thema, um einen E-Mail-Entwurf mit passender Betreffzeile zu öffnen.',
+    departmentsTitle: 'Thema auswählen (füllt das Formular-Betreff aus):',
+    departmentsSubtext: 'Klicken Sie unten auf ein Thema, um es direkt im Formular vorauszuwählen.',
     departments: [
       {
         title: 'Formelmethodik & Wissenschaftliches Feedback',
@@ -89,14 +149,34 @@ const dicts: Record<string, ContactDict> = {
     ]
   },
   es: {
-    emailTitle: 'Buzón Oficial de Soporte',
+    formTitle: 'Enviar un Mensaje Directo',
+    formSubtitle: 'Envíe su consulta mediante el formulario. Recibirá confirmación si la entrega automática por servidor funciona, o bien opciones prellenadas de respaldo por correo.',
+    nameLabel: 'Su Nombre',
+    namePlaceholder: 'ej. Sofía García',
+    emailLabel: 'Su Correo Electrónico',
+    emailPlaceholder: 'usted@ejemplo.com',
+    topicLabel: 'Tema de la Consulta',
+    generalTopic: 'Pregunta General o Comentario sobre Calculadoras',
+    messageLabel: 'Mensaje (10–3,000 caracteres)',
+    messagePlaceholder: 'Incluya la URL de la calculadora, cita científica o detalles del navegador si reporta un fallo...',
+    submitBtn: 'Enviar Mensaje',
+    sendingBtn: 'Enviando...',
+    deliveredTitle: 'Entregado por el Servidor de Contacto',
+    deliveredNote: 'Gracias — su mensaje fue procesado y enviado correctamente a support@realbmicalculator.com.',
+    fallbackTitle: 'Se Requiere Envío Alternativo por Correo (No Enviado Automáticamente)',
+    fallbackNote: 'El servicio automático de correo en servidor no está activo en este entorno, por lo que su mensaje no se envió automáticamente. Use una opción directa:',
+    openMailtoWithMsg: 'Abrir Correo Prellenado en su App →',
+    copyMsgBtn: 'Copiar Mensaje Formateado',
+    copiedMsgToast: '✓ ¡Mensaje copiado! Péguelo en un correo a support@realbmicalculator.com.',
+    validationNetworkError: 'Ingrese un nombre válido (2+ caracteres), un correo válido y un mensaje (10+ caracteres).',
+    emailTitle: 'Correo Directo y Opciones Alternativas',
     emailAddress: 'support@realbmicalculator.com',
     openEmailApp: 'Redactar Correo en la Aplicación →',
     copyEmail: 'Copiar Dirección de Correo',
     copiedToast: '✓ ¡Dirección de correo copiada al portapapeles!',
     responseTime: 'Tiempo de respuesta habitual: Dentro de 24–48 horas hábiles',
-    departmentsTitle: 'Seleccione un Tema de Consulta (Preconfigura el Asunto):',
-    departmentsSubtext: 'Haga clic en un tema para abrir un borrador de correo con el asunto correspondiente.',
+    departmentsTitle: 'Seleccione un Tema (Completa el Asunto arriba):',
+    departmentsSubtext: 'Haga clic en un tema para seleccionarlo automáticamente en el formulario.',
     departments: [
       {
         title: 'Validación de Fórmulas y Metodología Científica',
@@ -121,14 +201,34 @@ const dicts: Record<string, ContactDict> = {
     ]
   },
   fr: {
-    emailTitle: 'Boîte de Réception Officielle Support',
+    formTitle: 'Envoyer un Message Direct',
+    formSubtitle: 'Soumettez votre demande via ce formulaire. Une confirmation s\'affichera si l\'envoi serveur aboutit, sinon un lien de secours prérempli vous permettra d\'envoyer votre e-mail.',
+    nameLabel: 'Votre Nom',
+    namePlaceholder: 'ex. Camille Martin',
+    emailLabel: 'Votre Adresse E-mail',
+    emailPlaceholder: 'vous@exemple.fr',
+    topicLabel: 'Objet de la Demande',
+    generalTopic: 'Question Générale ou Retour sur un Calculateur',
+    messageLabel: 'Message (10–3 000 caractères)',
+    messagePlaceholder: 'Précisez l\'URL du calculateur, la référence scientifique ou votre navigateur en cas d\'anomalie...',
+    submitBtn: 'Envoyer le Message',
+    sendingBtn: 'Envoi en cours...',
+    deliveredTitle: 'Transmis via le Serveur de Contact',
+    deliveredNote: 'Merci — votre message a bien été transmis à support@realbmicalculator.com.',
+    fallbackTitle: 'Envoi Manuel par Messagerie Requis (Non Transmis Automatiquement)',
+    fallbackNote: 'Le relais e-mail serveur n\'est pas actif sur cet environnement ; votre message n\'a donc pas été envoyé automatiquement. Utilisez l\'une des options directes ci-dessous :',
+    openMailtoWithMsg: 'Ouvrir l\'E-mail Prérempli dans votre Messagerie →',
+    copyMsgBtn: 'Copier le Message Formaté',
+    copiedMsgToast: '✓ Message copié ! Envoyez-le à support@realbmicalculator.com.',
+    validationNetworkError: 'Veuillez saisir un nom valide (2+ caractères), une adresse e-mail valide et un message (10+ caractères).',
+    emailTitle: 'E-mail Direct et Contact Alternatif',
     emailAddress: 'support@realbmicalculator.com',
     openEmailApp: 'Rédiger un E-mail via votre Messagerie →',
     copyEmail: 'Copier l\'Adresse E-mail',
     copiedToast: '✓ Adresse e-mail copiée dans le presse-papiers !',
     responseTime: 'Délai moyen de réponse : Sous 24 à 48 heures ouvrées',
-    departmentsTitle: 'Sélectionnez un Objet de Demande (Pré-remplit l\'Objet) :',
-    departmentsSubtext: 'Cliquez sur un sujet ci-dessous pour ouvrir un brouillon d\'e-mail avec l\'objet correspondant.',
+    departmentsTitle: 'Sélectionnez un Sujet (Pré-remplit le Formulaire) :',
+    departmentsSubtext: 'Cliquez sur un sujet ci-dessous pour le sélectionner dans le formulaire ci-dessus.',
     departments: [
       {
         title: 'Validation des Formules et Recherche Scientifique',
@@ -153,14 +253,34 @@ const dicts: Record<string, ContactDict> = {
     ]
   },
   ko: {
-    emailTitle: '공식 지원 직통 수신함',
+    formTitle: '직접 메시지 보내기',
+    formSubtitle: '아래 양식으로 문의를 보내실 수 있습니다. 서버 전송이 완료되면 즉시 안내되며, 서버 릴레이가 비활성화된 경우 작성한 내용으로 바로 이메일을 보낼 수 있습니다.',
+    nameLabel: '이름',
+    namePlaceholder: '예: 김민수',
+    emailLabel: '이메일 주소',
+    emailPlaceholder: 'you@example.com',
+    topicLabel: '문의 유형',
+    generalTopic: '일반 문의 및 계산기 피드백',
+    messageLabel: '메시지 (10~3,000자)',
+    messagePlaceholder: '관련 계산기 URL, 공식 참고 문헌 또는 브라우저 환경 정보를 함께 입력해 주세요...',
+    submitBtn: '메시지 전송하기',
+    sendingBtn: '전송 중...',
+    deliveredTitle: '연락처 서버를 통해 전송 완료',
+    deliveredNote: '감사합니다. 문의하신 메시지가 support@realbmicalculator.com 으로 정상 전달되었습니다.',
+    fallbackTitle: '직접 이메일 발송 필요 (자동 전송되지 않음)',
+    fallbackNote: '현재 환경에서는 서버 자동 이메일 발송 기능이 활성화되어 있지 않아 메시지가 자동 전송되지 않았습니다. 아래 대체 수단을 이용해 주세요:',
+    openMailtoWithMsg: '작성한 내용으로 이메일 앱 열기 →',
+    copyMsgBtn: '작성한 메시지 복사하기',
+    copiedMsgToast: '✓ 메시지가 복사되었습니다! support@realbmicalculator.com 으로 보내주세요.',
+    validationNetworkError: '유효한 이름(2자 이상), 이메일 주소 및 메시지(10자 이상)를 입력해 주세요.',
+    emailTitle: '직통 이메일 및 대체 연락처',
     emailAddress: 'support@realbmicalculator.com',
     openEmailApp: '이메일 앱에서 메시지 작성하기 →',
     copyEmail: '이메일 주소 복사',
     copiedToast: '✓ 이메일 주소가 클립보드에 복사되었습니다!',
     responseTime: '응대 기준: 영업일 기준 24~48시간 이내 회신',
-    departmentsTitle: '문의 유형 선택 (제목이 자동으로 사전 설정됩니다):',
-    departmentsSubtext: '아래에서 문의 주제를 선택하시면 적절한 제목이 설정된 이메일 작성 창이 바로 열립니다.',
+    departmentsTitle: '문의 유형 선택 (상단 양식 제목 자동 선택):',
+    departmentsSubtext: '아래 주제를 클릭하면 위 양식의 문의 유형이 자동으로 선택됩니다.',
     departments: [
       {
         title: '계산 공식 검증 및 학술 연구 피드백',
@@ -180,19 +300,39 @@ const dicts: Record<string, ContactDict> = {
       {
         title: '편집 정책 및 참고 기준치 업데이트 제안',
         desc: '국내외 보건 당국의 최신 개정 가이드라인 또는 학술 논문 인용 제안.',
-        subject: '[편집위원회] 참고 기준치 개정 제안'
+        subject: '[편집 및 검토] 참고 기준치 개정 제안'
       }
     ]
   },
   hi: {
-    emailTitle: 'आधिकारिक डेवलपर सहायता इनबॉक्स',
+    formTitle: 'सीधा संदेश भेजें',
+    formSubtitle: 'अपना प्रश्न नीचे दिए गए फ़ॉर्म से भेजें। यदि सर्वर ईमेल डिलीवरी सक्रिय है तो आपको तुरंत पुष्टि मिलेगी; अन्यथा आप पहले से भरे हुए ईमेल विकल्प का उपयोग कर सकते हैं।',
+    nameLabel: 'आपका नाम',
+    namePlaceholder: 'उदा. आरव शर्मा',
+    emailLabel: 'आपका ईमेल पता',
+    emailPlaceholder: 'you@example.com',
+    topicLabel: 'पूछताछ का विषय',
+    generalTopic: 'सामान्य प्रश्न या कैलकुलेटर प्रतिक्रिया',
+    messageLabel: 'संदेश (10–3,000 अक्षर)',
+    messagePlaceholder: 'यदि कोई बग या फॉर्मूला सुझाव है, तो कृपया कैलकुलेटर URL और विवरण साझा करें...',
+    submitBtn: 'संदेश भेजें',
+    sendingBtn: 'भेजा जा रहा है...',
+    deliveredTitle: 'कॉन्टैक्ट सर्वर द्वारा डिलीवर किया गया',
+    deliveredNote: 'धन्यवाद — आपका संदेश सफलतापूर्वक support@realbmicalculator.com पर भेज दिया गया है।',
+    fallbackTitle: 'सीधे ईमेल विकल्प की आवश्यकता (स्वतः डिलीवर नहीं हुआ)',
+    fallbackNote: 'इस वातावरण में सर्वर ईमेल रिले सक्रिय नहीं है, इसलिए आपका संदेश स्वतः नहीं भेजा गया। अपना लिखा संदेश भेजने के लिए नीचे दिए गए विकल्प चुनें:',
+    openMailtoWithMsg: 'ईमेल ऐप में भरा हुआ संदेश खोलें →',
+    copyMsgBtn: 'लिखा हुआ संदेश कॉपी करें',
+    copiedMsgToast: '✓ संदेश कॉपी हो गया! इसे support@realbmicalculator.com पर ईमेल करें।',
+    validationNetworkError: 'कृपया मान्य नाम (कम से कम 2 अक्षर), ईमेल पता और संदेश (कम से कम 10 अक्षर) दर्ज करें।',
+    emailTitle: 'सीधा ईमेल पता एवं वैकल्पिक संपर्क',
     emailAddress: 'support@realbmicalculator.com',
     openEmailApp: 'ईमेल ऐप द्वारा संदेश भेजें →',
     copyEmail: 'ईमेल पता कॉपी करें',
     copiedToast: '✓ ईमेल पता क्लिपबोर्ड पर कॉपी हो गया!',
     responseTime: 'प्रतिक्रिया समय: 24–48 व्यावसायिक घंटों के भीतर',
-    departmentsTitle: 'पूछताछ की श्रेणी चुनें (विषय स्वतः सेट हो जाएगा):',
-    departmentsSubtext: 'डेवलपर इनबॉक्स में उपयुक्त विषय के साथ ईमेल संदेश भेजने के लिए नीचे दी गई श्रेणी चुनें।',
+    departmentsTitle: 'पूछताछ की श्रेणी चुनें (फ़ॉर्म में स्वतः सेट होगा):',
+    departmentsSubtext: 'नीचे किसी श्रेणी पर क्लिक करने पर ऊपर दिए गए फ़ॉर्म में वही विषय चुन लिया जाएगा।',
     departments: [
       {
         title: 'वैज्ञानिक सूत्र एवं अकादमिक शोध प्रतिक्रिया',
@@ -212,7 +352,7 @@ const dicts: Record<string, ContactDict> = {
       {
         title: 'संपादकीय नीति एवं संदर्भ तालिका अपडेट',
         desc: 'हाल ही में प्रकाशित चिकित्सा शोध या राष्ट्रीय स्वास्थ्य दिशा-निर्देश साझा करें।',
-        subject: '[संपादकीय बोर्ड] संदर्भ दिशा-निर्देश अपडेट'
+        subject: '[संपादकीय संदर्भ] दिशा-निर्देश अपडेट'
       }
     ]
   }
@@ -222,7 +362,127 @@ const d = dicts[lang] || dicts.en;
 ---
 
 <div class="space-y-6">
-  <!-- Official Email Action Box -->
+  <!-- Interactive Contact Form Card -->
+  <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)]/80 p-6 sm:p-8 shadow-xs space-y-5">
+    <div class="space-y-1">
+      <h2 class="text-xl sm:text-2xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">
+        {d.formTitle}
+      </h2>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)] font-medium leading-relaxed">
+        {d.formSubtitle}
+      </p>
+    </div>
+
+    <form id="contactForm" class="space-y-4" novalidate>
+      <!-- Honeypot field for spam protection -->
+      <div class="hidden" aria-hidden="true">
+        <label for="contactHoney">Leave this empty</label>
+        <input type="text" id="contactHoney" name="_honey" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="space-y-1.5">
+          <label for="contactName" class="block text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
+            {d.nameLabel}
+          </label>
+          <input
+            type="text"
+            id="contactName"
+            name="name"
+            required
+            minlength="2"
+            maxlength="100"
+            placeholder={d.namePlaceholder}
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50 focus:border-[var(--accent)]"
+          />
+        </div>
+
+        <div class="space-y-1.5">
+          <label for="contactEmail" class="block text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
+            {d.emailLabel}
+          </label>
+          <input
+            type="email"
+            id="contactEmail"
+            name="email"
+            required
+            maxlength="254"
+            placeholder={d.emailPlaceholder}
+            class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50 focus:border-[var(--accent)]"
+          />
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="contactTopic" class="block text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
+          {d.topicLabel}
+        </label>
+        <select
+          id="contactTopic"
+          name="subject"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50 focus:border-[var(--accent)]"
+        >
+          <option value={d.generalTopic}>{d.generalTopic}</option>
+          {d.departments.map((dept) => (
+            <option value={dept.subject}>{dept.title} — {dept.subject}</option>
+          ))}
+        </select>
+      </div>
+
+      <div class="space-y-1.5">
+        <label for="contactMessage" class="block text-xs font-bold uppercase tracking-wider text-[var(--foreground)]">
+          {d.messageLabel}
+        </label>
+        <textarea
+          id="contactMessage"
+          name="message"
+          required
+          minlength="10"
+          maxlength="3000"
+          rows="4"
+          placeholder={d.messagePlaceholder}
+          class="w-full px-3.5 py-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)] placeholder-[var(--muted-foreground)]/60 focus:outline-none focus:ring-2 focus:ring-[var(--accent)]/50 focus:border-[var(--accent)] resize-y"
+        ></textarea>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <button
+          type="submit"
+          id="contactSubmitBtn"
+          data-default-label={d.submitBtn}
+          data-sending-label={d.sendingBtn}
+          class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] text-white text-xs font-display font-bold uppercase tracking-wider hover:opacity-90 active:scale-[0.99] transition-all shadow-sm cursor-pointer min-h-[44px] disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+          </svg>
+          <span id="contactSubmitText">{d.submitBtn}</span>
+        </button>
+
+        <span class="text-xs text-[var(--muted-foreground)] font-medium">
+          {d.responseTime}
+        </span>
+      </div>
+    </form>
+
+    <!-- Status Region (Populated strictly with actual delivery or explicit fallback outcome) -->
+    <div
+      id="contactFormStatus"
+      class="hidden rounded-xl p-4 text-xs sm:text-sm space-y-3"
+      role="status"
+      aria-live="polite"
+      data-delivered-title={d.deliveredTitle}
+      data-delivered-note={d.deliveredNote}
+      data-fallback-title={d.fallbackTitle}
+      data-fallback-note={d.fallbackNote}
+      data-open-mailto={d.openMailtoWithMsg}
+      data-copy-msg={d.copyMsgBtn}
+      data-copied-msg={d.copiedMsgToast}
+      data-validation-err={d.validationNetworkError}
+    ></div>
+  </div>
+
+  <!-- Official Direct Email Action Box (Fallback & Direct Mailto) -->
   <div class="rounded-2xl border border-[var(--border)] bg-[var(--card)]/80 p-6 sm:p-8 shadow-xs space-y-5">
     <div class="space-y-1.5">
       <p class="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent)]">
@@ -240,7 +500,7 @@ const d = dicts[lang] || dicts.en;
       <a 
         href="#officialEmailText"
         data-mailto-action
-        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-[var(--accent)] text-white text-xs font-display font-bold uppercase tracking-wider hover:opacity-90 active:scale-[0.99] transition-all shadow-sm cursor-pointer min-h-[44px]"
+        class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-[var(--accent)] bg-[var(--accent)]/10 text-[var(--accent)] text-xs font-display font-bold uppercase tracking-wider hover:bg-[var(--accent)]/20 active:scale-[0.99] transition-all cursor-pointer min-h-[44px]"
       >
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -279,8 +539,8 @@ const d = dicts[lang] || dicts.en;
     <div class="grid gap-3.5 sm:grid-cols-2">
       {d.departments.map((dept) => (
         <a 
-          href="#officialEmailText"
-          data-mailto-dept={dept.subject}
+          href="#contactForm"
+          data-select-topic={dept.subject}
           class="group block p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--accent)] hover:bg-[var(--muted)]/40 transition-all space-y-1.5 shadow-xs cursor-pointer"
         >
           <div class="flex items-start justify-between gap-2">
@@ -288,7 +548,7 @@ const d = dicts[lang] || dicts.en;
               {dept.title}
             </h4>
             <span class="text-xs font-mono text-[var(--accent)] opacity-0 group-hover:opacity-100 transition-opacity">
-              &rarr;
+              &uarr;
             </span>
           </div>
           <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
@@ -302,44 +562,180 @@ const d = dicts[lang] || dicts.en;
 
 <script is:inline>
   (function() {
-    var u = 'support';
-    var d = 'realbmicalculator.com';
-    var email = u + '@' + d;
+    function initContactForm() {
+      var u = 'support';
+      var dom = 'realbmicalculator.com';
+      var supportEmail = u + '@' + dom;
 
-    var copyBtn = document.getElementById('copyEmailBtn');
-    var toast = document.getElementById('copyToast');
+      var form = document.getElementById('contactForm');
+      if (form && !form.dataset.bound) {
+        form.dataset.bound = '1';
+        var submitBtn = document.getElementById('contactSubmitBtn');
+        var submitText = document.getElementById('contactSubmitText');
+        var statusBox = document.getElementById('contactFormStatus');
 
-    if (copyBtn) {
-      copyBtn.addEventListener('click', async function() {
-        try {
-          await navigator.clipboard.writeText(email);
-          if (toast) {
-            toast.classList.remove('hidden');
-            setTimeout(function() {
-              toast.classList.add('hidden');
-            }, 3000);
-          }
-        } catch (err) {
-          window.location.href = 'mailto:' + email;
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
         }
+
+        function showDelivered(serverMessage) {
+          if (!statusBox) return;
+          var title = statusBox.getAttribute('data-delivered-title') || 'Delivered';
+          var note = serverMessage || statusBox.getAttribute('data-delivered-note') || '';
+          statusBox.className = 'rounded-xl p-4 text-xs sm:text-sm space-y-1.5 border border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
+          statusBox.innerHTML =
+            '<p class="font-bold flex items-center gap-2">' +
+            '<span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>' +
+            escapeHtml(title) + '</p>' +
+            '<p class="leading-relaxed">' + escapeHtml(note) + '</p>';
+        }
+
+        function showValidationError(msg) {
+          if (!statusBox) return;
+          statusBox.className = 'rounded-xl p-4 text-xs sm:text-sm space-y-1 border border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-200';
+          statusBox.innerHTML = '<p class="font-semibold">' + escapeHtml(msg) + '</p>';
+        }
+
+        function showFallback(payload, detailMsg) {
+          if (!statusBox) return;
+          var title = statusBox.getAttribute('data-fallback-title') || 'Direct Email Fallback Needed';
+          var note = detailMsg || statusBox.getAttribute('data-fallback-note') || '';
+          var openLabel = statusBox.getAttribute('data-open-mailto') || 'Open Email App';
+          var copyLabel = statusBox.getAttribute('data-copy-msg') || 'Copy Message';
+          var copiedToast = statusBox.getAttribute('data-copied-msg') || 'Copied!';
+          var fullBody = 'Name: ' + payload.name + '\nReply-To: ' + payload.email + '\n\n' + payload.message;
+          var mailtoHref = 'mailto:' + supportEmail + '?subject=' + encodeURIComponent(payload.subject) + '&body=' + encodeURIComponent(fullBody);
+
+          statusBox.className = 'rounded-xl p-4 text-xs sm:text-sm space-y-3 border border-blue-500/30 bg-blue-500/5 text-[var(--foreground)]';
+          statusBox.innerHTML =
+            '<div class="space-y-1">' +
+            '<p class="font-bold text-blue-600 dark:text-blue-400">' + escapeHtml(title) + '</p>' +
+            '<p class="text-[var(--muted-foreground)] leading-relaxed">' + escapeHtml(note) + '</p>' +
+            '</div>' +
+            '<div class="flex flex-wrap items-center gap-2.5">' +
+            '<a href="' + escapeHtml(mailtoHref) + '" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg bg-[var(--accent)] text-white text-xs font-bold uppercase tracking-wider hover:opacity-90 transition">' + escapeHtml(openLabel) + '</a>' +
+            '<button type="button" id="copyFallbackMsgBtn" class="inline-flex items-center justify-center px-4 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs font-bold uppercase tracking-wider hover:bg-[var(--muted)] transition cursor-pointer">' + escapeHtml(copyLabel) + '</button>' +
+            '</div>' +
+            '<p id="copyFallbackToast" class="hidden text-xs font-bold text-emerald-500">' + escapeHtml(copiedToast) + '</p>';
+
+          var copyFallbackBtn = document.getElementById('copyFallbackMsgBtn');
+          var copyFallbackToast = document.getElementById('copyFallbackToast');
+          if (copyFallbackBtn) {
+            copyFallbackBtn.addEventListener('click', async function() {
+              try {
+                await navigator.clipboard.writeText('Subject: ' + payload.subject + '\n' + fullBody);
+                if (copyFallbackToast) copyFallbackToast.classList.remove('hidden');
+              } catch (e) {}
+            });
+          }
+        }
+
+        form.addEventListener('submit', async function(e) {
+          e.preventDefault();
+          var nameEl = document.getElementById('contactName');
+          var emailEl = document.getElementById('contactEmail');
+          var topicEl = document.getElementById('contactTopic');
+          var msgEl = document.getElementById('contactMessage');
+          var honeyEl = document.getElementById('contactHoney');
+
+          var payload = {
+            name: nameEl ? nameEl.value.trim() : '',
+            email: emailEl ? emailEl.value.trim() : '',
+            subject: topicEl ? topicEl.value.trim() : 'Inquiry from Real BMI Contact Form',
+            message: msgEl ? msgEl.value.trim() : '',
+            _honey: honeyEl ? honeyEl.value : ''
+          };
+
+          var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email);
+          if (payload.name.length < 2 || !emailOk || payload.message.length < 10) {
+            showValidationError(statusBox ? statusBox.getAttribute('data-validation-err') : 'Please check all fields.');
+            return;
+          }
+
+          if (submitBtn) submitBtn.disabled = true;
+          if (submitText && submitBtn) submitText.textContent = submitBtn.getAttribute('data-sending-label') || 'Sending...';
+
+          try {
+            var res = await fetch('/api/contact', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+
+            var contentType = res.headers.get('content-type') || '';
+            var data = contentType.includes('application/json') ? await res.json() : null;
+
+            if (res.ok && data && data.success) {
+              showDelivered(data.message);
+              form.reset();
+            } else if ((res.status === 400 || res.status === 422) && data && data.error) {
+              showValidationError(data.error);
+            } else {
+              showFallback(payload, statusBox ? statusBox.getAttribute('data-fallback-note') : '');
+            }
+          } catch (err) {
+            showFallback(payload, statusBox ? statusBox.getAttribute('data-fallback-note') : '');
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+            if (submitText && submitBtn) submitText.textContent = submitBtn.getAttribute('data-default-label') || 'Send Message';
+          }
+        });
+      }
+
+      var copyBtn = document.getElementById('copyEmailBtn');
+      var toast = document.getElementById('copyToast');
+      if (copyBtn && !copyBtn.dataset.bound) {
+        copyBtn.dataset.bound = '1';
+        copyBtn.addEventListener('click', async function() {
+          try {
+            await navigator.clipboard.writeText(supportEmail);
+            if (toast) {
+              toast.classList.remove('hidden');
+              setTimeout(function() { toast.classList.add('hidden'); }, 3000);
+            }
+          } catch (err) {
+            window.location.href = 'mailto:' + supportEmail;
+          }
+        });
+      }
+
+      var mailtoBtn = document.querySelector('[data-mailto-action]');
+      if (mailtoBtn && !mailtoBtn.dataset.bound) {
+        mailtoBtn.dataset.bound = '1';
+        mailtoBtn.addEventListener('click', function(e) {
+          e.preventDefault();
+          window.location.href = 'mailto:' + supportEmail;
+        });
+      }
+
+      var topicCards = document.querySelectorAll('[data-select-topic]');
+      topicCards.forEach(function(card) {
+        if (card.dataset.bound) return;
+        card.dataset.bound = '1';
+        card.addEventListener('click', function(e) {
+          var subj = card.getAttribute('data-select-topic');
+          var topicEl = document.getElementById('contactTopic');
+          var nameEl = document.getElementById('contactName');
+          if (topicEl && subj) {
+            e.preventDefault();
+            topicEl.value = subj;
+            var formEl = document.getElementById('contactForm');
+            if (formEl) formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (nameEl) setTimeout(function() { nameEl.focus(); }, 250);
+          }
+        });
       });
     }
 
-    var mailtoBtn = document.querySelector('[data-mailto-action]');
-    if (mailtoBtn) {
-      mailtoBtn.addEventListener('click', function(e) {
-        e.preventDefault();
-        window.location.href = 'mailto:' + email;
-      });
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initContactForm);
+    } else {
+      initContactForm();
     }
-
-    var deptLinks = document.querySelectorAll('[data-mailto-dept]');
-    deptLinks.forEach(function(link) {
-      link.addEventListener('click', function(e) {
-        e.preventDefault();
-        var subj = link.getAttribute('data-mailto-dept');
-        window.location.href = 'mailto:' + email + (subj ? '?subject=' + encodeURIComponent(subj) : '');
-      });
-    });
+    document.addEventListener('astro:page-load', initContactForm);
   })();
 </script>

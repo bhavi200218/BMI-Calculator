@@ -2,81 +2,384 @@
 import Layout from '../layouts/Layout.astro';
 import Navbar from '../components/Navbar.astro';
 import PageShell from '../components/PageShell.astro';
+import { calculators } from '../utils/calculators';
+import { blogArticles } from '../utils/blogArticles';
 
-const query = Astro.url.searchParams.get('q') || '';
-const sanitizedQuery = query.trim();
-const pageTitle = sanitizedQuery ? `Search results for “${sanitizedQuery}” | Real BMI` : 'Search Real BMI | Health Calculator Search';
+interface SearchEntry {
+  type: 'calculator' | 'article';
+  title: string;
+  description: string;
+  url: string;
+  category: string;
+  keywords: string;
+}
+
+const searchCatalog: SearchEntry[] = [
+  ...calculators.map((calc) => ({
+    type: 'calculator' as const,
+    title: calc.name.en,
+    description: calc.description.en,
+    url: `/en/${calc.slug}/`,
+    category: 'Calculator',
+    keywords: `${calc.slug.replace(/-/g, ' ')} ${calc.title.en || ''}`.trim()
+  })),
+  ...Object.entries(blogArticles).map(([slug, article]) => ({
+    type: 'article' as const,
+    title: article.title.en,
+    description: article.description.en,
+    url: `/en/blog/${slug}/`,
+    category: article.category.en || 'Health Guide',
+    keywords: slug.replace(/-/g, ' ')
+  }))
+];
+
+const popularSuggestions = searchCatalog
+  .filter((item) => item.type === 'calculator')
+  .slice(0, 6);
+
+const pageTitle = 'Search Real BMI | Health Calculator Search';
 const pageDescription = 'Find BMI, BMR, TDEE, and body composition tools across Real BMI.';
 ---
 
-<Layout title={pageTitle} description={pageDescription} robots="noindex, follow">
+<Layout
+  title={pageTitle}
+  description={pageDescription}
+  canonicalURL="https://realbmicalculator.com/search/"
+  robots="noindex, follow"
+>
   <Navbar />
   <PageShell
     title="Search Real BMI"
-    eyebrow="Calculator search"
-    description="Locate the right BMI, BMR, TDEE, body fat, and wellness tools across our site."
-    returnUrl="/en/"
+    eyebrow="Calculator & guide search"
+    description="Search across all 23 English health calculators and 37 evidence-based guides locally in your browser."
+    returnUrl="/"
     returnLabel="Home"
   >
     <div class="space-y-8">
-      <div class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6">
-        <p class="text-xs uppercase tracking-[0.28em] font-semibold text-[var(--accent)]">Search query</p>
-        <p class="mt-3 text-lg font-semibold text-[var(--foreground)]">{sanitizedQuery || 'No query entered'}</p>
+      <!-- Search Bar Form -->
+      <section class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-7 space-y-4">
+        <form id="siteSearchForm" role="search" action="/search/" method="get" class="space-y-3">
+          <label for="siteSearchInput" class="block text-xs uppercase tracking-[0.25em] font-semibold text-[var(--accent)]">
+            Search Calculators &amp; Health Guides
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-[var(--muted-foreground)]" aria-hidden="true">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+              </div>
+              <input
+                type="search"
+                id="siteSearchInput"
+                name="q"
+                placeholder="Search e.g. BMI, calorie, TDEE, body fat, Indian BMI..."
+                autocomplete="off"
+                class="matte-input w-full pl-11 pr-4 py-3 text-base text-[var(--foreground)] rounded-xl"
+              />
+            </div>
+            <div class="flex gap-2 shrink-0">
+              <button
+                type="submit"
+                id="siteSearchSubmitBtn"
+                class="min-h-[48px] px-6 py-3 rounded-xl calc-btn-gradient font-display font-bold uppercase text-xs tracking-widest cursor-pointer"
+              >
+                Search
+              </button>
+              <button
+                type="button"
+                id="siteSearchClearBtn"
+                class="hidden min-h-[48px] px-4 py-3 rounded-xl border border-[var(--border)] bg-[var(--muted)] text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] hover:border-[var(--accent)] transition-colors cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+          <span class="text-[var(--muted-foreground)] font-medium">Try:</span>
+          {['BMI', 'Calorie', 'TDEE', 'Body Fat', 'Indian', 'Heart Rate'].map((term) => (
+            <button
+              type="button"
+              data-quick-query={term}
+              class="min-h-[36px] px-3 py-1 rounded-full border border-[var(--border)] bg-[var(--muted)]/60 text-xs font-semibold text-[var(--foreground)] hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors cursor-pointer"
+            >
+              {term}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <!-- Live Search Status -->
+      <div class="flex items-center justify-between gap-4 border-b border-[var(--border)]/60 pb-3">
+        <p id="searchStatus" role="status" aria-live="polite" class="text-sm sm:text-base font-semibold text-[var(--foreground)]">
+          Enter a keyword above or select a popular tool below.
+        </p>
       </div>
 
-      <div class="grid gap-4 sm:grid-cols-2">
-        <a href="/en/bmi-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">BMI Calculator</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Instant BMI results, health categories, and global screening.</p>
-        </a>
-        <a href="/en/tdee-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">TDEE Calculator</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Find your total daily energy needs for maintenance, loss, or gain.</p>
-        </a>
-        <a href="/en/body-fat-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">Body Fat</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Assess body composition with a professional-style estimate.</p>
-        </a>
-        <a href="/en/bmr-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">BMR Calculator</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Calculate your Basal Metabolic Rate using the Mifflin-St Jeor formula for resting calorie burn.</p>
-        </a>
-        <a href="/en/ideal-weight-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">Ideal Weight Calculator</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Compare healthy target body weights across Devine, Robinson, Miller, and Hamwi equations.</p>
-        </a>
-        <a href="/en/editorial-policy/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">Editorial Policy</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Learn how Real BMI ensures transparent, evidence-based, and trustworthy health content.</p>
-        </a>
-        <a href="/en/water-intake-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">Water Intake Calculator</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Determine recommended daily hydration volumes based on body weight, climate, and exercise duration.</p>
-        </a>
-        <a href="/en/macro-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">Macro Calculator</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Calculate personalized daily macronutrient ratios (protein, carbohydrates, dietary fats) for body recomposition.</p>
-        </a>
-        <a href="/en/lean-body-mass-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">Lean Body Mass</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Calculate muscle and fat-free mass using Boer, James, and Hume comparative anthropometric equations.</p>
-        </a>
-        <a href="/en/karvonen-heart-rate-calculator/" class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all">
-          <p class="text-sm uppercase tracking-[0.2em] font-black">Heart Rate Zones</p>
-          <p class="mt-3 text-base text-[var(--muted-foreground)]">Determine cardiovascular training intensity zones (Fat Burn, Aerobic, Threshold) using Heart Rate Reserve (HRR).</p>
-        </a>
+      <!-- Dynamic Search Results Region (Populated safely via DOM methods) -->
+      <div id="searchResultsRegion" class="space-y-8">
+        <section class="space-y-4">
+          <h2 class="text-sm uppercase tracking-[0.2em] font-display font-bold text-[var(--accent)]">
+            Popular Calculators
+          </h2>
+          <div class="grid gap-4 sm:grid-cols-2">
+            {popularSuggestions.map((item) => (
+              <a
+                href={item.url}
+                class="block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-block px-2.5 py-0.5 rounded-md text-xs font-display font-semibold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent)]/10 border border-[var(--accent)]/20">
+                    {item.category}
+                  </span>
+                </div>
+                <p class="mt-3 text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">{item.title}</p>
+                <p class="mt-2 text-sm text-[var(--muted-foreground)] leading-relaxed">{item.description}</p>
+              </a>
+            ))}
+          </div>
+        </section>
       </div>
+
+      <!-- Static Fallback Notice for Zero-JS Clients -->
+      <noscript>
+        <div class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-5 text-sm text-[var(--muted-foreground)]">
+          Interactive filtering requires JavaScript. You can browse all 23 calculators from the <a href="/#calculators" class="text-[var(--accent)] underline font-semibold">Homepage</a> or read all 37 guides in our <a href="/en/blog/" class="text-[var(--accent)] underline font-semibold">Health Library</a>.
+        </div>
+      </noscript>
 
       <!-- Search Tips & Guidance -->
       <div class="rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 space-y-4">
-        <h2 class="text-xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">Search Tips & Navigation Guide</h2>
+        <h2 class="text-xl font-display font-bold uppercase tracking-tight text-[var(--foreground)]">Search Tips &amp; Navigation Guide</h2>
         <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-          Looking for a specific health metric? You can search for calculator names (e.g., "BMR", "TDEE", "Body Fat", "WHR", "BSA"), specific equations (such as "Mifflin-St Jeor", "Oxford 2.5", or "Epley 1RM"), or public health standards like "WHO BMI categories" or "Asian BMI Cutoffs".
+          Looking for a specific health metric? Search for calculator names (for example: "BMI", "BMR", "TDEE", "Body Fat", "WHR", or "BSA"), formulas (such as "Mifflin-St Jeor", "Oxford 2.5", or "Epley 1RM"), or regional standards like "Indian BMI" or "Asian BMI".
         </p>
         <p class="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-          All computations run directly in your browser with complete privacy. No personal health information is uploaded or stored.
+          All searches and calculations run directly in your browser with complete privacy. No personal health information or search history is stored on a server.
         </p>
       </div>
     </div>
+
+    <script type="application/json" id="searchCatalogData" set:html={JSON.stringify(searchCatalog).replace(/</g, '\\u003c')}></script>
+    <script is:inline>
+      (function () {
+        function initSiteSearch() {
+          const form = document.getElementById('siteSearchForm');
+          const input = document.getElementById('siteSearchInput');
+          const clearBtn = document.getElementById('siteSearchClearBtn');
+          const statusEl = document.getElementById('searchStatus');
+          const resultsRegion = document.getElementById('searchResultsRegion');
+          const dataEl = document.getElementById('searchCatalogData');
+
+          if (!form || !input || !statusEl || !resultsRegion || !dataEl) return;
+          if (form.dataset.searchInit === 'true') return;
+          form.dataset.searchInit = 'true';
+
+          let catalog = [];
+          try {
+            catalog = JSON.parse(dataEl.textContent || '[]');
+          } catch {
+            catalog = [];
+          }
+
+          function clearChildren(node) {
+            while (node.firstChild) {
+              node.removeChild(node.firstChild);
+            }
+          }
+
+          function createResultCard(item) {
+            const cardLink = document.createElement('a');
+            cardLink.href = item.url;
+            cardLink.className = 'block rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 text-[var(--foreground)] hover:border-[var(--accent)] transition-all';
+
+            const badgeWrap = document.createElement('div');
+            badgeWrap.className = 'flex items-center justify-between gap-2';
+            const badge = document.createElement('span');
+            badge.className = 'inline-block px-2.5 py-0.5 rounded-md text-xs font-display font-semibold uppercase tracking-wider text-[var(--accent)] bg-[var(--accent)]/10 border border-[var(--accent)]/20';
+            badge.textContent = item.category;
+            badgeWrap.appendChild(badge);
+
+            const titleEl = document.createElement('p');
+            titleEl.className = 'mt-3 text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]';
+            titleEl.textContent = item.title;
+
+            const descEl = document.createElement('p');
+            descEl.className = 'mt-2 text-sm text-[var(--muted-foreground)] leading-relaxed';
+            descEl.textContent = item.description;
+
+            cardLink.appendChild(badgeWrap);
+            cardLink.appendChild(titleEl);
+            cardLink.appendChild(descEl);
+            return cardLink;
+          }
+
+          function renderGroup(headingText, items) {
+            const section = document.createElement('section');
+            section.className = 'space-y-4';
+
+            const h2 = document.createElement('h2');
+            h2.className = 'text-sm uppercase tracking-[0.2em] font-display font-bold text-[var(--accent)]';
+            h2.textContent = headingText;
+            section.appendChild(h2);
+
+            const grid = document.createElement('div');
+            grid.className = 'grid gap-4 sm:grid-cols-2';
+            items.forEach(function (item) {
+              grid.appendChild(createResultCard(item));
+            });
+            section.appendChild(grid);
+            return section;
+          }
+
+          function scoreItem(item, queryLower, tokens) {
+            const titleLower = (item.title || '').toLowerCase();
+            const keywordsLower = (item.keywords || '').toLowerCase();
+            const categoryLower = (item.category || '').toLowerCase();
+            const descLower = (item.description || '').toLowerCase();
+            const combined = titleLower + ' ' + keywordsLower + ' ' + categoryLower + ' ' + descLower;
+
+            for (let i = 0; i < tokens.length; i++) {
+              if (!combined.includes(tokens[i])) return 0;
+            }
+
+            let score = 1;
+            if (titleLower === queryLower) score += 100;
+            else if (titleLower.includes(queryLower)) score += 50;
+            tokens.forEach(function (tok) {
+              if (titleLower.includes(tok)) score += 20;
+              if (keywordsLower.includes(tok)) score += 10;
+              if (categoryLower.includes(tok)) score += 6;
+              if (descLower.includes(tok)) score += 2;
+            });
+            if (item.type === 'calculator') score += 3;
+            return score;
+          }
+
+          function runSearch(rawQuery, pushState) {
+            const query = (rawQuery || '').trim();
+            input.value = rawQuery || '';
+
+            if (clearBtn) {
+              if (query) clearBtn.classList.remove('hidden');
+              else clearBtn.classList.add('hidden');
+            }
+
+            if (pushState) {
+              const url = new URL(window.location.href);
+              if (query) url.searchParams.set('q', query);
+              else url.searchParams.delete('q');
+              window.history.pushState({ q: query }, '', url.pathname + url.search);
+            }
+
+            clearChildren(resultsRegion);
+
+            if (!query) {
+              statusEl.textContent = 'Enter a keyword above to search 23 calculators and 37 health guides, or start with a popular tool below.';
+              const popular = catalog.filter(function (item) {
+                return item.type === 'calculator';
+              }).slice(0, 6);
+              resultsRegion.appendChild(renderGroup('Popular Calculators', popular));
+              return;
+            }
+
+            const queryLower = query.toLowerCase();
+            const tokens = Array.from(new Set(queryLower.split(/\s+/).filter(Boolean)));
+
+            const scored = [];
+            catalog.forEach(function (item) {
+              const s = scoreItem(item, queryLower, tokens);
+              if (s > 0) scored.push({ item: item, score: s });
+            });
+
+            scored.sort(function (a, b) {
+              return b.score - a.score;
+            });
+
+            if (scored.length === 0) {
+              statusEl.textContent = '0 results found for "' + query + '".';
+
+              const emptyBox = document.createElement('div');
+              emptyBox.className = 'rounded-[var(--radius)] border border-[var(--border)] bg-[var(--card)] p-6 sm:p-8 text-center space-y-3';
+
+              const emptyTitle = document.createElement('p');
+              emptyTitle.className = 'text-lg font-display font-bold text-[var(--foreground)]';
+              emptyTitle.textContent = 'No matching calculators or articles found for "' + query + '"';
+
+              const emptyHint = document.createElement('p');
+              emptyHint.className = 'text-sm text-[var(--muted-foreground)] max-w-xl mx-auto';
+              emptyHint.textContent = 'Check your spelling or try broader terms such as BMI, calorie, TDEE, BMR, body fat, protein, heart rate, or Indian BMI.';
+
+              const resetAction = document.createElement('button');
+              resetAction.type = 'button';
+              resetAction.className = 'mt-2 min-h-[44px] px-5 py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-display font-bold uppercase tracking-wider hover:opacity-90 transition-opacity cursor-pointer';
+              resetAction.textContent = 'Clear Search';
+              resetAction.addEventListener('click', function () {
+                runSearch('', true);
+                input.focus();
+              });
+
+              emptyBox.appendChild(emptyTitle);
+              emptyBox.appendChild(emptyHint);
+              emptyBox.appendChild(resetAction);
+              resultsRegion.appendChild(emptyBox);
+              return;
+            }
+
+            const calcMatches = scored
+              .filter(function (entry) { return entry.item.type === 'calculator'; })
+              .map(function (entry) { return entry.item; });
+            const articleMatches = scored
+              .filter(function (entry) { return entry.item.type === 'article'; })
+              .map(function (entry) { return entry.item; });
+
+            statusEl.textContent = 'Showing ' + scored.length + (scored.length === 1 ? ' result' : ' results') + ' for "' + query + '".';
+
+            if (calcMatches.length > 0) {
+              resultsRegion.appendChild(renderGroup('Calculators (' + calcMatches.length + ')', calcMatches));
+            }
+            if (articleMatches.length > 0) {
+              resultsRegion.appendChild(renderGroup('Health Guides (' + articleMatches.length + ')', articleMatches));
+            }
+          }
+
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            runSearch(input.value, true);
+          });
+
+          if (clearBtn) {
+            clearBtn.addEventListener('click', function () {
+              runSearch('', true);
+              input.focus();
+            });
+          }
+
+          document.querySelectorAll('[data-quick-query]').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              const term = btn.getAttribute('data-quick-query') || '';
+              runSearch(term, true);
+            });
+          });
+
+          window.addEventListener('popstate', function () {
+            const params = new URLSearchParams(window.location.search);
+            runSearch(params.get('q') || '', false);
+          });
+
+          const initialParams = new URLSearchParams(window.location.search);
+          runSearch(initialParams.get('q') || '', false);
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', initSiteSearch);
+        } else {
+          initSiteSearch();
+        }
+        document.addEventListener('astro:page-load', initSiteSearch);
+      })();
+    </script>
   </PageShell>
 </Layout>

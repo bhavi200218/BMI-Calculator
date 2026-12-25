@@ -430,9 +430,9 @@ const calcKeywords = calcKeywordsMap[calc.slug]?.[lang]
     <div class="max-w-7xl mx-auto space-y-8 sm:space-y-10">
       
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm font-medium text-[var(--muted-foreground)]">
-        <a href={`/${lang}/`} class="hover:text-[var(--accent)] transition-colors">{bHome}</a><span class="sr-only">. </span>
+        <a href={lang === 'en' ? '/' : `/${lang}/`} class="hover:text-[var(--accent)] transition-colors">{bHome}</a><span class="sr-only">. </span>
         <span>/</span>
-        <a href={`/${lang}/#calculators`} class="hover:text-[var(--accent)] transition-colors">{bCalc}</a><span class="sr-only">. </span>
+        <a href={lang === 'en' ? '/#calculators' : `/${lang}/#calculators`} class="hover:text-[var(--accent)] transition-colors">{bCalc}</a><span class="sr-only">. </span>
         <span>/</span>
         <span class="text-[var(--foreground)]">{calc.name[lang] || calc.name['en']}</span><span class="sr-only">. </span>
       </nav>

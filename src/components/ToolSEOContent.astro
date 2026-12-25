@@ -50,7 +50,7 @@ const faqSchema = {
   }))
 };
 
-const toolSpecificReferences: Record<string, { name: string; url: string }[]> = {
+const toolSpecificReferences: Record<string, { name: string; url?: string }[]> = {
   '3d-bmi-calculator': [
     { name: 'Trefethen LN. A New BMI Calculation (Mathematical Institute, University of Oxford, 2013)', url: 'https://people.maths.ox.ac.uk/trefethen/bmi.html' },
     { name: 'University of Oxford Mathematical Institute: New Body Mass Index Research', url: 'https://www.maths.ox.ac.uk/about-us/life-oxford-mathematics/oxford-mathematicians/nick-trefethen/bmi' },
@@ -60,20 +60,25 @@ const toolSpecificReferences: Record<string, { name: string; url: string }[]> = 
   'bmr-calculator': [
     { name: 'Mifflin MD, St Jeor GE, et al. Predictive BMR Equation Study (AJCN)', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
     { name: 'NIH PMC Research: Evaluation of Predictive Energy Equations', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4564867/' },
-    { name: 'Elia M. Organ and tissue contribution to metabolic rate (Energy Metabolism: Tissue Determinants and Cellular Corollaries 1992)', url: 'https://pubmed.ncbi.nlm.nih.gov/' },
+    { name: 'Elia M. Organ and tissue contribution to metabolic rate. In: Kinney JM, Tucker HN, eds. Energy Metabolism: Tissue Determinants and Cellular Corollaries (Raven Press 1992, pp. 61–79)' },
     { name: 'Gallagher D, et al. Organ-tissue biology of metabolic rate (Am J Clin Nutr 1998)', url: 'https://pubmed.ncbi.nlm.nih.gov/9537604/' }
   ],
   'tdee-calculator': [
+    { name: 'Mifflin MD, St Jeor GE, et al. Predictive BMR Equation Study (AJCN 1990)', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
     { name: 'FAO/WHO/UNU Human Energy Requirements Guidelines', url: 'https://www.fao.org/3/y5686e/y5686e00.htm' },
     { name: 'NIH National Library of Medicine: Energy Balance & Activity Multipliers', url: 'https://www.ncbi.nlm.nih.gov/books/NBK218769/' }
   ],
   'maintenance-calorie-calculator': [
-    { name: 'FAO/WHO/UNU Human Energy Requirements Guidelines', url: 'https://www.fao.org/3/y5686e/y5686e00.htm' },
-    { name: 'NIH National Library of Medicine: Energy Balance & Activity Multipliers', url: 'https://www.ncbi.nlm.nih.gov/books/NBK218769/' }
+    { name: 'Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight (The Lancet 2011)', url: 'https://pubmed.ncbi.nlm.nih.gov/21872751/' },
+    { name: 'Byrne NM, et al. Intermittent energy restriction & weight loss efficiency: MATADOR study (Int J Obes 2018)', url: 'https://pubmed.ncbi.nlm.nih.gov/28925405/' },
+    { name: 'Peos JJ, et al. Continuous vs. Intermittent Dieting in Resistance-Trained Adults: ICECAP Trial (MSSE 2021)', url: 'https://pubmed.ncbi.nlm.nih.gov/33587549/' },
+    { name: 'Mifflin MD, St Jeor GE, et al. Predictive BMR Equation Study (AJCN 1990)', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
+    { name: 'FAO/WHO/UNU Human Energy Requirements Guidelines', url: 'https://www.fao.org/3/y5686e/y5686e00.htm' }
   ],
   'calorie-calculator': [
     { name: 'Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight (The Lancet 2011)', url: 'https://pubmed.ncbi.nlm.nih.gov/21872751/' },
     { name: 'NIH / NIDDK (National Institute of Diabetes and Digestive and Kidney Diseases) Body Weight Planner', url: 'https://www.niddk.nih.gov/bwp' },
+    { name: 'Morton RW, et al. Protein Supplementation & Resistance Training Meta-Analysis (Br J Sports Med 2018)', url: 'https://pubmed.ncbi.nlm.nih.gov/28698222/' },
     { name: 'CDC Steps for Losing Weight & Energy Balance Reference', url: 'https://www.cdc.gov/healthy-weight-growth/losing-weight/' }
   ],
   'ideal-weight-calculator': [
@@ -85,10 +90,10 @@ const toolSpecificReferences: Record<string, { name: string; url: string }[]> = 
     { name: 'WHO Global Health Observatory Adult BMI Range & Healthy Weight Standards', url: 'https://www.who.int/data/gho/data/themes/topics/indicator-groups/GHO/bmi-among-adults' },
     { name: 'Devine BJ. Ideal Body Weight Equations (Drug Intell Clin Pharm 1974)', url: 'https://pubmed.ncbi.nlm.nih.gov/4819440/' },
     { name: 'CDC Healthy Weight, Nutrition, and Physical Activity Guidelines', url: 'https://www.cdc.gov/healthy-weight-growth/losing-weight/' },
-    { name: 'Hamwi GJ. Therapy: Changing concepts in diabetes mellitus (Diabetes Mellitus: Diagnosis and Treatment 1964)', url: 'https://pubmed.ncbi.nlm.nih.gov/' }
+    { name: 'Hamwi GJ. Therapy: Changing concepts in diabetes mellitus. In: Danowski TS, ed. Diabetes Mellitus: Diagnosis and Treatment, Vol. 1 (ADA 1964, pp. 73–78)' }
   ],
   'lean-body-mass-calculator': [
-    { name: 'Boer P. Estimated Lean Body Mass Index Study (1984)', url: 'https://pubmed.ncbi.nlm.nih.gov/6497914/' },
+    { name: 'Boer P. Estimated lean body mass as an index for normalization of body fluid volumes in humans (Am J Physiol 1984 Oct; 247(4 Pt 2):F632–F636)', url: 'https://pubmed.ncbi.nlm.nih.gov/6496691/' },
     { name: 'Hume R. Prediction of Lean Body Mass from Height and Weight (J Clin Pathol 1966)', url: 'https://pubmed.ncbi.nlm.nih.gov/5918412/' },
     { name: 'NIH PMC Research: Anthropometric Equations for Body Composition', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7355018/' }
   ],
@@ -117,11 +122,11 @@ const toolSpecificReferences: Record<string, { name: string; url: string }[]> = 
   ],
   'heart-rate-zone-calculator': [
     { name: 'American Heart Association (AHA) Target Heart Rates & Cardiovascular Exercise', url: 'https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates' },
-    { name: 'Karvonen Heart Rate Reserve Study Reference (Karvonen MJ, et al.)', url: 'https://pubmed.ncbi.nlm.nih.gov/13443783/' },
+    { name: 'Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited (J Am Coll Cardiol 2001)', url: 'https://pubmed.ncbi.nlm.nih.gov/11153730/' },
     { name: 'ACSM Guidelines for Exercise Testing and Prescription', url: 'https://www.acsm.org/education-resources/books/guidelines-exercise-testing-prescription' }
   ],
   'karvonen-heart-rate-calculator': [
-    { name: 'Karvonen Heart Rate Reserve Study Reference (Karvonen MJ, et al.)', url: 'https://pubmed.ncbi.nlm.nih.gov/13443783/' },
+    { name: 'Karvonen MJ, Kentala E, Mustala O. The effects of training on heart rate; a longitudinal study (Ann Med Exp Biol Fenn 1957)', url: 'https://pubmed.ncbi.nlm.nih.gov/13470504/' },
     { name: 'American Heart Association (AHA) Target Heart Rates', url: 'https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates' },
     { name: 'ACSM Guidelines for Exercise Testing and Prescription', url: 'https://www.acsm.org/education-resources/books/guidelines-exercise-testing-prescription' }
   ],
@@ -132,8 +137,9 @@ const toolSpecificReferences: Record<string, { name: string; url: string }[]> = 
     { name: 'Brzycki M. Strength Testing—Predicting a One-Rep Max (JOHPERD)', url: 'https://www.tandfonline.com/doi/abs/10.1080/07303084.1993.10606684' }
   ],
   'body-fat-calculator': [
-    { name: 'Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy men and women from body circumferences (Naval Health Res Ctr 1984)', url: 'https://apps.dtic.mil/sti/citations/ADA143896' },
-    { name: 'Siri WE. Body composition from fluid spaces and density (Tech Rep Donner Lab Univ Calif 1961)', url: 'https://pubmed.ncbi.nlm.nih.gov/' },
+    { name: 'Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy men from body circumferences and height (NHRC Report 84-11, 1984)', url: 'https://apps.dtic.mil/sti/citations/ADA143890' },
+    { name: 'Hodgdon JA, Beckett MB. Prediction of percent body fat for U.S. Navy women from body circumferences and height (NHRC Report 84-29, 1984)', url: 'https://apps.dtic.mil/sti/citations/ADA146456' },
+    { name: 'Siri WE. Body composition from fluid spaces and density: analysis of methods (1961; Nutrition 1993 reprint)', url: 'https://pubmed.ncbi.nlm.nih.gov/8286893/' },
     { name: 'US Navy Physical Readiness Program Body Composition Method', url: 'https://www.navyfitness.org/fitness/500-physical-readiness/physical-readiness-test' },
     { name: 'ACE Body Fat Norms & Classification Standards', url: 'https://www.acefitness.org/resources/everyone/blog/percent-body-fat-norms-for-men-and-women/' }
   ],
@@ -150,15 +156,17 @@ const toolSpecificReferences: Record<string, { name: string; url: string }[]> = 
   ],
   'bmi-calculator-for-indians': [
     { name: 'WHO Expert Consultation: Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies (Lancet 2004)', url: 'https://pubmed.ncbi.nlm.nih.gov/14726171/' },
-    { name: 'Consensus Guidelines for Asian Indians: Misra A, et al. Obesity, Metabolic Syndrome and BMI Cutoffs (JAPI 2009 / ICMR)', url: 'https://pubmed.ncbi.nlm.nih.gov/19702022/' }
+    { name: 'Misra A, Chowbey P, Makkar BM, et al. Consensus statement for diagnosis of obesity, abdominal obesity and the metabolic syndrome for Asian Indians (JAPI 2009 / ICMR)', url: 'https://pubmed.ncbi.nlm.nih.gov/19582986/' }
   ],
   'bmi-calculator-india': [
     { name: 'WHO Expert Consultation: Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies (Lancet 2004)', url: 'https://pubmed.ncbi.nlm.nih.gov/14726171/' },
-    { name: 'Consensus Guidelines for Asian Indians: Misra A, et al. Obesity, Metabolic Syndrome and BMI Cutoffs (JAPI 2009 / ICMR)', url: 'https://pubmed.ncbi.nlm.nih.gov/19702022/' }
+    { name: 'Misra A, Chowbey P, Makkar BM, et al. Consensus statement for diagnosis of obesity, abdominal obesity and the metabolic syndrome for Asian Indians (JAPI 2009 / ICMR)', url: 'https://pubmed.ncbi.nlm.nih.gov/19582986/' }
   ],
   'asian-bmi-calculator': [
     { name: 'WHO Expert Consultation: Appropriate body-mass index for Asian populations (Lancet 2004)', url: 'https://pubmed.ncbi.nlm.nih.gov/14726171/' },
-    { name: 'WHO Western Pacific Region: The Asia-Pacific Perspective: Redefining Obesity and its Treatment', url: 'https://iris.who.int/handle/10665/206936' }
+    { name: 'WHO Western Pacific Region: The Asia-Pacific Perspective: Redefining Obesity and its Treatment', url: 'https://iris.who.int/handle/10665/206936' },
+    { name: 'Zhou BF, China Obesity Task Force / WGOC BMI & Waist Cutoffs in Chinese Adults (2002)', url: 'https://pubmed.ncbi.nlm.nih.gov/12015100/' },
+    { name: 'Ashwell M, Gibson S. Waist-to-height ratio (<0.50) as an indicator of early health risk (BMJ Open 2016)', url: 'https://pubmed.ncbi.nlm.nih.gov/26975935/' }
   ]
 };
 
@@ -636,10 +644,17 @@ const curAccordion = accordionTitles[lang] || accordionTitles.en;
     <div class="text-xs font-display font-bold uppercase tracking-widest text-[var(--accent)]">{ui.refs}<span class="sr-only">. </span></div>
     <div class="flex flex-wrap gap-4 sm:gap-6 text-xs font-semibold text-[var(--muted-foreground)]">
       {activeReferences.map((ref) => (
-        <a href={ref.url} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-[var(--accent)] transition-colors underline decoration-[var(--accent)]/40 underline-offset-4">
-          <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          {ref.name}<span class="sr-only">. </span>
-        </a>
+        ref.url ? (
+          <a href={ref.url} target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 hover:text-[var(--accent)] transition-colors underline decoration-[var(--accent)]/40 underline-offset-4">
+            <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            {ref.name}<span class="sr-only">. </span>
+          </a>
+        ) : (
+          <span class="flex items-center gap-2 text-[var(--muted-foreground)]">
+            <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            {ref.name}<span class="sr-only">. </span>
+          </span>
+        )
       ))}
     </div>
   </div>

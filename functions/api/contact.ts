@@ -64,7 +64,9 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
   // 3. Server-side validation
   const name = typeof body.name === 'string' ? body.name.trim() : '';
   const email = typeof body.email === 'string' ? body.email.trim() : '';
-  const subject = typeof body.subject === 'string' ? body.subject.trim() : 'Inquiry from Real BMI Contact Form';
+  const subject = (typeof body.subject === 'string' && body.subject.trim().length > 0)
+    ? body.subject.trim().slice(0, 150)
+    : 'Inquiry from Real BMI Contact Form';
   const message = typeof body.message === 'string' ? body.message.trim() : '';
 
   if (name.length < 2 || name.length > 100) {

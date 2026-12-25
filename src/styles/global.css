@@ -94,8 +94,10 @@
       font-size: 16px;
       line-height: 1.6;
     }
-    p, li, dd {
+    article .prose p,
+    article .prose li {
       font-size: 16px;
+      line-height: 1.65;
     }
     /* Prevent font sizes smaller than 12px or illegible fine print */
     .text-xs {
@@ -243,23 +245,11 @@ table [class*="whitespace-nowrap"] {
   overflow-wrap: anywhere !important;
 }
 
-/* 4. Complete elimination of horizontal scrollbars & scroll buttons across all containers on ALL screens */
-.overflow-x-auto,
-.overflow-x-scroll,
-[class*="overflow-x"] {
+/* 4. Allow wide multi-column table wrappers to scroll internally without triggering page-level overflow */
+.overflow-x-auto {
   max-width: 100% !important;
-  width: 100% !important;
-  overflow-x: hidden !important;
-  scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
-}
-
-.overflow-x-auto::-webkit-scrollbar,
-.overflow-x-scroll::-webkit-scrollbar,
-[class*="overflow-x"]::-webkit-scrollbar {
-  display: none !important;
-  width: 0 !important;
-  height: 0 !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* 5. Pre, Code and Form controls must wrap without forcing horizontal scroll */
@@ -272,14 +262,14 @@ code {
 
 /* 5. Mobile & Tablet Ergonomics (<= 48rem / 768px): Strict Table Fitting & Zero Horizontal Scroll */
 @media (max-width: 48rem) {
-  /* Override min-w-[30rem] so table fits 100% within mobile viewport */
+  /* Override min-w-[30rem] so 2- to 4-column tables fit cleanly inside mobile viewports */
   table,
   table[class*="min-w-"],
   .overflow-x-auto > table {
     min-width: 0 !important;
     max-width: 100% !important;
     width: 100% !important;
-    table-layout: fixed !important;
+    table-layout: auto !important;
   }
 
   /* Compact cell padding for mobile screens */
@@ -293,24 +283,24 @@ code {
     line-height: 1.3 !important;
   }
 
-  /* Proportional 3-column table allocation for ToolSEOContent and HealthContent */
-  table th:nth-child(1),
-  table td:nth-child(1) {
+  /* Proportional 3-column table allocation ONLY for 3-column reference tables */
+  table:has(> thead > tr > th:nth-child(3):last-child) th:nth-child(1),
+  table:has(> thead > tr > th:nth-child(3):last-child) td:nth-child(1) {
     width: 33% !important;
   }
-  table th:nth-child(2),
-  table td:nth-child(2) {
+  table:has(> thead > tr > th:nth-child(3):last-child) th:nth-child(2),
+  table:has(> thead > tr > th:nth-child(3):last-child) td:nth-child(2) {
     width: 29% !important;
   }
-  table th:nth-child(3),
-  table td:nth-child(3) {
+  table:has(> thead > tr > th:nth-child(3):last-child) th:nth-child(3),
+  table:has(> thead > tr > th:nth-child(3):last-child) td:nth-child(3) {
     width: 38% !important;
   }
 
-  /* Strictly prevent horizontal panning on table wrappers */
-  .overflow-x-auto,
-  [class*="overflow-x"] {
-    overflow-x: hidden !important;
+  /* Strictly prevent page-wide overflow while allowing internal wrapper scrolling for 5+ col charts */
+  .overflow-x-scroll {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Scalable visual infographics (Spectrum SVG diagrams) */

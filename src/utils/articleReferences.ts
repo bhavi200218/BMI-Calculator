@@ -36,23 +36,27 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /Body-mass index and all-cause mortality: individual-participant-data|Global BMI Mortality Collaboration/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27423423/' },
   { match: /Accuracy of body mass index in diagnosing obesity|Romero-Corral A.*Accuracy/i, url: 'https://pubmed.ncbi.nlm.nih.gov/18283284/' },
   { match: /Normal weight obesity.*Romero-Corral/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19933515/' },
-  { match: /Waist-to-height ratio as an indicator of early health risk|Ashwell M.*Waist-to-height/i, url: 'https://pubmed.ncbi.nlm.nih.gov/26961858/' },
+  { match: /Waist-to-height ratio as an indicator of early health risk|Ashwell M.*Waist-to-height/i, url: 'https://pubmed.ncbi.nlm.nih.gov/26975935/' },
   { match: /Body mass index as a measure of body fatness.*Deurenberg/i, url: 'https://pubmed.ncbi.nlm.nih.gov/2043597/' },
   { match: /all-cause mortality with overweight and obesity.*Flegal|Flegal.*mortality/i, url: 'https://pubmed.ncbi.nlm.nih.gov/23282859/' },
-  { match: /BMI and all-cause mortality in older adults.*Winter|Winter JE.*older adults/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24451310/' },
+  { match: /BMI and all-cause mortality in older adults.*Winter|Winter JE.*older adults/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24452240/' },
 
   // Ideal Body Weight & Body Surface Area Equations
   { match: /Gentamicin therapy.*Devine|Devine BJ/i, url: 'https://pubmed.ncbi.nlm.nih.gov/4422203/' },
   { match: /Determination of ideal body weight.*Robinson|Robinson JD/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6869387/' },
   { match: /Comparative evaluation of ideal weight equations.*Miller|Miller PF/i, url: 'https://pubmed.ncbi.nlm.nih.gov/10265278/' },
+  { match: /The origin of the.*ideal.*body weight|Pai MP.*Paloucek/i, url: 'https://pubmed.ncbi.nlm.nih.gov/10981254/' },
+  { match: /Ventilation with lower tidal volumes|ARDS Network/i, url: 'https://pubmed.ncbi.nlm.nih.gov/10793162/' },
   { match: /Simplified calculation of body-surface area.*Mosteller|Mosteller RD/i, url: 'https://pubmed.ncbi.nlm.nih.gov/3657876/' },
   { match: /approximate surface area.*Du Bois|Du Bois.*Du Bois/i, url: 'https://pubmed.ncbi.nlm.nih.gov/2520314/' },
-  { match: /Estimated lean body mass as an index.*Boer|Boer P/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6496712/' },
-  { match: /predicting body density of men.*Jackson|Jackson AS.*Pollock/i, url: 'https://pubmed.ncbi.nlm.nih.gov/708816/' },
+  { match: /Estimated lean body mass as an index.*Boer|Boer P/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6496691/' },
+  { match: /Prediction of lean body mass from height and weight|Hume R/i, url: 'https://pubmed.ncbi.nlm.nih.gov/5929341/' },
+  { match: /predicting body density of men.*Jackson|Jackson AS.*Pollock/i, url: 'https://pubmed.ncbi.nlm.nih.gov/718832/' },
   { match: /percent body fat.*U\.S\. Navy.*Hodgdon|Hodgdon JA/i, url: 'https://apps.dtic.mil/sti/citations/ADA148490' },
 
   // Metabolism, BMR, TDEE & Energy Expenditure
   { match: /predictive equation for resting energy expenditure.*Mifflin|Mifflin MD/i, url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
+  { match: /Harris Benedict equation reevaluated|Roza AM.*Shizgal/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6741850/' },
   { match: /Human energy requirements: Report of a Joint Expert Consultation|FAO.*energy requirements/i, url: 'https://www.fao.org/3/y5686e/y5686e00.htm' },
   { match: /Comparison of predictive equations for resting metabolic rate.*Frankenfield/i, url: 'https://pubmed.ncbi.nlm.nih.gov/15883556/' },
   { match: /Quantification of the effect of energy imbalance.*Hall|Hall KD.*energy imbalance/i, url: 'https://pubmed.ncbi.nlm.nih.gov/21872751/' },
@@ -74,7 +78,7 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /exercise-induced muscular hypertrophy.*Phillips/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24791918/' },
   { match: /Age-predicted maximal heart rate revisited.*Tanaka/i, url: 'https://pubmed.ncbi.nlm.nih.gov/11153730/' },
   { match: /effects of training on heart rate.*Karvonen/i, url: 'https://pubmed.ncbi.nlm.nih.gov/13470504/' },
-  { match: /cardiorespiratory fitness with long-term mortality.*Mandsager/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30646262/' },
+  { match: /cardiorespiratory fitness with long-term mortality.*Mandsager/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30646252/' },
   { match: /maximal oxygen intake.*Cooper|Cooper KH/i, url: 'https://pubmed.ncbi.nlm.nih.gov/5694044/' },
   { match: /training intensity and duration distribution.*Seiler/i, url: 'https://pubmed.ncbi.nlm.nih.gov/20861526/' },
   { match: /Metabolic Flexibility and Lactate Clearance.*San-Mill/i, url: 'https://pubmed.ncbi.nlm.nih.gov/29256133/' },
@@ -84,7 +88,7 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /ESPEN guideline on clinical nutrition and hydration in geriatrics.*Volkert/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30352776/' },
   { match: /2017 ACC\/AHA.*High Blood Pressure.*Whelton/i, url: 'https://pubmed.ncbi.nlm.nih.gov/29146535/' },
   { match: /Effects on blood pressure of reduced dietary sodium.*DASH.*Sacks/i, url: 'https://pubmed.ncbi.nlm.nih.gov/11136953/' },
-  { match: /Obesity and the risk of myocardial infarction.*INTERHEART.*Yusuf/i, url: 'https://pubmed.ncbi.nlm.nih.gov/16271642/' },
+  { match: /Obesity and the risk of myocardial infarction.*INTERHEART|Yusuf S.*myocardial infarction/i, url: 'https://pubmed.ncbi.nlm.nih.gov/16271645/' },
   { match: /Biological differences in human adipose tissue.*Karastergiou/i, url: 'https://pubmed.ncbi.nlm.nih.gov/22657434/' },
   { match: /Evaluation and Treatment of Children and Adolescents With Obesity.*Hampl/i, url: 'https://pubmed.ncbi.nlm.nih.gov/36622115/' }
 ];
@@ -115,12 +119,12 @@ const fallbackArticleCitations: Record<string, Array<{ text: string; url: string
   'age-specific-bmi-charts': [
     { text: 'Kuczmarski RJ, Ogden CL, Guo SS, et al. 2000 CDC Growth Charts for the United States: methods and development. Vital Health Stat 11 2002; (246):1-190.', url: 'https://www.cdc.gov/growthcharts/' },
     { text: 'de Onis M, Onyango AW, Borghi E, et al. Development of a WHO growth reference for school-aged children and adolescents. Bull World Health Organ 2007; 85(9):660-667.', url: 'https://www.who.int/tools/growth-reference-data-for-5to19-years' },
-    { text: 'Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. BMI and all-cause mortality in older adults: a meta-analysis. Am J Clin Nutr 2014; 99(4):875-890.', url: 'https://pubmed.ncbi.nlm.nih.gov/24451310/' }
+    { text: 'Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. BMI and all-cause mortality in older adults: a meta-analysis. Am J Clin Nutr 2014; 99(4):875-890.', url: 'https://pubmed.ncbi.nlm.nih.gov/24452240/' }
   ],
   'cardiovascular-fitness-resting-heart-rate': [
     { text: 'Whelton PK, et al. 2017 ACC/AHA/AAPA/ABC/ACPM/AGS/APhA/ASH/ASPC/NMA/PCNA Guideline for High Blood Pressure in Adults. J Am Coll Cardiol 2018; 71(19):e127-e248.', url: 'https://pubmed.ncbi.nlm.nih.gov/29146535/' },
     { text: 'Tanaka H, Monahan KD, Seals DR. Age-predicted maximal heart rate revisited. J Am Coll Cardiol 2001; 37(1):153-156.', url: 'https://pubmed.ncbi.nlm.nih.gov/11153730/' },
-    { text: 'Mandsager K, et al. Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing. JAMA Netw Open 2018; 1(6):e183605.', url: 'https://pubmed.ncbi.nlm.nih.gov/30646262/' }
+    { text: 'Mandsager K, et al. Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing. JAMA Netw Open 2018; 1(6):e183605.', url: 'https://pubmed.ncbi.nlm.nih.gov/30646252/' }
   ],
   'healthy-weight-strategies': [
     { text: 'Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. The Lancet 2011; 378(9793):826-837.', url: 'https://pubmed.ncbi.nlm.nih.gov/21872751/' },

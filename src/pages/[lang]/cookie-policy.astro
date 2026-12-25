@@ -658,7 +658,7 @@ const c = content[lang] || content.en;
     title={c.title}
     eyebrow={c.eyebrow}
     description={c.description}
-    returnUrl={`/${lang}/`}
+    returnUrl={lang === 'en' ? '/' : `/${lang}/`}
     returnLabel={c.homeLabel}
   >
     <div class="max-w-5xl space-y-8 text-[var(--muted-foreground)] leading-relaxed text-base md:text-lg font-medium">

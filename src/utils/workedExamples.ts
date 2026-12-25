@@ -219,7 +219,7 @@ const EXAMPLES: Record<string, ToolData> = {
   // 2. Indian BMI Calculator
   'bmi-calculator-for-indians': {
     inputs: {
-      en: [{ label: "Adult Weight", value: "68.0 kg" }, { label: "Adult Height", value: "170.0 cm (1.70 m)" }],
+      en: [{ label: "Indian Adult Weight", value: "72.0 kg" }, { label: "Standing Height", value: "168.0 cm (1.68 m)" }, { label: "Waist Check", value: "92.0 cm (Male)" }],
       es: [{ label: "Peso", value: "68.0 kg" }, { label: "Estatura", value: "170.0 cm (1.70 m)" }],
       fr: [{ label: "Poids", value: "68,0 kg" }, { label: "Taille", value: "170,0 cm (1,70 m)" }],
       de: [{ label: "Gewicht", value: "68,0 kg" }, { label: "Körpergröße", value: "170,0 cm (1,70 m)" }],
@@ -228,9 +228,10 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Calculate height squared: 1.70 × 1.70 = 2.89 m²",
-        "Step 2: Compute BMI: 68.0 ÷ 2.89 = 23.53 kg/m²",
-        "Step 3: Compare against WHO Asian & ICMR cutoff (Overweight threshold = 23.0 kg/m²)"
+        "Step 1: Square height in meters: 1.68 × 1.68 = 2.8224 m²",
+        "Step 2: Divide mass by squared height: 72.0 ÷ 2.8224 = 25.51 → 25.5 kg/m²",
+        "Step 3: Check Indian ICMR threshold: BMI ≥ 25.0 kg/m² triggers Indian Obesity Class I (even though WHO Global treats 25.5 as Overweight)",
+        "Step 4: Pair with Indian waist limit: 92.0 cm exceeds the 90 cm Indian male abdominal action cutoff"
       ],
       es: [
         "Paso 1: Calcular estatura al cuadrado: 1.70 × 1.70 = 2.89 m²",
@@ -259,7 +260,7 @@ const EXAMPLES: Record<string, ToolData> = {
       ]
     },
     result: {
-      en: { label: "ICMR / Asian Classification", value: "23.5 kg/m² (Overweight / Moderate Risk)" },
+      en: { label: "ICMR India Classification", value: "25.5 kg/m² (Obese Class I under ICMR; Waist ≥ 90 cm)" },
       es: { label: "Clasificación Asiática OMS", value: "23.5 kg/m² (Sobrepeso / Riesgo Moderado)" },
       fr: { label: "Classification OMS Asie", value: "23,5 kg/m² (Surpoids / Seuil d'Intervention)" },
       de: { label: "WHO-Asien Einstufung", value: "23,5 kg/m² (Übergewicht / Erhöhtes Risiko)" },
@@ -267,7 +268,7 @@ const EXAMPLES: Record<string, ToolData> = {
       hi: { label: "आईसीएमआर एशियाई वर्गीकरण", value: "23.5 kg/m² (अधिक वजन / मध्यम स्वास्थ्य जोखिम)" }
     },
     interp: {
-      en: "This example uses official ICMR guidelines for Indian adults. A healthy BMI is 18.5 to 22.9. Overweight starts at 23, and obesity starts at 25. These lower ranges help detect heart and sugar risks early.",
+      en: "A 25.5 kg/m² score shows why ICMR rules diverge from global tables: Indian obesity classification begins at 25.0 kg/m², earlier than WHO WPRO's 27.5 high-risk trigger and WHO Global's 30.0 mark. Pairing BMI with a waist check below 90 cm for men or 80 cm for women catches abdominal fat risk early.",
       es: "Aunque 23.5 kg/m² se considera 'normal' en Occidente, en las guías asiáticas de la OMS e ICMR entra en sobrepeso debido a la mayor acumulación de grasa visceral en personas de origen sudasiático.",
       fr: "Bien que 23,5 kg/m² soit normal selon les normes occidentales, l'OMS classe cette valeur en surpoids pour les populations asiatiques en raison d'une adiposité viscérale plus précoce.",
       de: "Während 23,5 kg/m² international als Normalgewicht gilt, stufen die WHO und die ICMR diesen Wert für asiatische Erwachsene als Übergewicht ein, da bei niedrigerem BMI mehr Bauchfett vorliegt.",
@@ -753,7 +754,7 @@ const EXAMPLES: Record<string, ToolData> = {
       hi: { label: "लक्षित हृदय गति (कार्वोनेन ज़ोन 2: 60–70% HRR)", value: "138 – 151 BPM" }
     },
     interp: {
-      en: "The Karvonen formula uses your resting pulse (60 bpm) to calculate personal workout zones. A range of 138 to 151 bpm keeps you in Zone 2. This moderate pace helps you burn fat and build endurance without tiring your muscles too quickly. Note that estimated peak cardiac output can vary by 10 to 12 beats per minute. Heat, stress, caffeine, and poor sleep can also change your daily pulse reading.",
+      en: "For a 30-year-old with 60 bpm resting pulse (HRmax 190, HRR 130), Karvonen sets Zone 2 at 138–151 bpm—noticeably higher than an age-only 60–70% chart (114–133 bpm) because it scales effort across usable heart rate reserve. Measure resting pulse across 3 calm mornings before caffeine, and remember stimulants, heat, or beta-blockers shift real-time heart rate.",
       es: "Al basar la intensidad en el pulso en reposo (60 lpm), Karvonen personaliza las zonas cardiovasculares respecto a fórmulas genéricas. Mantener 138 a 151 lpm sitúa el esfuerzo en la Zona 2 (base aeróbica), favoreciendo la oxidación de grasas sin generar acumulación temprana de lactato. Limitaciones: La fórmula 220-edad tiene un margen de error de ±10 a 12 lpm. El calor ambiental, la deshidratación, la cafeína y ciertos fármacos (como betabloqueantes) modifican la respuesta cardíaca.",
       fr: "En intégrant la fréquence cardiaque au repos (60 bpm), la méthode de Karvonen personnalise vos zones d'effort par rapport aux formules théoriques classiques. La plage de 138 à 151 bpm correspond à la Zone 2 (endurance fondamentale), favorisant l'oxydation des lipides sans acidose précoce. Limites : L'estimation 220-âge comporte une marge de ±10 à 12 bpm. La déshydratation, la caféine, la chaleur ou des traitements (bêtabloquants) modifient la réponse cardiaque.",
       de: "Durch die Einbeziehung des individuellen Ruhepulses (60 S/min) passt Karvonen die Trainingszonen an den individuellen Trainingszustand an. Ein Bereich von 138 bis 151 S/min entspricht der Zone 2 (aerobe Basis), die den Fettstoffwechsel optimiert, ohne Laktat anzuhäufen. Grenzen: Die Formel 220-Alter unterliegt einer biologischen Streuung von ca. ±10 bis 12 S/min. Hitze, Flüssigkeitsmangel, Koffein und Medikamente (z. B. Betablocker) beeinflussen die Herzfrequenz maßgeblich.",
@@ -1082,9 +1083,9 @@ const EXAMPLES: Record<string, ToolData> = {
   'maintenance-calorie-calculator': {
     inputs: {
       en: [
-        { label: "Body Weight & Stature", value: "75.0 kg (165.3 lbs) | 178 cm (5'10\")" },
-        { label: "Age & Biological Profile", value: "30 yrs | Male" },
-        { label: "Activity Level", value: "Moderate Exercise (3–5 days/wk, PAL = 1.55)" }
+        { label: "Female Body Weight & Height", value: "64.0 kg (141.1 lbs) | 166 cm (5'5\")" },
+        { label: "Age & Activity Profile", value: "34 yrs | Lightly Active (PAL = 1.375)" },
+        { label: "Tracking Window", value: "21-Day Scale Calibration" }
       ],
       es: [
         { label: "Peso y Estatura Corporal", value: "75.0 kg (165.3 lbs) | 178 cm (5'10\")" },
@@ -1114,11 +1115,10 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Find resting burn (BMR): 10(75) + 6.25(178) - 5(30) + 5 = 1,730 kcal/day.",
-        "Step 2: Multiply by daily activity (1.55): 1,730 × 1.55 = 2,682 kcal/day to maintain weight.",
-        "Step 3: Standard fat loss goal (-500 kcal): 2,682 - 500 = 2,182 kcal/day to lose 1 lb per week.",
-        "Step 4: Faster fat loss goal (-750 kcal): 2,682 - 750 = 1,932 kcal/day for quicker weight loss.",
-        "Step 5: Lean muscle gain (+250 kcal): 2,682 + 250 = 2,932 kcal/day to build lean muscle."
+        "Step 1: Compute resting burn (Mifflin-St Jeor): (10 × 64) + (6.25 × 166) - (5 × 34) - 161 = 1,346.5 kcal/day.",
+        "Step 2: Multiply by light activity (PAL 1.375): 1,346.5 × 1.375 = 1,851.4 → ~1,851 kcal/day equilibrium.",
+        "Step 3: Run 21-day check-in: eat ~1,850 kcal/day and compare Week 1 vs Week 3 morning averages.",
+        "Step 4: Confirm steady maintenance: if average weight stays within ±0.2 kg, true maintenance sits near ~1,850 kcal/day."
       ],
       es: [
         "Paso 1: Calcular Metabolismo Basal (Mifflin-St Jeor): 10(75) + 6.25(178) - 5(30) + 5 = 1,730 kcal/día",
@@ -1157,7 +1157,7 @@ const EXAMPLES: Record<string, ToolData> = {
       ]
     },
     result: {
-      en: { label: "Daily Energy Targets", value: "Maintenance: 2,682 kcal | Fat Loss: 2,182 kcal | Lean Bulk: 2,932 kcal" },
+      en: { label: "21-Day Equilibrium Baseline", value: "~1,851 kcal / day (Stable Weight Reference)" },
       es: { label: "Objetivos Energéticos Diarios", value: "Mantenimiento: 2,682 kcal | Pérdida: 2,182 kcal | Volumen: 2,932 kcal" },
       fr: { label: "Objectifs Énergétiques Quotidiens", value: "Maintien : 2 682 kcal | Perte : 2 182 kcal | Prise de Masse : 2 932 kcal" },
       de: { label: "Tägliche Energieziele", value: "Erhaltung: 2.682 kcal | Fettabbau: 2.182 kcal | Muskelaufbau: 2.932 kcal" },
@@ -1165,7 +1165,7 @@ const EXAMPLES: Record<string, ToolData> = {
       hi: { label: "दैनिक ऊर्जा लक्ष्य", value: "मेंटेनेंस: 2,682 कैलोरी | फैट लॉस: 2,182 कैलोरी | लीन बल्क: 2,932 कैलोरी" }
     },
     interp: {
-      en: "Eating 2,682 calories each day keeps your weight steady with moderate exercise. To lose body fat, eat 2,182 calories per day. To build muscle, eat 2,932 calories per day while lifting weights. Next, use our Macro Calculator to split your calories into protein, carbs, and healthy fats.",
+      en: "Starting near 1,851 kcal/day balances daily intake with resting burn, daily steps, and light workouts. Instead of guessing daily water swings, compare Week 1 and Week 3 morning scale averages; if weight stays flat, this confirmed baseline doubles as a reliable anchor before scheduled diet breaks or future goal adjustments.",
       es: "Consumir 2,682 kcal/día mantiene su peso corporal con actividad moderada. Para perder grasa gradualmente, consuma 2,182 kcal/día (-500 kcal). Para ganar músculo limpio, apunte a 2,932 kcal/día (+250 kcal). Siguiente paso: Convierta estas calorías en gramos de proteínas, carbohidratos y grasas con la Calculadora de Macros.",
       fr: "Un apport de 2 682 kcal/jour stabilise votre poids avec une activité modérée. Pour perdre de la masse grasse, visez 2 182 kcal/jour (-500 kcal). Pour développer votre masse musculaire, ciblez 2 932 kcal/jour (+250 kcal). Prochaine étape : Répartissez ces calories en grammes de protéines, glucides et lipides via le Calculateur de Macros.",
       de: "Eine Zufuhr von 2.682 kcal/Tag stabilisiert Ihr Gewicht bei moderater Bewegung. Für nachhaltigen Fettabbau sind 2.182 kcal/Tag (-500 kcal) ideal; für sauberen Muskelaufbau 2.932 kcal/Tag (+250 kcal). Nächster Schritt: Wandeln Sie diese Kalorien mit dem Makro-Rechner in Gramm für Eiweiß, Kohlenhydrate und Fett um.",
@@ -1360,8 +1360,8 @@ const EXAMPLES: Record<string, ToolData> = {
   '3d-bmi-calculator': {
     inputs: {
       en: [
-        { label: "Adult Height", value: "175.0 cm (1.75 m)" },
-        { label: "Adult Weight", value: "70.0 kg (154.3 lbs)" },
+        { label: "Tall Adult Height", value: "193.0 cm (1.93 m / 6'4\")" },
+        { label: "Adult Weight", value: "94.0 kg (207.2 lbs)" },
         { label: "Scaling Model", value: "Oxford 2.5 Exponent vs Standard Quetelet" }
       ],
       es: [
@@ -1392,10 +1392,10 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Standard Quetelet Formula (1832): Weight ÷ Height² = 70 ÷ (1.75)² = 70 ÷ 3.0625 = 22.86 kg/m²",
-        "Step 2: Oxford 2.5 Formula (Trefethen 2013): (1.3 × Weight) ÷ Height²·⁵ = (1.3 × 70) ÷ (1.75)²·⁵",
-        "Step 3: Power computation: 91 ÷ 4.0624 = 22.399 kg/m² (rounded to 22.4 kg/m²)",
-        "Step 4: 3D Volumetric Mesh Alignment: Quetelet artificially inflates BMI in taller individuals and understates it in shorter stature; the 2.5 exponent normalizes 3D volumetric mass distribution across the avatar's height continuum"
+        "Step 1: Standard 2D Quetelet Formula (1832): 94.0 ÷ (1.93)² = 94.0 ÷ 3.7249 = 25.24 kg/m² (Overweight by 2D score)",
+        "Step 2: Oxford 2.5 Formula (Trefethen 2013): (1.3 × 94.0) ÷ (1.93)²·⁵ = 122.2 ÷ 5.1748",
+        "Step 3: Power computation: 122.2 ÷ 5.1748 = 23.61 → 23.6 Oxford 3D BMI",
+        "Step 4: Educational height-scaling note: Above the ~169 cm crossover point, the proposed Oxford 2.5 index yields a lower figure than conventional 2D BMI (-1.6 units here) and updates the 3D avatar proportions; official WHO BMI categories (such as 18.5–24.9 and ≥ 25.0) are validated only for 2D kg/m², not Oxford 2.5."
       ],
       es: [
         "Paso 1: Fórmula Quetelet Estándar (1832): Peso ÷ Altura² = 70 ÷ 3.0625 = 22.86 kg/m²",
@@ -1429,7 +1429,7 @@ const EXAMPLES: Record<string, ToolData> = {
       ]
     },
     result: {
-      en: { label: "Oxford 3D BMI", value: "22.4 Oxford BMI (Standard Quetelet: 22.9)" },
+      en: { label: "Oxford 3D BMI vs. 2D BMI", value: "23.6 Oxford BMI (Standard Quetelet 2D: 25.2)" },
       es: { label: "IMC Oxford 3D", value: "22.4 IMC Oxford (Quetelet Estándar: 22.9)" },
       fr: { label: "IMC Oxford 3D", value: "22,4 IMC Oxford (Quetelet Standard : 22,9)" },
       de: { label: "Oxford-3D-BMI", value: "22,4 Oxford-BMI (Standard-Quetelet: 22,9)" },
@@ -1437,7 +1437,7 @@ const EXAMPLES: Record<string, ToolData> = {
       hi: { label: "ऑक्सफोर्ड 3D बीएमआई", value: "22.4 ऑक्सफोर्ड बीएमआई (मानक क्वेटलेट: 22.9)" }
     },
     interp: {
-      en: "The Oxford 2.5 equation yields a body mass index of 22.40 kg/m², compared to 22.86 kg/m² from the 1832 Quetelet equation. Both sit comfortably within the WHO healthy weight classification (18.5–24.9). In the 3D visualizer, this scaling determines anatomical mesh thickness, wireframe vertex offsets, and color-coded overall BMI category heatmaps (illustrating general BMI classification without measuring anatomical fat distribution), reflecting realistic three-dimensional volumetric proportions.",
+      en: "For a 193 cm (6 ft 4 in) adult at 94.0 kg, conventional 2D Quetelet math returns 25.2 kg/m² (just above the 25.0 WHO overweight cutoff), whereas Prof. Nick Trefethen's proposed Oxford 2.5 equation yields 23.6 by scaling mass against height^2.5. Because clinical WHO classifications apply only to conventional 2D kg/m², treat the Oxford 2.5 figure and interactive mesh/wireframe/heatmap avatar strictly as an educational height-perspective model rather than a medical reclassification.",
       es: "La ecuación Oxford 2.5 arroja un IMC de 22.40 kg/m² frente a 22.86 kg/m² de la fórmula tradicional de Quetelet. Ambos valores se ubican en la categoría normal de la OMS (18.5–24.9). En el visualizador 3D, esta escala ajusta el grosor de la malla anatómica y el mapa de calor que ilustra la categoría general de IMC (sin medir la distribución anatómica de grasa) para representar proporciones tridimensionales realistas.",
       fr: "La formule d'Oxford 2,5 donne un IMC de 22,40 kg/m² contre 22,86 kg/m² selon Quetelet. Les deux valeurs se situent dans la plage de poids sain de l'OMS (18,5–24,9). Dans le visualiseur 3D, ce facteur affine l'épaisseur du maillage et la carte thermique illustrant la catégorie globale d'IMC (sans mesurer la répartition anatomique des graisses) selon une géométrie volumique fidèle.",
       de: "Die Oxford-Formel mit 2,5-Exponent ergibt einen BMI von 22,40 kg/m² gegenüber 22,86 kg/m² nach Quetelet. Beide Werte liegen im gesunden WHO-Bereich (18,5–24,9). Im 3D-Visualisierer steuert dieser Wert die volumetrische Gittergeometrie und Heatmap-Zonen zur Veranschaulichung der allgemeinen BMI-Kategorie (ohne Messung anatomischer Fettverteilung) für realistische Körperproportionen.",
@@ -1636,9 +1636,9 @@ const EXAMPLES: Record<string, ToolData> = {
   'calorie-calculator': {
     inputs: {
       en: [
-        { label: "Baseline Maintenance (TDEE)", value: "2,500 kcal/day" },
-        { label: "Target Fat Loss Rate", value: "0.5 kg / week (1.1 lbs/wk)" },
-        { label: "Physical Activity Level", value: "Moderately Active (3–5 days/wk)" }
+        { label: "Starting Maintenance Burn", value: "2,350 kcal/day" },
+        { label: "Planned Goal Deficit", value: "-450 kcal/day (~19% below burn)" },
+        { label: "Protein Anchor", value: "~125 g/day + Resistance Training" }
       ],
       es: [
         { label: "Mantenimiento Base (TDEE)", value: "2,500 kcal/día" },
@@ -1668,10 +1668,10 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: One kg of fat stores ~7,700 kcal. Half a kg equals a 3,850 kcal weekly cut.",
-        "Step 2: Daily gap is 3,850 ÷ 7 = 550 kcal/day (common target: 500 kcal/day).",
-        "Step 3: Daily meal target: Maintenance (2,500 kcal) − 500 = 2,000 kcal/day.",
-        "Step 4: A 500 kcal gap is 20% below burn, ideal for steady fat loss."
+        "Step 1: Subtract chosen daily deficit from starting burn: 2,350 - 450 = 1,900 kcal/day meal budget.",
+        "Step 2: Weekly cumulative gap: 450 × 7 = 3,150 kcal (~0.4 kg/week early fat-loss pace).",
+        "Step 3: Protect lean tissue: keep daily protein near ~1.6 g/kg alongside 2–3 weekly resistance sessions.",
+        "Step 4: Dynamic NIH check-in: as weight drops by ~5 kg, resting burn dips slightly—re-run your goal budget rather than dropping to crash-diet extremes."
       ],
       es: [
         "Paso 1: Equivalente energético adiposo: 1 kg de grasa corporal almacena ~7,700 kcal (0.5 kg = déficit semanal de ~3,850 kcal)",
@@ -1705,7 +1705,7 @@ const EXAMPLES: Record<string, ToolData> = {
       ]
     },
     result: {
-      en: { label: "Prescribed Deficit Caloric Target", value: "2,000 kcal / day (-500 kcal Deficit for 0.5 kg/wk Loss)" },
+      en: { label: "Daily Meal Target", value: "1,900 kcal / day (-450 kcal Sustainable Cut)" },
       es: { label: "Objetivo Calórico con Déficit", value: "2,000 kcal / día (Déficit de -500 kcal para -0.5 kg/sem)" },
       fr: { label: "Cible Calorique en Déficit", value: "2 000 kcal / jour (Déficit de -500 kcal pour -0,5 kg/semaine)" },
       de: { label: "Kalorienziel mit Defizit", value: "2.000 kcal / Tag (-500 kcal Defizit für 0,5 kg/Woche Verlust)" },
@@ -1713,7 +1713,7 @@ const EXAMPLES: Record<string, ToolData> = {
       hi: { label: "घाटा कैलोरी लक्ष्य", value: "2,000 कैलोरी / दिन (0.5 किग्रा/सप्ताह कमी के लिए -500 कैलोरी घाटा)" }
     },
     interp: {
-      en: "Eating 2,000 calories a day creates a 500-calorie deficit below your 2,500 maintenance need. Over one week, this 3,500-calorie deficit burns about one pound of body fat. Health experts at the NIH and CDC recommend a moderate deficit. It protects your muscle and keeps weight off long term.",
+      en: "A 1,900 kcal daily target sits safely above baseline nutrition floors while generating roughly 3,150 kcal of weekly deficit. Because real-world energy burn slows subtly as body mass declines (Hall et al., The Lancet 2011), keeping protein generous and updating targets every 5 kg lost prevents plateaus without harsh hunger.",
       es: "Consumir 2,000 kcal/día establece un déficit diario de 500 kcal bajo tu gasto de mantenimiento de 2,500 kcal. En una semana, este déficit acumulado de 3,500 kcal moviliza entre 0.45 y 0.5 kg de grasa corporal almacenada. Las recomendaciones generales de salud sugieren que un déficit moderado y gradual ayuda a mitigar la pérdida de masa magra y facilita el mantenimiento a largo plazo frente a restricciones severas.",
       fr: "Un apport de 2 000 kcal/jour génère un déficit quotidien de 500 kcal sous votre niveau de maintien de 2 500 kcal. Sur sept jours, ce déficit cumulé de 3 500 kcal permet de déstocker environ 0,45 à 0,5 kg de tissu adipeux. Les repères généraux de santé publique indiquent qu'un déficit modéré et progressif contribue à limiter la perte de masse musculaire et favorise la pérennité des résultats par rapport aux régimes draconiens.",
       de: "Eine Zufuhr von 2.000 kcal/Tag erzeugt ein kontrolliertes Defizit von 500 kcal unter Ihrem Erhaltungsbedarf von 2.500 kcal. Über eine Woche summiert sich dies auf ein Defizit von 3.500 kcal, was einem Fettabbau von ca. 0,45 bis 0,5 kg entspricht. Allgemeine Empfehlungen legen nahe, dass ein moderates, stufenweises Defizit dazu beitragen kann, den Verlust fettfreier Masse zu begrenzen und den langfristigen Erfolg im Vergleich zu Crash-Diäten zu unterstützen.",
@@ -1841,9 +1841,9 @@ const EXAMPLES: Record<string, ToolData> = {
   'asian-bmi-calculator': {
     inputs: {
       en: [
-        { label: "Adult Weight", value: "68.0 kg (149.9 lbs)" },
-        { label: "Adult Height", value: "170.0 cm (1.70 m)" },
-        { label: "Clinical Benchmark", value: "WHO Asian Consultation (Lancet 2004)" }
+        { label: "Adult Weight", value: "66.0 kg (145.5 lbs)" },
+        { label: "Adult Height", value: "164.0 cm (1.64 m)" },
+        { label: "Regional Reference", value: "WHO Expert Consultation (Lancet 2004)" }
       ],
       es: [
         { label: "Peso Adulto", value: "68.0 kg (149.9 lbs)" },
@@ -1873,10 +1873,10 @@ const EXAMPLES: Record<string, ToolData> = {
     },
     steps: {
       en: [
-        "Step 1: Stature squared: 1.70 m × 1.70 m = 2.89 m²",
-        "Step 2: Calculate BMI: 68.0 kg ÷ 2.89 m² = 23.529 kg/m² (rounded to 23.5 kg/m²)",
-        "Step 3: Benchmark Disparity: Standard International WHO classifies 23.5 kg/m² as Normal Weight (18.5–24.9 kg/m²)",
-        "Step 4: WHO Asian Cutoff Application: For Asian populations, BMI ≥ 23.0 kg/m² represents Overweight / Public Health Action Trigger 1, and ≥ 27.5 kg/m² represents High Risk / Action Trigger 2"
+        "Step 1: Convert height and square: 1.64 m × 1.64 m = 2.6896 m²",
+        "Step 2: Divide weight by squared height: 66.0 ÷ 2.6896 = 24.539 → 24.5 kg/m²",
+        "Step 3: Compare WHO Global vs Asian cutoffs: WHO Global classifies 24.5 inside 'Normal' (18.5–24.9), yet 24.5 exceeds the 23.0 WHO Asian trigger",
+        "Step 4: Map WHO Asian action triggers: 23.0–27.4 kg/m² is Increased Risk (Action Point 1); ≥ 27.5 kg/m² marks High Risk (Action Point 2)"
       ],
       es: [
         "Paso 1: Estatura al cuadrado: 1.70 m × 1.70 m = 2.89 m²",
@@ -1910,7 +1910,7 @@ const EXAMPLES: Record<string, ToolData> = {
       ]
     },
     result: {
-      en: { label: "Asian BMI Stratification", value: "23.5 kg/m² (Asian Overweight / Elevated Health Risk)" },
+      en: { label: "WHO Asian Action Trigger", value: "24.5 kg/m² (Increased Risk: 23.0–27.4 Action Band)" },
       es: { label: "Estratificación IMC Asiático", value: "23.5 kg/m² (Sobrepeso Asiático / Riesgo Elevado)" },
       fr: { label: "Classification IMC Asiatique", value: "23,5 kg/m² (Surpoids Asiatique / Risque Élevé)" },
       de: { label: "Asiatische BMI-Einstufung", value: "23,5 kg/m² (Asiatisches Übergewicht / Erhöhtes Risiko)" },
@@ -1918,7 +1918,7 @@ const EXAMPLES: Record<string, ToolData> = {
       hi: { label: "एशियाई बीएमआई वर्गीकरण", value: "23.5 kg/m² (एशियाई अधिक वजन / बढ़ा हुआ जोखिम)" }
     },
     interp: {
-      en: "This example uses the official WHO Asian weight ranges. For adults of Asian descent, healthy weight is 18.5 to 22.9. Health risk rises at a BMI of 23 because belly fat can build up at lighter weights.",
+      en: "Scoring 24.5 kg/m² would pass a routine international adult screen (< 25.0), yet triggers preventive lifestyle advice under the 2004 WHO Asian Expert Consultation (which starts increased risk at 23.0 kg/m² and high risk at 27.5 kg/m² across East and Southeast Asian populations).",
       es: "Un IMC de 23.5 kg/m² ejemplifica la necesidad médica de utilizar puntos de corte específicos. Según la norma internacional de la OMS, 23.5 se considera peso normal. Sin embargo, estudios demuestran que las poblaciones asiáticas presentan mayor porcentaje de grasa corporal y grasa visceral con menor masa muscular para el mismo IMC. Por tanto, el riesgo de diabetes y cardiopatías se incrementa a partir de 23.0 kg/m², clasificando este resultado como sobrepeso.",
       fr: "Un IMC de 23,5 kg/m² démontre l'importance clinique des seuils ethniques adaptés. Selon la classification mondiale classique, 23,5 est un poids normal. Or, les études démontrent le phénotype asiatique 'mince-gras' : à IMC égal, les populations asiatiques accumulent plus de graisse viscérale et possèdent moins de masse musculaire. L'insulinorésistance et les maladies coronariennes surviennent dès 23,0 kg/m², classant cette personne en surpoids.",
       de: "Ein BMI von 23,5 kg/m² verdeutlicht die Relevanz populationsspezifischer Grenzwerte. Nach weltweitem Standard gilt 23,5 noch als Normalgewicht. Wissenschaftliche Daten zeigen jedoch das 'Thin-Fat'-Phänomen: Bei gleichem BMI besitzen Personen asiatischer Herkunft einen höheren Körperfettanteil und mehr viszerales Bauchfett. Daher steigen Risiken für Typ-2-Diabetes bereits ab 23,0 kg/m² signifikant an.",

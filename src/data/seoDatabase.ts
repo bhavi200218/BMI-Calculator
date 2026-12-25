@@ -70,7 +70,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "title": "BMI Calculator – Free, Accurate Body Mass Index (WHO Standards)",
       "intro": "Calculate your Body Mass Index (BMI) instantly with our free calculator. BMI compares your weight to your height using official World Health Organization (WHO) and CDC standards. Find your category and healthy weight range in seconds.",
       "formulaTitle": "Standard WHO BMI Calculator Formula",
-      "formulaDesc": "Metric: BMI = Weight (kg) / [Height (m)]² | Imperial: BMI = [Weight (lbs) / Height (inches)²] × 703",
+      "formulaDesc": "Weight (kg) ÷ Height (m)² (Imperial: [Weight (lbs) ÷ Height (in)²] × 703.07) maps total body mass against WHO global thresholds. Note that for taller or shorter extremes, the volumetric Oxford 2.5 model offers a height-adjusted comparison.",
       "formulaCode": "BMI = kg / m²",
       "tableTitle": "Official WHO Adult BMI Categories",
       "tableRows": [
@@ -450,7 +450,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "title": "3D BMI Calculator & Body Visualizer – Free Visual 3D Avatar",
       "intro": "Our free 3D BMI Calculator uses the Oxford 2.5 formula created by Prof. Nick Trefethen. This formula adjusts for height differences in tall and short adults. Compare standard 2D BMI with 3D curves to see how height shapes body size. You can also view a 3D avatar in your browser. Rotate the model 360 degrees in mesh, wireframe, or heatmap mode.",
       "formulaTitle": "Oxford 2.5-Power Height-Adjusted 3D BMI Formula",
-      "formulaDesc": "3D BMI = 1.3 × Weight (kg) / [Height (m)]²·⁵. Oxford mathematician Prof. Nick Trefethen created this formula as a better alternative to standard BMI height scaling.",
+      "formulaDesc": "3D BMI = 1.3 × Weight (kg) / [Height (m)]²·⁵. Oxford mathematician Prof. Nick Trefethen proposed this formula as an educational height-scaling perspective, whereas clinical WHO cutoffs remain validated for standard 2D kg/m².",
       "formulaCode": "3D BMI = 1.3 × kg / m²·⁵",
       "tableTitle": "Standard 2D BMI vs. Oxford 3D Height-Adjusted BMI Comparison",
       "tableRows": [
@@ -484,8 +484,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "answer": "Mesh mode shows your body shape. Wireframe shows geometric lines. Heatmap color represents your overall BMI category; it does not measure anatomical fat distribution or individual body regions."
         },
         {
-          "question": "Why is the Oxford 2.5 formula helpful for tall and short people?",
-          "answer": "Standard BMI can overestimate body fat in tall people and underestimate it in short people. The 2.5 formula corrects this scaling bias."
+          "question": "Why is the Oxford 2.5 formula discussed for taller and shorter adults?",
+          "answer": "Conventional 2D BMI divides weight by height squared, which tends to yield higher figures in taller adults and lower figures in shorter adults of similar shape. Prof. Trefethen proposed scaling height by the 2.5 power as an alternative geometric comparison, though official WHO health categories are still defined strictly for standard 2D kg/m²."
         },
         {
           "question": "Does the 3D visualizer store photos or personal data?",
@@ -1224,52 +1224,52 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "bmi-calculator-for-indians": {
     "en": {
-      "eyebrow": "ICMR & WHO South Asian Standards",
+      "eyebrow": "ICMR & Misra Consensus (India)",
       "title": "BMI Calculator for Indians – Official ICMR Cutoffs & Waist Risk Guide",
       "intro": "Check your BMI with official ICMR standards for Indian adults. Enter your weight in kg and height in cm. See if your weight is in the healthy range of 18.5 to 22.9 kg/m².",
-      "formulaTitle": "Official ICMR Indian BMI Formula (kg & cm)",
-      "formulaDesc": "BMI = Weight (kg) / [Height (m)]² | Healthy Range for Indians: 18.5 – 22.9 kg/m² | Overweight Cutoff: ≥ 23.0 kg/m²",
+      "formulaTitle": "Indian Consensus BMI Formula & Waist Thresholds (ICMR)",
+      "formulaDesc": "Formula: Weight (kg) / Height (m)². Under the Indian Consensus Group guidelines (Misra et al., JAPI 2009), healthy BMI spans 18.5–22.9 kg/m², overweight spans 23.0–24.9 kg/m², obesity starts at 25.0 kg/m², and abdominal waist limits are 90 cm for men and 80 cm for women.",
       "formulaCode": "BMI = Weight (kg) / [(Height in cm / 100)²]",
-      "tableTitle": "ICMR & WHO Adult BMI Reference Chart for Indians (kg/m²)",
+      "tableTitle": "ICMR Adult BMI & Metabolic Risk Matrix for India (kg/m²)",
       "tableRows": [
         {
           "col1": "Underweight (< 18.5 kg/m²)",
           "col2": "< 18.5 kg/m²",
-          "col3": "Low body weight. May need more nutrition."
+          "col3": "Low energy and lean tissue reserves; evaluate dietary protein and iron status."
         },
         {
-          "col1": "Optimal Normal Weight (18.5 – 22.9 kg/m²)",
+          "col1": "Healthy Indian Range (18.5 – 22.9 kg/m²)",
           "col2": "18.5 – 22.9 kg/m²",
-          "col3": "Healthy weight range for Indian adults."
+          "col3": "ICMR Consensus target range paired with waist below 90 cm (men) or 80 cm (women)."
         },
         {
-          "col1": "Overweight / Elevated Risk (23.0 – 24.9 kg/m²)",
+          "col1": "Indian Overweight Cutoff (23.0 – 24.9 kg/m²)",
           "col2": "23.0 – 24.9 kg/m²",
-          "col3": "Early risk zone for blood sugar and heart health."
+          "col3": "Early preventive intervention zone where insulin resistance rises in Indian adults."
         },
         {
-          "col1": "Obese Class I (25.0 – 29.9 kg/m²)",
+          "col1": "Indian Obese Class I (25.0 – 29.9 kg/m²)",
           "col2": "25.0 – 29.9 kg/m²",
-          "col3": "Moderate obesity under ICMR guidelines."
+          "col3": "India starts obesity classification at 25.0 kg/m², two tiers below WHO Global (30.0)."
         },
         {
-          "col1": "Obese Class II (≥ 30.0 kg/m²)",
+          "col1": "Severe Obesity India (≥ 30.0 kg/m²)",
           "col2": "≥ 30.0 kg/m²",
-          "col3": "Higher obesity zone. Talk with your doctor."
+          "col3": "Substantially elevated diabetes, hypertension, and fatty liver screening priority."
         }
       ],
       "faqs": [
         {
-          "question": "What is the healthy BMI range for Indians?",
-          "answer": "According to ICMR and WHO South Asian guidelines, the healthy BMI range for Indian men and women is 18.5 to 22.9 kg/m²."
+          "question": "Why does India classify BMI 25.0 kg/m² as Obesity instead of 27.5 or 30.0?",
+          "answer": "Under the 2009 Indian Consensus Guidelines (Misra et al. / ICMR), clinical studies across Indian cities showed type 2 diabetes, elevated triglycerides, and visceral fat accumulation frequently emerge well below international cutoffs—prompting India to set overweight at 23.0 kg/m² and obesity at 25.0 kg/m²."
         },
         {
-          "question": "Why is the overweight cutoff 23.0 for Indians instead of 25.0?",
-          "answer": "South Asian adults tend to carry more belly fat at lower weights. Because of this, health risks like diabetes can start at a BMI of 23.0 instead of 25.0 under ICMR guidelines."
+          "question": "What abdominal waist circumference should Indian men and women monitor?",
+          "answer": "Because many Indian adults carry central abdominal adiposity even within moderate body weights, the Indian Consensus recommends keeping waist circumference below 90 cm (35.4 in) for men and below 80 cm (31.5 in) for women alongside healthy BMI."
         },
         {
-          "question": "How to calculate ideal body weight for height in India?",
-          "answer": "Multiply your height in meters by itself. Then multiply by 18.5 for your low weight goal and by 22.9 for your top weight goal under Indian standards."
+          "question": "How is Indian ICMR BMI different from WHO Asia-Pacific guidelines?",
+          "answer": "While both start overweight at 23.0 kg/m², Indian ICMR rules set the obesity cutoff at 25.0 kg/m² specifically for South Asian Indians, whereas general WHO Asia-Pacific (WPRO) screening uses 27.5 kg/m² as the high-risk obesity trigger."
         }
       ]
     },
@@ -2316,47 +2316,47 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "asian-bmi-calculator": {
     "en": {
-      "eyebrow": "WHO Asia-Pacific Guidelines",
+      "eyebrow": "WHO WPRO Multi-Country Action Triggers",
       "title": "Asian BMI Calculator – WHO Asian Healthy Weight Cutoffs",
       "intro": "Free online Asian BMI Calculator designed specifically for individuals of Asian descent based on official WHO Expert Consultation reference standards. The World Health Organization established lower BMI cutoffs for Asian populations (Overweight at 23.0 kg/m², Obese at 27.5 kg/m²) because Asians experience higher body fat percentages and metabolic health risks at lower BMI values than Western populations. For individuals seeking guidelines specific to Indian adults under ICMR standards (where obesity begins at 25.0 kg/m²), visit our <a href=\"/en/bmi-calculator-for-indians/\" class=\"text-[var(--accent)] hover:underline font-bold\">BMI Calculator for Indians</a>.",
-      "formulaTitle": "WHO Asian BMI Formula (kg & cm / lbs & in)",
-      "formulaDesc": "Metric: BMI = Weight (kg) / [Height (m)]² | Asian Overweight Cutoff: BMI ≥ 23.0 kg/m² | Asian Obese Cutoff: BMI ≥ 27.5 kg/m²",
+      "formulaTitle": "WHO Expert Consultation Asian BMI Action Points (Lancet 2004)",
+      "formulaDesc": "Computed identically as Weight (kg) ÷ Height (m)², then mapped to WHO public-health action triggers for Asian communities across East, Southeast, and Diaspora cohorts (23.0 kg/m² increased-risk trigger; 27.5 kg/m² high-risk trigger).",
       "formulaCode": "Asian BMI = kg / m²",
-      "tableTitle": "WHO Asia-Pacific Adult BMI Scale & Classification Matrix",
+      "tableTitle": "WHO Expert Consultation Public-Health Action Triggers (Asian Cohorts)",
       "tableRows": [
         {
           "col1": "Underweight",
           "col2": "< 18.5 kg/m²",
-          "col3": "Underweight guidance threshold (< 18.5 kg/m²)"
+          "col3": "Low body mass window; screen for nutritional adequacy and bone density."
         },
         {
-          "col1": "Normal Healthy Weight (Asian)",
+          "col1": "Acceptable / Low Risk",
           "col2": "18.5 – 22.9 kg/m²",
-          "col3": "Healthy weight window for Asian men & women"
+          "col3": "WHO baseline low-risk band across East and Southeast Asian populations."
         },
         {
-          "col1": "Overweight / Increased Risk",
+          "col1": "Increased Risk (Action Point 1)",
           "col2": "23.0 – 27.4 kg/m²",
-          "col3": "Action threshold for Asian population screening"
+          "col3": "WHO Asian public-health action trigger where cardiometabolic risk begins rising."
         },
         {
-          "col1": "Obese (High Risk)",
+          "col1": "High Risk (Action Point 2)",
           "col2": "≥ 27.5 kg/m²",
-          "col3": "High risk obesity classification for Asian adults"
+          "col3": "High cardiometabolic risk band (27.5, 32.5, and 37.5 WHO step triggers)."
         }
       ],
       "faqs": [
         {
-          "question": "Why is there a separate Asian BMI calculator?",
-          "answer": "The World Health Organization (WHO) created Asian-specific BMI reference thresholds because research showed Asian individuals accumulate more body fat and face higher risks of type 2 diabetes and heart disease at lower BMI levels than Caucasians."
+          "question": "How do Chinese WGOC thresholds compare with WHO 23.0 and 27.5 action points?",
+          "answer": "Because cardiometabolic risk slopes vary across Asian cohorts, the 2004 WHO Expert Consultation highlighted 23.0 and 27.5 kg/m² as stepped public-health action points, whereas pooled Chinese cohort analysis by the Working Group on Obesity in China (Zhou, 2002) set overweight at 24.0 kg/m² and obesity at 28.0 kg/m²."
         },
         {
-          "question": "What is a normal BMI for Asian adults?",
-          "answer": "For Asian adults, a normal healthy BMI ranges from 18.5 to 22.9 kg/m²."
+          "question": "What does 'public-health action point' mean in the 2004 WHO Lancet report?",
+          "answer": "Rather than discarding global categories, the 2004 WHO Expert Consultation kept 18.5–24.9 as the international frame while identifying 23.0 and 27.5 kg/m² as stepped triggers where Asian adults already experience elevated diabetes and hypertension incidence."
         },
         {
-          "question": "What BMI is considered overweight for Asian populations?",
-          "answer": "Under WHO Asia-Pacific criteria, a BMI of 23.0 kg/m² or higher is considered overweight."
+          "question": "Should Asian adults also track waist-to-height ratio?",
+          "answer": "Yes. Research by Ashwell & Gibson (2016) found that pairing height with waist circumference using a waist-to-height ratio boundary below 0.50 offers a simple early cardiometabolic risk screen across body frames."
         }
       ]
     },
@@ -3228,60 +3228,56 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "maintenance-calorie-calculator": {
     "en": {
-      "eyebrow": "Daily Energy Balance",
+      "eyebrow": "Weight Equilibrium & Calibration",
       "title": "Maintenance Calorie Calculator – Daily Caloric Needs",
       "intro": "Find how many calories you need to keep your current weight. Our free tool combines your resting burn with your daily activity. Enter your age, sex, height, weight, and exercise to see your target in seconds.",
-      "formulaTitle": "Maintenance Calorie Math & Energy Balance",
-      "formulaDesc": "Maintenance calories match the energy you burn each day. Eating at maintenance keeps your weight flat. It balances food intake with daily activity.",
-      "formulaCode": "Maintenance Calories = BMR × Activity Factor",
-      "tableTitle": "Calorie Maintenance and Goal Planning Table",
+      "formulaTitle": "Energy Equilibrium Equation & 21-Day Calibration",
+      "formulaDesc": "Weight stability occurs when average food intake equals daily burn (Maintenance = BMR × PAL). Use the calculated figure as a 2-to-3 week baseline before trimming calories for cuts or adding food for lean mass.",
+      "formulaCode": "Maintenance = BMR × PAL (Zero Net Trend)",
+      "tableTitle": "Post-Diet Maintenance & Body-Weight Calibration Guide",
       "tableRows": [
         {
-          "col1": "Maintenance Level",
-          "col2": "100% of TDEE (Zero net change)",
-          "col3": "Keeps your weight steady and energy in balance."
+          "col1": "True Weight Maintenance",
+          "col2": "100% Equilibrium (0 Net Trend)",
+          "col3": "Holds current body mass flat across 3-week morning averages."
         },
         {
-          "col1": "Mild Deficit (-250 kcal/day)",
-          "col2": "TDEE minus 250 kcal/day",
-          "col3": "Slow fat loss of about half a pound per week."
+          "col1": "Planned Diet Break",
+          "col2": "7–14 Days at Equilibrium",
+          "col3": "Returns intake to estimated maintenance to ease diet fatigue; fat-loss and RMR findings vary across trials (Byrne 2018; Peos 2021)."
         },
         {
-          "col1": "Standard Deficit (-500 kcal/day)",
-          "col2": "TDEE minus 500 kcal/day",
-          "col3": "Standard goal for losing about one pound per week."
+          "col1": "Scale Trending Up (+0.3 kg/wk)",
+          "col2": "Adjust -150 to -200 kcal/day",
+          "col3": "Trim slightly when 2-week average weight climbs beyond water shifts."
         },
         {
-          "col1": "Moderate Deficit (-750 kcal/day)",
-          "col2": "TDEE minus 750 kcal/day",
-          "col3": "Quicker fat loss for people with higher calorie needs."
+          "col1": "Scale Trending Down (-0.3 kg/wk)",
+          "col2": "Adjust +150 to +200 kcal/day",
+          "col3": "Add food gently if activity is higher than your chosen PAL tier."
         },
         {
-          "col1": "Lean Surplus (+250 kcal/day)",
-          "col2": "TDEE plus 250 kcal/day",
-          "col3": "Builds lean muscle while keeping fat gain low."
+          "col1": "Lean Muscle Surplus (+250 kcal)",
+          "col2": "Maintenance + 200 to 300 kcal",
+          "col3": "Modest caloric surplus above equilibrium to support resistance training and lean mass gain."
         }
       ],
       "faqs": [
         {
-          "question": "What are maintenance calories and how do they work?",
-          "answer": "Maintenance calories are the total calories you burn each day. When calories in match calories out, your body weight stays the same."
+          "question": "How do I test whether my calculated maintenance calories are accurate?",
+          "answer": "Eat within roughly 50–100 kcal of your estimate for 14 to 21 days while weighing yourself 3–7 mornings weekly. If your Week 2 and Week 3 averages match closely, you have confirmed real-world maintenance."
         },
         {
-          "question": "How do I find my maintenance calories?",
-          "answer": "Enter your age, gender, height, weight, and weekly activity. The calculator finds your resting burn with the Mifflin-St Jeor formula, then multiplies it by your activity."
+          "question": "What does research show about planned diet breaks vs. reverse dieting?",
+          "answer": "A planned diet break returns intake directly to estimated maintenance for 1–2 weeks to help manage hunger and diet fatigue; while the MATADOR trial (Byrne et al., 2018) reported greater weight loss and attenuated REE decline in men with obesity, the ICECAP trial in resistance-trained adults (Peos et al., 2021) found similar fat-loss and metabolic-rate outcomes alongside lower subjective hunger. By contrast, reverse dieting—gradually increasing calories week-by-week from a deficit back up toward maintenance—has limited controlled clinical trial evidence and functions mainly as a cautious post-diet behavioral transition."
         },
         {
-          "question": "Why do real energy needs differ from formula calculations?",
-          "answer": "Formulas provide helpful estimates. Daily burn can vary by 10% to 15% due to genetics, muscle mass, sleep, and non-exercise movement."
+          "question": "Why did I gain 0.6 kg in two days when switching back to maintenance?",
+          "answer": "Moving from a deficit back to maintenance refills muscle glycogen and water stores rather than adding body fat. Allow 7–10 days for fluid levels to settle before judging trend weight."
         },
         {
-          "question": "How can I test my true maintenance calories?",
-          "answer": "Eat your estimated calories for two to three weeks. Track your weight each morning. If your average weight stays flat, you have found your true maintenance."
-        },
-        {
-          "question": "How do I adjust calories for weight loss or muscle gain?",
-          "answer": "To lose fat, eat 300 to 500 calories below maintenance each day. To build muscle, eat 200 to 300 calories above maintenance while lifting weights."
+          "question": "How are maintenance calories different from BMR?",
+          "answer": "BMR covers bed-rest organ survival only, whereas maintenance includes daily steps, work movement, food digestion, and planned workouts so weight stays unchanged."
         }
       ]
     },
@@ -4465,55 +4461,51 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "calorie-calculator": {
     "en": {
-      "eyebrow": "Daily Calorie Guide",
+      "eyebrow": "Goal Calorie Budget & Deficit Planner",
       "title": "Calorie Calculator – Daily Calorie Needs & Deficit Tool",
       "intro": "Use our free Calorie Calculator to plan daily meals and weight goals. It estimates how many calories you burn each day based on your body and workouts. See how small food changes shape your weight over time.",
-      "formulaTitle": "Calorie Deficit Math & Daily Goals",
-      "formulaDesc": "Daily Goal = Maintenance Calories - Planned Deficit. Eating 500 fewer calories each day adds up to 3,500 calories per week. That equals about one pound of body fat.",
-      "formulaCode": "Target Calories = Maintenance - Daily Deficit",
-      "tableTitle": "Daily Calorie Gaps & Weekly Weight Change",
+      "formulaTitle": "Goal-Adjusted Intake & NIH Dynamic Weight Principle",
+      "formulaDesc": "Daily Intake = Baseline Burn − Goal Deficit (or + Surplus). Rather than losing linearly forever via old 3,500 kcal math, real expenditure declines modestly as weight drops—requiring periodic goal refreshes every 5 kg lost.",
+      "formulaCode": "Goal Intake = Burn - Deficit (or + Surplus)",
+      "tableTitle": "Goal Calorie Budgets by Weekly Weight Objective",
       "tableRows": [
         {
-          "col1": "Mild Cut (-250 kcal/day)",
-          "col2": "1,750 kcal weekly gap",
-          "col3": "Steady fat loss of about half a pound each week."
+          "col1": "Gentle Fat Loss (~0.25 kg/wk)",
+          "col2": "-250 to -300 kcal/day",
+          "col3": "Minimal hunger and high gym recovery; well suited for leaner adults."
         },
         {
-          "col1": "Standard Cut (-500 kcal/day)",
-          "col2": "3,500 kcal weekly gap",
-          "col3": "Common goal to lose about one pound each week."
+          "col1": "Steady Fat Loss (~0.4–0.5 kg/wk)",
+          "col2": "-450 to -550 kcal/day",
+          "col3": "Balances noticeable weekly progress with muscle preservation (~1.6 g/kg protein)."
         },
         {
-          "col1": "Larger Cut (-750 kcal/day)",
-          "col2": "5,250 kcal weekly gap",
-          "col3": "Faster loss best suited for people with high burn rates."
+          "col1": "Higher-Deficit Cut (~0.7 kg/wk)",
+          "col2": "-700 to -750 kcal/day",
+          "col3": "Appropriate only when starting baseline burn is well above 2,400 kcal/day."
         },
         {
-          "col1": "Maintenance (0 kcal/day)",
-          "col2": "0 kcal weekly gap",
-          "col3": "Matches calories in and out to hold your weight steady."
+          "col1": "Lean Muscle Surplus",
+          "col2": "+200 to +300 kcal/day",
+          "col3": "Pairs progressive lifting with minimal excess body-fat storage."
         }
       ],
       "faqs": [
         {
-          "question": "What is a calorie deficit and how does it work?",
-          "answer": "A calorie deficit means eating fewer calories than your body burns. When this happens, your body burns stored fat for energy."
+          "question": "Why does weight loss taper after 6–10 weeks at the same calorie budget?",
+          "answer": "Research by Kevin Hall at the NIH shows lighter bodies burn slightly fewer calories at rest and during daily walking, while dieting subtly trims spontaneous fidgeting. Recalculating after every 5 kg lost restores your intended deficit."
         },
         {
-          "question": "How many calories equal one pound of fat?",
-          "answer": "One pound of body fat equals about 3,500 calories. A daily deficit of 500 calories equals about one pound of fat loss each week."
+          "question": "Why are 1,200 and 1,500 kcal/day not universal calorie minimums for everyone?",
+          "answer": "Although weight-management guides frequently advise against unsupervised dieting below roughly 1,200 kcal/day for women or 1,500 kcal/day for men due to micronutrient and protein adequacy risks, an individual's safe lower bound scales with body size, lean muscle mass, and daily activity. Larger or very active adults often require higher baseline energy, whereas very-low-calorie clinical diets are conducted strictly under medical supervision."
         },
         {
-          "question": "What is a safe calorie deficit for weight loss?",
-          "answer": "A deficit of 300 to 500 calories per day is safe and sustainable. It helps you lose fat without feeling tired or hungry."
+          "question": "Should I create a 500 kcal deficit solely by cutting food or mixing walking?",
+          "answer": "Splitting the gap—for example eating 300 kcal less while adding 4,000 extra daily walking steps (~150–200 kcal)—protects meal volume, protein intake, and training recovery."
         },
         {
-          "question": "How much protein should I eat when losing weight?",
-          "answer": "Eat plenty of protein to protect your muscle mass. Aim for a palm-sized portion of protein with each meal."
-        },
-        {
-          "question": "Why does weight loss slow down over time?",
-          "answer": "As you lose weight, your body burns slightly fewer calories. Check your calorie needs every month to adjust your targets."
+          "question": "How much protein helps support muscle mass during resistance training?",
+          "answer": "A meta-regression of 49 resistance-training trials (Morton et al., 2018) found fat-free mass gains plateaued around an average total intake of ~1.6 g/kg/day, with a 95% confidence upper limit near 2.2 g/kg/day alongside progressive resistance training."
         }
       ]
     },
@@ -6573,48 +6565,52 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
   },
   "karvonen-heart-rate-calculator": {
     "en": {
-      "eyebrow": "Heart Rate Zones",
+      "eyebrow": "Resting-Pulse Reserve Protocol",
       "title": "Karvonen Calculator – Heart Rate Reserve & Cardio Zones",
       "intro": "Find your target heart rate zones with the Karvonen rule. It blends your age with your resting pulse. You get clear bpm goals for fat burn, steady cardio, and speed work.",
-      "formulaTitle": "Heart Rate Reserve Math",
-      "formulaDesc": "Target Pulse = [(Peak Pulse - Resting Pulse) × % Effort] + Resting Pulse. Peak pulse starts at 220 minus your age. The gap between rest and peak is your Heart Rate Reserve.",
-      "formulaCode": "THR = (HRR × Intensity%) + Resting HR",
-      "tableTitle": "Karvonen 5-Zone Heart Rate Chart",
+      "formulaTitle": "Karvonen Heart Rate Reserve (HRR) Formula",
+      "formulaDesc": "Target Pulse = Resting HR + [(HRmax − Resting HR) × Effort %], using HRmax = 220 − Age. Weighting intensity across your personal Heart Rate Reserve prevents under-training in aerobically conditioned adults with lower resting heart rates.",
+      "formulaCode": "THR = RHR + [(HRmax - RHR) × %]",
+      "tableTitle": "Karvonen HRR Percentage Brackets (% Heart Rate Reserve)",
       "tableRows": [
         {
-          "col1": "Zone 1: Warm-Up",
-          "col2": "50% – 60% HRR",
-          "col3": "Easy warm-up, cool-down, and light recovery walks."
+          "col1": "Zone 1: Recovery Base",
+          "col2": "50% – 60% HRR + RHR",
+          "col3": "Gentle warm-up, cooldown spins, and post-session active flush."
         },
         {
-          "col1": "Zone 2: Fat Burn & Base",
-          "col2": "60% – 70% HRR",
-          "col3": "Best zone for steady fat burn and building stamina."
+          "col1": "Zone 2: Endurance Reserve",
+          "col2": "60% – 70% HRR + RHR",
+          "col3": "Sustainable aerobic pace customized upward as resting fitness improves."
         },
         {
-          "col1": "Zone 3: Aerobic Tempo",
-          "col2": "70% – 80% HRR",
-          "col3": "Boosts heart and lung strength during brisk cardio."
+          "col1": "Zone 3: Tempo Reserve",
+          "col2": "70% – 80% HRR + RHR",
+          "col3": "Brisk rhythmic endurance training above pure conversational effort."
         },
         {
-          "col1": "Zone 4: Hard Push",
-          "col2": "80% – 90% HRR",
-          "col3": "Builds speed and hard-effort power."
+          "col1": "Zone 4: Threshold Reserve",
+          "col2": "80% – 90% HRR + RHR",
+          "col3": "Sustained lactate-clearance pace for tempo repeats and race efforts."
         },
         {
-          "col1": "Zone 5: Peak Sprint",
-          "col2": "90% – 100% HRR",
-          "col3": "Short all-out bursts and interval sprints."
+          "col1": "Zone 5: Peak VO2 Reserve",
+          "col2": "90% – 100% HRR + RHR",
+          "col3": "Short maximal aerobic intervals approaching peak oxygen uptake."
         }
       ],
       "faqs": [
         {
-          "question": "How does the Karvonen rule set workout zones?",
-          "answer": "It subtracts your resting pulse from your peak pulse to get Heart Rate Reserve (HRR). Then it sets each workout zone based on your own fitness level."
+          "question": "How do I measure my true Resting Heart Rate (RHR) before using Karvonen?",
+          "answer": "Check your pulse for 60 seconds (or via a clean chest-strap/watch morning reading) immediately upon waking while lying calmly in bed across three mornings—before coffee, standing up, or checking emails—and use the 3-day average."
         },
         {
-          "question": "Why is this better than simple age-only charts?",
-          "answer": "Age-only charts miss how fit your heart really is. Adding your resting pulse rewards good fitness with tailored, safer target beats per minute."
+          "question": "Why are Karvonen Zone 2 numbers higher than simple %HRmax charts?",
+          "answer": "Simple %HRmax charts multiply from zero bpm instead of starting above your resting floor. Because Karvonen adds your resting pulse back onto a fraction of Heart Rate Reserve, an adult with a 60 bpm resting pulse sees Zone 2 sit roughly 20–25 bpm higher and closer to true metabolic effort."
+        },
+        {
+          "question": "Should someone taking beta-blockers use the Karvonen formula?",
+          "answer": "No. Beta-blocker medications pharmacologically cap maximum heart rate below age-based estimates, making Karvonen and %HRmax formulas invalid. Use the Talk Test or Rate of Perceived Exertion (RPE) alongside clinician exercise guidance."
         }
       ]
     },

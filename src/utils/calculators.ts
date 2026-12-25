@@ -976,10 +976,15 @@ export const calculators: CalculatorConfig[] = [
       { id: 'hip', label: L.hip, type: 'number' }
     ],
     calculate: (inputs, system) => {
-      let h = parseFloat(inputs.height) || 170;
-      let w = parseFloat(inputs.waist) || 80;
-      let n = parseFloat(inputs.neck) || 38;
-      let hip = parseFloat(inputs.hip) || 90;
+      let h = parseFloat(inputs.height);
+      let w = parseFloat(inputs.waist);
+      let n = parseFloat(inputs.neck);
+      let hip = parseFloat(inputs.hip);
+
+      if (isNaN(h)) h = 170;
+      if (isNaN(w)) w = 80;
+      if (isNaN(n)) n = 38;
+      if (isNaN(hip)) hip = 90;
 
       if (system === 'imperial') {
         h = h * 2.54;
@@ -988,17 +993,39 @@ export const calculators: CalculatorConfig[] = [
         hip = hip * 2.54;
       }
 
+      const isMaleInput = inputs.gender === 'male';
+      const circumDiff = isMaleInput ? (w - n) : (w + hip - n);
+      if (h <= 0 || w <= 0 || n <= 0 || (!isMaleInput && hip <= 0) || circumDiff <= 0) {
+        const invalidLabel = {
+          en: 'Invalid measurement (waist must exceed neck)',
+          es: 'Medición inválida (la cintura debe superar al cuello)',
+          fr: 'Mesure invalide (la taille doit dépasser le cou)',
+          de: 'Ungültige Messung (Taille muss größer als Hals sein)',
+          ko: '잘못된 측정값 (허리둘레는 목둘레보다 커야 함)',
+          hi: 'अमान्य माप (कमर गर्दन से अधिक होनी चाहिए)'
+        };
+        const naStatus = {
+          en: 'Unable to classify',
+          es: 'No clasificable',
+          fr: 'Non classifiable',
+          de: 'Nicht klassifizierbar',
+          ko: '분류 불가',
+          hi: 'वर्गीकृत नहीं'
+        };
+        return {
+          primary: { value: invalidLabel, label: { en: 'Body Fat Percentage', es: 'Porcentaje de Grasa', fr: 'Taux de Matière Grasse', de: 'Körperfettanteil', ko: '체지방률', hi: 'बॉडी फैट प्रतिशत' }, unit: '' },
+          secondary: [
+            { label: { en: 'ACE Category', es: 'Categoría ACE', fr: 'Catégorie ACE', de: 'ACE-Kategorie', ko: 'ACE 분류 등급', hi: 'ACE श्रेणी' }, value: naStatus, unit: '' },
+            { label: { en: 'US Navy Formula', es: 'Fórmula US Navy', fr: 'Formule US Navy', de: 'US Navy Formel', ko: '미 해군 공식 적용', hi: 'यूएस नेवी फॉर्मूला' }, value: { en: 'Anthropometric Tape Method', es: 'Método de Cinta Antropométrica', fr: 'Méthode Ruban Anthropométrique', de: 'Anthropometrische Maßbandmethode', ko: '인체측정 줄자 측정법', hi: 'मानवमिति टेप विधि' }, unit: '' }
+          ]
+        };
+      }
+
       let fat = 0;
-      if (inputs.gender === 'male') {
-        const diff = w - n;
-        if (diff > 0) {
-          fat = 495 / (1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(h)) - 450;
-        }
+      if (isMaleInput) {
+        fat = 495 / (1.0324 - 0.19077 * Math.log10(circumDiff) + 0.15456 * Math.log10(h)) - 450;
       } else {
-        const diff = w + hip - n;
-        if (diff > 0) {
-          fat = 495 / (1.29579 - 0.35004 * Math.log10(diff) + 0.22100 * Math.log10(h)) - 450;
-        }
+        fat = 495 / (1.29579 - 0.35004 * Math.log10(circumDiff) + 0.22100 * Math.log10(h)) - 450;
       }
       fat = Math.max(2, Math.min(fat, 60));
 
@@ -1108,7 +1135,8 @@ export const calculators: CalculatorConfig[] = [
         primary: { value: fat.toFixed(1), label: { en: 'Body Fat Percentage', es: 'Porcentaje de Grasa', fr: 'Taux de Matière Grasse', de: 'Körperfettanteil', ko: '체지방률', hi: 'बॉडी फैट प्रतिशत' }, unit: '%' },
         secondary: [
           { label: { en: 'ACE Category', es: 'Categoría ACE', fr: 'Catégorie ACE', de: 'ACE-Kategorie', ko: 'ACE 분류 등급', hi: 'ACE श्रेणी' }, value: category, unit: '' },
-          { label: { en: 'US Navy Formula', es: 'Fórmula US Navy', fr: 'Formule US Navy', de: 'US Navy Formel', ko: '미 해군 공식 적용', hi: 'यूएस नेवी फॉर्मूला' }, value: tapeMethod, unit: '' }
+          { label: { en: 'US Navy Formula', es: 'Fórmula US Navy', fr: 'Formule US Navy', de: 'US Navy Formel', ko: '미 해군 공식 적용', hi: 'यूएस नेवी फॉर्मूला' }, value: tapeMethod, unit: '' },
+          { label: { en: 'Lean Mass Ratio', es: 'Masa Magra', fr: 'Masse Maigre', de: 'Fettfreie Masse', ko: '제지방체중 비율', hi: 'लीन मास अनुपात' }, value: (100 - fat).toFixed(1), unit: '%' }
         ]
       };
     }

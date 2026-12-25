@@ -16,15 +16,19 @@ export interface ToolInfographicConfig {
 }
 
 export function getToolInfographic(slug: string, lang: Locale, toolTitle: string): ToolInfographicConfig {
-  const isHeartRate = ['heart-rate-zone-calculator', 'karvonen-heart-rate-calculator'].includes(slug);
+  const isHeartRateZones = slug === 'heart-rate-zone-calculator';
+  const isKarvonen = slug === 'karvonen-heart-rate-calculator';
   const isStrength = slug === '1rm-calculator';
   const isPregnancy = slug === 'pregnancy-weight-gain-calculator';
   const isIndianBmi = ['bmi-calculator-for-indians', 'bmi-calculator-india'].includes(slug);
   const isAsianBmi = slug === 'asian-bmi-calculator';
+  const isThreeDBmi = slug === '3d-bmi-calculator';
   const isBodyFat = ['body-fat-calculator', 'lean-body-mass-calculator'].includes(slug);
   const isWHR = slug === 'waist-to-hip-ratio-calculator';
   const isBmr = slug === 'bmr-calculator';
-  const isMetabolic = ['tdee-calculator', 'maintenance-calorie-calculator', 'calorie-calculator'].includes(slug);
+  const isTdee = slug === 'tdee-calculator';
+  const isMaintenance = slug === 'maintenance-calorie-calculator';
+  const isCalorieGoal = slug === 'calorie-calculator';
   const isMacro = slug === 'macro-calculator';
   const isProtein = slug === 'protein-intake-calculator';
   const isWater = slug === 'water-intake-calculator';
@@ -32,10 +36,10 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
   const isBsa = slug === 'body-surface-area-calculator';
   const isIdealWeight = slug === 'ideal-weight-calculator';
 
-  // 1. HEART RATE ZONES (AHA & ACSM 5-Zone Continuum)
-  if (isHeartRate) {
+  // 1A. STANDARD %HRmax ZONES (Fox & Haskell / AHA)
+  if (isHeartRateZones) {
     const badges: Record<Locale, string> = {
-      en: 'Cardiovascular Training Spectrum',
+      en: 'Maximum Heart Rate (%HRmax) Zones',
       es: 'Espectro de Entrenamiento Cardiovascular',
       fr: 'Spectre d\'Entraînement Cardiovasculaire',
       de: 'Kardiovaskuläres Trainingsspektrum',
@@ -43,7 +47,7 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
       hi: 'हृदय गति प्रशिक्षण स्पेक्ट्रम'
     };
     const titleSuffixes: Record<Locale, string> = {
-      en: '5-Zone Heart Rate Training Continuum',
+      en: 'Age-Based 5-Zone %HRmax Scale',
       es: 'Continuo de Frecuencia Cardíaca de 5 Zonas',
       fr: 'Continuum d\'Entraînement Cardiaque en 5 Zones',
       de: '5-Zonen-Herzfrequenz-Trainingskontinuum',
@@ -51,7 +55,7 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
       hi: '5-ज़ोन हृदय गति प्रशिक्षण सातत्य'
     };
     const descs: Record<Locale, string> = {
-      en: 'Training zones based on maximum heart rate standards.',
+      en: 'Age-predicted %HRmax training zones without requiring a morning resting pulse.',
       es: 'Zonas de intensidad de entrenamiento cardiovascular basadas en la frecuencia cardíaca máxima y de reserva.',
       fr: 'Zones d\'intensité d\'entraînement cardiovasculaire basées sur la fréquence cardiaque maximale et de réserve.',
       de: 'Kardiovaskuläre Trainingszonen basierend auf maximaler Herzfrequenz und Herzfrequenzreserve nach Karvonen.',
@@ -59,7 +63,7 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
       hi: 'अधिकतम हृदय गति और कार्वोनेन हार्ट रेट रिज़र्व पर आधारित 5-ज़ोन कार्डियोवास्कुलर प्रशिक्षण तीव्रता।'
     };
     const captions: Record<Locale, string> = {
-      en: `Figure 1.1: 5-Zone cardiovascular training intensity continuum for ${toolTitle}. Source: American Heart Association (AHA) & ACSM Guidelines. Published for educational reference.`,
+      en: `Figure 1.1: Standard 5-zone %HRmax scale (220 − Age) for ${toolTitle}. Source: American Heart Association (AHA) Target Heart Rates.`,
       es: `Figura 1.1: Continuo de entrenamiento cardiovascular en 5 zonas para ${toolTitle}. Fuente: American Heart Association (AHA) y ACSM.`,
       fr: `Figure 1.1 : Continuum d'entraînement cardiovasculaire en 5 zones pour ${toolTitle}. Source : American Heart Association (AHA) & ACSM.`,
       de: `Abbildung 1.1: 5-Zonen-Herzfrequenz-Trainingskontinuum für ${toolTitle}. Quelle: American Heart Association (AHA) & ACSM.`,
@@ -68,7 +72,7 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
     };
 
     const zoneLabels: Record<Locale, [string, string, string, string, string]> = {
-      en: ['Zone 1: Recovery', 'Zone 2: Fat Burn', 'Zone 3: Tempo', 'Zone 4: Threshold', 'Zone 5: VO2 Max'],
+      en: ['Z1: Warm-Up', 'Z2: Endurance Base', 'Z3: Tempo Aerobic', 'Z4: Threshold', 'Z5: Peak Effort'],
       es: ['Zona 1: Recuperación', 'Zona 2: Quema Grasa', 'Zona 3: Tempo', 'Zona 4: Umbral', 'Zona 5: VO2 Máx'],
       fr: ['Zone 1 : Récupération', 'Zone 2 : Base Aérobie', 'Zone 3 : Tempo', 'Zone 4 : Seuil', 'Zone 5 : VO2 Max'],
       de: ['Zone 1: Erholung', 'Zone 2: Fettverbrennung', 'Zone 3: Tempo', 'Zone 4: Schwellenbereich', 'Zone 5: VO2 Max'],
@@ -80,15 +84,75 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
     return {
       badge: badges[lang] || badges.en,
       titleSuffix: titleSuffixes[lang] || titleSuffixes.en,
-      source: 'American Heart Association (AHA) & ACSM',
+      source: 'American Heart Association (AHA) %HRmax Guidelines',
       desc: descs[lang] || descs.en,
       caption: captions[lang] || captions.en,
       segments: [
-        { label: zl[0], range: '50% – 60%', color: '#38bdf8' },
-        { label: zl[1], range: '60% – 70%', color: '#34d399' },
-        { label: zl[2], range: '70% – 80%', color: '#fbbf24' },
-        { label: zl[3], range: '80% – 90%', color: '#fb923c' },
-        { label: zl[4], range: '90% – 100%', color: '#f87171' }
+        { label: zl[0], range: '50–60% HRmax', color: '#38bdf8' },
+        { label: zl[1], range: '60–70% HRmax', color: '#34d399' },
+        { label: zl[2], range: '70–80% HRmax', color: '#fbbf24' },
+        { label: zl[3], range: '80–90% HRmax', color: '#fb923c' },
+        { label: zl[4], range: '90–100% HRmax', color: '#f87171' }
+      ]
+    };
+  }
+
+  // 1B. KARVONEN HEART RATE RESERVE (%HRR + Resting Heart Rate)
+  if (isKarvonen) {
+    const badges: Record<Locale, string> = {
+      en: 'Heart Rate Reserve (HRR) Zones',
+      es: 'Zonas de Reserva Cardíaca (Karvonen)',
+      fr: 'Zones de Réserve Cardiaque (Karvonen)',
+      de: 'Herzfrequenzreserve-Zonen (Karvonen)',
+      ko: '카르보넨 예비 심박수(HRR) 구간',
+      hi: 'हार्ट रेट रिज़र्व (कार्वोनेन) ज़ोन'
+    };
+    const titleSuffixes: Record<Locale, string> = {
+      en: 'Resting-Pulse Adjusted HRR Brackets',
+      es: 'Zonas Karvonen Ajustadas por Pulso en Reposo',
+      fr: 'Zones Karvonen Ajustées selon le Pouls au Repos',
+      de: 'Ruhepuls-adjustierte Karvonen-Zonen',
+      ko: '안정 시 심박수 보정 HRR 트레이닝 구간',
+      hi: 'विश्राम पल्स समायोजित कार्वोनेन ज़ोन'
+    };
+    const descs: Record<Locale, string> = {
+      en: 'Personalized target heart rate brackets computed from Heart Rate Reserve (HRmax − Resting HR) plus Resting HR.',
+      es: 'Zonas personalizadas calculadas a partir de la Reserva de Frecuencia Cardíaca (FCmax − FCReposo).',
+      fr: 'Zones personnalisées calculées via la Réserve de Fréquence Cardiaque (FCmax − FCRepos).',
+      de: 'Personalisierte Trainingszonen aus der Herzfrequenzreserve (HFmax − Ruhepuls).',
+      ko: '최대 심박수에서 안정 시 심박수를 뺀 여유 심박수(HRR) 기반 맞춤형 심박수 구간입니다.',
+      hi: 'हार्ट रेट रिज़र्व (HRmax − RHR) द्वारा व्यक्तिगत रूप से गणना किए गए कार्वोनेन प्रशिक्षण ज़ोन।'
+    };
+    const captions: Record<Locale, string> = {
+      en: `Figure 1.1: Personalized Heart Rate Reserve (HRR) continuum factoring in Resting Heart Rate for ${toolTitle}. Source: Karvonen MJ et al. (1957) & ACSM Exercise Guidelines.`,
+      es: `Figura 1.1: Continuo de Reserva Cardíaca (HRR) para ${toolTitle}. Fuente: Karvonen MJ et al. (1957) y ACSM.`,
+      fr: `Figure 1.1 : Continuum de Réserve Cardiaque (HRR) pour ${toolTitle}. Source : Karvonen MJ et al. (1957) & ACSM.`,
+      de: `Abbildung 1.1: Karvonen-Herzfrequenzreserve-Kontinuum für ${toolTitle}. Quelle: Karvonen MJ et al. (1957) & ACSM.`,
+      ko: `그림 1.1: ${toolTitle}에 대한 여유 심박수(HRR) 트레이닝 스펙트럼. 출처: Karvonen MJ et al. (1957) 및 ACSM.`,
+      hi: `चित्र 1.1: ${toolTitle} के लिए कार्वोनेन हार्ट रेट रिज़र्व सातत्य। स्रोत: कार्वोनेन (1957) एवं ACSM।`
+    };
+    const kLabels: Record<Locale, [string, string, string, string, string]> = {
+      en: ['Recovery (%HRR)', 'FatMax (%HRR)', 'Tempo (%HRR)', 'Threshold (%HRR)', 'VO2 Peak (%HRR)'],
+      es: ['Z1 (%HRR)', 'Z2 Base (%HRR)', 'Z3 Tempo (%HRR)', 'Z4 Umbral (%HRR)', 'Z5 Pico (%HRR)'],
+      fr: ['Z1 (%HRR)', 'Z2 Base (%HRR)', 'Z3 Tempo (%HRR)', 'Z4 Seuil (%HRR)', 'Z5 Max (%HRR)'],
+      de: ['Z1 (%HRR)', 'Z2 Basis (%HRR)', 'Z3 Tempo (%HRR)', 'Z4 Schwelle (%HRR)', 'Z5 Max (%HRR)'],
+      ko: ['Z1 회복 (%HRR)', 'Z2 지방연소 (%HRR)', 'Z3 템포 (%HRR)', 'Z4 역치 (%HRR)', 'Z5 최대 (%HRR)'],
+      hi: ['Z1 (%HRR)', 'Z2 बेस (%HRR)', 'Z3 टेम्पो (%HRR)', 'Z4 थ्रेशोल्ड (%HRR)', 'Z5 पीक (%HRR)']
+    };
+    const kl = kLabels[lang] || kLabels.en;
+
+    return {
+      badge: badges[lang] || badges.en,
+      titleSuffix: titleSuffixes[lang] || titleSuffixes.en,
+      source: 'Karvonen MJ et al. (1957) & ACSM HRR Guidelines',
+      desc: descs[lang] || descs.en,
+      caption: captions[lang] || captions.en,
+      segments: [
+        { label: kl[0], range: '50–60% HRR + RHR', color: '#38bdf8' },
+        { label: kl[1], range: '60–70% HRR + RHR', color: '#34d399' },
+        { label: kl[2], range: '70–80% HRR + RHR', color: '#fbbf24' },
+        { label: kl[3], range: '80–90% HRR + RHR', color: '#fb923c' },
+        { label: kl[4], range: '90–100% HRR + RHR', color: '#f87171' }
       ]
     };
   }
@@ -301,6 +365,65 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
     };
   }
 
+  // 5B. 3D BMI (Oxford 2.5 Power Height-Scaling Comparison)
+  if (isThreeDBmi) {
+    const badges: Record<Locale, string> = {
+      en: 'Oxford 2.5 Height-Scaling Spectrum',
+      es: 'Espectro Exponencial de Oxford 2.5',
+      fr: 'Spectre Exponentiel d\'Oxford 2.5',
+      de: 'Oxford 2.5 Größenskalierungs-Spektrum',
+      ko: '옥스포드 2.5 신장 보정 스펙트럼',
+      hi: 'ऑक्सफोर्ड 2.5 ऊंचाई-समायोजित स्पेक्ट्रम'
+    };
+    const titleSuffixes: Record<Locale, string> = {
+      en: 'How Oxford 2.5 Shifts BMI Across Height',
+      es: 'Cómo Ajusta Oxford 2.5 el IMC según la Estatura',
+      fr: 'Ajustement d\'Oxford 2.5 selon la Taille',
+      de: 'Höhenkorrektur der Oxford 2.5-Formel',
+      ko: '신장에 따른 Oxford 2.5 보정 편차 분포',
+      hi: 'ऊंचाई के अनुसार ऑक्सफोर्ड 2.5 समायोजन अंतर'
+    };
+    const captions: Record<Locale, string> = {
+      en: `Figure 1.1: Comparison of Oxford 3D BMI (1.3 × W / H^2.5) against standard 2D Quetelet BMI across shorter, crossover (~169 cm), and taller adult heights. Source: Trefethen LN, Mathematical Institute, University of Oxford (2013).`,
+      es: `Figura 1.1: Comparación del IMC 3D de Oxford (1.3 × P / A^2.5) frente al IMC 2D estándar según la estatura. Fuente: Trefethen LN (Oxford, 2013).`,
+      fr: `Figure 1.1 : Comparaison de l'IMC 3D d'Oxford (1,3 × P / T^2,5) face à l'IMC 2D standard selon la taille. Source : Trefethen LN (Oxford, 2013).`,
+      de: `Abbildung 1.1: Vergleich des Oxford 3D-BMI (1,3 × G / H^2,5) mit dem Standard-2D-BMI nach Körpergröße. Quelle: Trefethen LN (Oxford, 2013).`,
+      ko: `그림 1.1: 신장 구간별 옥스포드 3D BMI(1.3 × W / H^2.5)와 표준 2D BMI 차이 비교. 출처: Trefethen LN (옥스포드 대학교, 2013).`,
+      hi: `चित्र 1.1: विभिन्न ऊंचाई पर ऑक्सफोर्ड 3D बीएमआई (1.3 × W / H^2.5) और मानक 2D बीएमआई की तुलना। स्रोत: ट्रेफेथेन (ऑक्सफोर्ड विश्वविद्यालय, 2013)।`
+    };
+    const labels3d: Record<Locale, [string, string, string]> = {
+      en: ['Shorter (< 160 cm)', 'Crossover (~169 cm)', 'Taller (> 185 cm)'],
+      es: ['Baja Estatura (< 160 cm)', 'Cruce (~169 cm)', 'Alta Estatura (> 185 cm)'],
+      fr: ['Petite Taille (< 160 cm)', 'Point Neutre (~169 cm)', 'Grande Taille (> 185 cm)'],
+      de: ['Kleiner (< 160 cm)', 'Schnittpunkt (~169 cm)', 'Größer (> 185 cm)'],
+      ko: ['단신 (< 160 cm)', '교차 기준점 (~169 cm)', '장신 (> 185 cm)'],
+      hi: ['कम कद (< 160 cm)', 'समतुल्य बिंदु (~169 cm)', 'लंबा कद (> 185 cm)']
+    };
+    const l3 = labels3d[lang] || labels3d.en;
+    const ranges3d: Record<Locale, [string, string, string]> = {
+      en: ['3D scores higher (+0.5 to +1.5)', '2D ≈ 3D (Identical)', '3D scores lower (-0.8 to -1.6)'],
+      es: ['IMC 3D más alto (+0,5 a +1,5)', '2D ≈ 3D (Igual)', 'IMC 3D más bajo (-0,8 a -1,6)'],
+      fr: ['IMC 3D plus élevé (+0,5 à +1,5)', '2D ≈ 3D (Identique)', 'IMC 3D plus bas (-0,8 à -1,6)'],
+      de: ['3D höher (+0,5 bis +1,5)', '2D ≈ 3D (Identisch)', '3D niedriger (-0,8 bis -1,6)'],
+      ko: ['3D 점수 상승 (+0.5~+1.5)', '2D ≈ 3D (일치)', '3D 점수 하향 (-0.8~-1.6)'],
+      hi: ['3D स्कोर अधिक (+0.5 से +1.5)', '2D ≈ 3D (समान)', '3D स्कोर कम (-0.8 से -1.6)']
+    };
+    const r3 = ranges3d[lang] || ranges3d.en;
+
+    return {
+      badge: badges[lang] || badges.en,
+      titleSuffix: titleSuffixes[lang] || titleSuffixes.en,
+      source: 'Prof. Nick Trefethen (University of Oxford, 2013)',
+      desc: 'Educational height-power comparison illustrating how the proposed Oxford 2.5 exponent adjusts height-squared scaling across tall and short statures.',
+      caption: captions[lang] || captions.en,
+      segments: [
+        { label: l3[0], range: r3[0], color: '#fbbf24' },
+        { label: l3[1], range: r3[1], color: '#34d399' },
+        { label: l3[2], range: r3[2], color: '#38bdf8' }
+      ]
+    };
+  }
+
   // 6. BODY FAT & LEAN MASS (ACE Body Composition Standards)
   if (isBodyFat) {
     const badges: Record<Locale, string> = {
@@ -465,10 +588,10 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
     };
   }
 
-  // 8. METABOLIC & CALORIES (TDEE, Maintenance, Calorie)
-  if (isMetabolic) {
+  // 8A. TDEE (PAL Multipliers)
+  if (isTdee) {
     const badges: Record<Locale, string> = {
-      en: 'Energy Balance Continuum',
+      en: 'Activity Multiplier Spectrum',
       es: 'Continuo de Balance Energético',
       fr: 'Continuum de Bilan Énergétique',
       de: 'Energiebilanz-Kontinuum',
@@ -476,20 +599,20 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
       hi: 'ऊर्जा संतुलन सातत्य'
     };
     const titleSuffixes: Record<Locale, string> = {
-      en: 'Physical Activity Level (PAL) Multipliers',
-      es: 'Factores de Nivel de Actividad Física (PAL)',
-      fr: 'Coefficients de Niveau d\'Activité Physique (PAL)',
-      de: 'Multiplikatoren des Körperlichen Aktivitätsniveaus (PAL)',
-      ko: '신체 활동 수준(PAL) 에너지 소비 배수',
-      hi: 'शारीरिक गतिविधि स्तर (PAL) मल्टीप्लायर'
+      en: 'Standard Calculator Activity Multipliers',
+      es: 'Multiplicadores Estándar de Actividad en Calculadoras',
+      fr: 'Multiplicateurs d\'Activité Standards en Calculateur',
+      de: 'Standard-Aktivitätsmultiplikatoren für Rechner',
+      ko: '표준 TDEE 계산기 활동 계수 구간',
+      hi: 'मानक कैलकुलेटर गतिविधि गुणक'
     };
     const captions: Record<Locale, string> = {
-      en: `Figure 1.1: Physical Activity Level (PAL) multipliers and energy expenditure continuum based on FAO/WHO/UNU Human Energy Requirements.`,
-      es: `Figura 1.1: Factores PAL de gasto energético diario basados en las pautas de energía de la FAO/OMS/UNU.`,
-      fr: `Figure 1.1 : Multiplicateurs PAL de dépense énergétique selon les recommandations de la FAO/OMS/UNU.`,
-      de: `Abbildung 1.1: PAL-Aktivitätsmultiplikatoren und täglicher Energieumsatz nach FAO/WHO/UNU-Richtlinien.`,
-      ko: `그림 1.1: FAO/WHO/UNU 인체 에너지 요구량 지침에 따른 신체 활동 수준(PAL) 배수 및 일일 소비량.`,
-      hi: `चित्र 1.1: FAO/WHO/UNU ऊर्जा आवश्यकताओं पर आधारित शारीरिक गतिविधि स्तर (PAL) एवं दैनिक ऊर्जा व्यय।`
+      en: `Figure 1.1: Standard TDEE calculator activity multipliers scaling resting BMR (1.20–1.725+). Note: FAO/WHO/UNU lifestyle PAL guidelines define broader population bands (1.40–1.69 sedentary/light, 1.70–1.99 active, 2.00–2.40 vigorous).`,
+      es: `Figura 1.1: Multiplicadores estándar de calculadora (1.20–1.725+) aplicados sobre la TMB. Nota: las bandas PAL poblacionales de la FAO/OMS/UNU abarcan rangos más amplios (1.40–1.69, 1.70–1.99 y 2.00–2.40).`,
+      fr: `Figure 1.1 : Multiplicateurs de calculateur usuels (1,20–1,725+) appliqués au métabolisme de base. Note : les plages PAL institutionnelles FAO/OMS/UNU couvrent des bandes plus larges (1,40–1,69 ; 1,70–1,99 ; 2,00–2,40).`,
+      de: `Abbildung 1.1: Übliche Rechner-Aktivitätsfaktoren (1,20–1,725+) auf den Grundumsatz. Hinweis: Institutionelle FAO/WHO/UNU-PAL-Bänder umfassen breitere Bereiche (1,40–1,69; 1,70–1,99; 2,00–2,40).`,
+      ko: `그림 1.1: 일반 대사량 계산기의 BMR 활동 계수(1.20–1.725+). 참고: FAO/WHO/UNU 공식 인구 집단 PAL 범위는 1.40–1.69, 1.70–1.99, 2.00–2.40으로 구분됩니다.`,
+      hi: `चित्र 1.1: मानक कैलकुलेटर गतिविधि गुणक (1.20–1.725+)। नोट: FAO/WHO/UNU के जनसंख्या PAL स्तर व्यापक श्रेणियों (1.40–1.69, 1.70–1.99, 2.00–2.40) का उपयोग करते हैं।`
     };
 
     const mLabels: Record<Locale, [string, string, string, string]> = {
@@ -505,14 +628,115 @@ export function getToolInfographic(slug: string, lang: Locale, toolTitle: string
     return {
       badge: badges[lang] || badges.en,
       titleSuffix: titleSuffixes[lang] || titleSuffixes.en,
-      source: 'FAO / WHO / UNU Human Energy Requirements',
-      desc: 'Physical activity multipliers determining total daily energy expenditure from resting metabolic rate.',
+      source: 'Standard Calculator Activity Multipliers (Mifflin-St Jeor / Harris-Benedict Convention)',
+      desc: 'Common calculator activity multipliers estimating daily energy burn from BMR (distinct from FAO/WHO/UNU population PAL bands of 1.40–2.40).',
       caption: captions[lang] || captions.en,
       segments: [
         { label: ml[0], range: 'BMR × 1.20', color: '#38bdf8' },
         { label: ml[1], range: 'BMR × 1.375', color: '#34d399' },
         { label: ml[2], range: 'BMR × 1.55', color: '#fbbf24' },
         { label: ml[3], range: 'BMR × 1.725+', color: '#f87171' }
+      ]
+    };
+  }
+
+  // 8B. MAINTENANCE CALORIES (Weight Equilibrium & Scale Calibration)
+  if (isMaintenance) {
+    const badges: Record<Locale, string> = {
+      en: 'Weight Equilibrium Spectrum',
+      es: 'Equilibrio Calórico de Mantenimiento',
+      fr: 'Équilibre Pondéral Quotidien',
+      de: 'Kaloriengleichgewicht-Spektrum',
+      ko: '체중 유지 에너지 균형 스펙트럼',
+      hi: 'वजन स्थिरता कैलोरी संतुलन'
+    };
+    const titleSuffixes: Record<Locale, string> = {
+      en: 'Calorie Intake vs. 3-Week Scale Stability',
+      es: 'Equilibrio Calórico y Calibración de Peso',
+      fr: 'Équilibre Calorique et Stabilité Pondérale',
+      de: 'Kaloriengleichgewicht & Gewichtsstabilität',
+      ko: '유지 칼로리 균형 및 체중 안정 구간',
+      hi: 'कैलोरी संतुलन एवं वजन स्थिरता सीमा'
+    };
+    const captions: Record<Locale, string> = {
+      en: `Figure 1.1: Energy equilibrium band centered at 100% maintenance calories, paired with modest adjustment zones verified over 14–21 day scale averages.`,
+      es: `Figura 1.1: Banda de equilibrio calórico centrada en el 100% de mantenimiento.`,
+      fr: `Figure 1.1 : Zone d'équilibre énergétique centrée sur 100 % des calories de maintien.`,
+      de: `Abbildung 1.1: Energiegleichgewicht um 100 % Erhaltungskalorien.`,
+      ko: `그림 1.1: 100% 유지 칼로리 중심의 에너지 균형 및 체중 변화 구간.`,
+      hi: `चित्र 1.1: 100% रखरखाव कैलोरी पर आधारित ऊर्जा संतुलन एवं वजन स्थिरता बैंड।`
+    };
+    const eqLabels: Record<Locale, [string, string, string]> = {
+      en: ['Gentle Cut Band', 'True Equilibrium', 'Lean Surplus Band'],
+      es: ['Déficit Suave', 'Equilibrio Exacto', 'Superávit Ligero'],
+      fr: ['Léger Déficit', 'Équilibre Exact', 'Surplus Modéré'],
+      de: ['Leichtes Defizit', 'Gleichgewicht (100%)', 'Moderater Aufbau'],
+      ko: ['완만한 감량', '체중 유지 균형선', '린매스 증량'],
+      hi: ['हल्का घाटा', 'स्थिर संतुलन (100%)', 'लीन वृद्धि']
+    };
+    const eql = eqLabels[lang] || eqLabels.en;
+
+    return {
+      badge: badges[lang] || badges.en,
+      titleSuffix: titleSuffixes[lang] || titleSuffixes.en,
+      source: 'Energy Balance Principles & Practical 14–21 Day Scale Tracking',
+      desc: 'Energy equilibrium zones around weight-maintenance intake.',
+      caption: captions[lang] || captions.en,
+      segments: [
+        { label: eql[0], range: '-250 to -350 kcal/d', color: '#38bdf8' },
+        { label: eql[1], range: '100% TDEE (±0.2 kg/wk)', color: '#34d399' },
+        { label: eql[2], range: '+200 to +300 kcal/d', color: '#fbbf24' }
+      ]
+    };
+  }
+
+  // 8C. CALORIE DEFICIT / GOAL PLANNER (NIH Dynamic Goal Brackets)
+  if (isCalorieGoal) {
+    const badges: Record<Locale, string> = {
+      en: 'Goal Deficit & Surplus Tiers',
+      es: 'Rangos de Déficit y Objetivo Calórico',
+      fr: 'Paliers de Déficit et Objectifs Caloriques',
+      de: 'Kaloriendefizit- & Zielkorridore',
+      ko: '목표별 칼로리 감량·증량 구간',
+      hi: 'लक्ष्य कैलोरी कटौती एवं वृद्धि स्तर'
+    };
+    const titleSuffixes: Record<Locale, string> = {
+      en: 'Daily Calorie Adjustment Tiers for Weight Goals',
+      es: 'Ajustes Calóricos Diarios según Objetivo',
+      fr: 'Ajustements Caloriques selon l\'Objectif',
+      de: 'Tägliche Kalorienanpassung nach Gewichtsziel',
+      ko: '목표 체중 변화별 일일 칼로리 조정폭',
+      hi: 'वजन लक्ष्य अनुसार दैनिक कैलोरी समायोजन स्तर'
+    };
+    const captions: Record<Locale, string> = {
+      en: `Figure 1.1: Goal-driven daily calorie gaps relative to maintenance expenditure. Source: Hall et al. (The Lancet 2011) & NIH Body Weight Planner.`,
+      es: `Figura 1.1: Brechas calóricas diarias según el ritmo de cambio de peso. Fuente: Hall et al. (Lancet 2011).`,
+      fr: `Figure 1.1 : Écarts caloriques quotidiens selon l'objectif pondéral. Source : Hall et al. (Lancet 2011).`,
+      de: `Abbildung 1.1: Tägliche Kalorienanpassungen nach Gewichtsziel. Quelle: Hall et al. (Lancet 2011).`,
+      ko: `그림 1.1: 체중 목표별 일일 칼로리 가감 기준. 출처: Hall et al. (Lancet 2011) 및 NIH 체중 플래너.`,
+      hi: `चित्र 1.1: वजन लक्ष्यों के अनुसार दैनिक कैलोरी अंतर। स्रोत: हॉल व अन्य (लैंसेट 2011) एवं NIH।`
+    };
+    const gLabels: Record<Locale, [string, string, string, string]> = {
+      en: ['Steady Cut (~0.4–0.5 kg/wk)', 'Mild Cut (~0.25 kg/wk)', 'Hold Weight (0 Gap)', 'Muscle Gain (+250 kcal)'],
+      es: ['Corte Estándar', 'Corte Suave', 'Mantener Peso', 'Ganar Músculo'],
+      fr: ['Déficit Standard', 'Déficit Doux', 'Maintien Poids', 'Prise de Muscle'],
+      de: ['Standard-Defizit', 'Mildes Defizit', 'Gewicht halten', 'Muskelaufbau'],
+      ko: ['표준 감량 (-500 kcal)', '완만한 감량 (-250 kcal)', '유지 (0)', '근비대 (+250 kcal)'],
+      hi: ['मानक कटौती (-500)', 'हल्की कटौती (-250)', 'वजन स्थिर (0)', 'मांसपेशी वृद्धि (+250)']
+    };
+    const gl = gLabels[lang] || gLabels.en;
+
+    return {
+      badge: badges[lang] || badges.en,
+      titleSuffix: titleSuffixes[lang] || titleSuffixes.en,
+      source: 'Hall et al. (The Lancet 2011) & NIH Body Weight Planner',
+      desc: 'Daily calorie deficit and surplus targets for sustainable fat loss or lean muscle gain.',
+      caption: captions[lang] || captions.en,
+      segments: [
+        { label: gl[0], range: '-450 to -550 kcal/d', color: '#f87171' },
+        { label: gl[1], range: '-250 to -350 kcal/d', color: '#fbbf24' },
+        { label: gl[2], range: '0 kcal Change', color: '#34d399' },
+        { label: gl[3], range: '+200 to +350 kcal/d', color: '#38bdf8' }
       ]
     };
   }

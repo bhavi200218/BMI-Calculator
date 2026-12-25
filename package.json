@@ -10,7 +10,7 @@
     "build": "astro build && node scripts/post-build-mobile-fix.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "node tests/parity.test.mjs && node tests/calculators-regression.test.mjs && node --test tests/ui-repetition-regression.test.mjs tests/bmiReference.test.js tests/calculator-initial-state.test.mjs && node tests/production-remediation.test.mjs",
+    "test": "node tests/parity.test.mjs && node tests/calculators-regression.test.mjs && node --test tests/ui-repetition-regression.test.mjs tests/bmiReference.test.js tests/calculator-initial-state.test.mjs tests/contact-api.test.mjs && node tests/production-remediation.test.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "deploy": "npm run build && npx wrangler@4.152.0 pages deploy dist --project-name real-bmi-calculator"
   },

@@ -37,24 +37,24 @@ import Layout from '../../layouts/Layout.astro';
       <div class="grid grid-cols-2 gap-3">
         <!-- Height Input -->
         <div id="embed-height-metric-box" class="space-y-1">
-          <label class="block text-xs font-medium text-[var(--muted-foreground)]">Height (cm)</label>
+          <label for="embed-height-cm" class="block text-xs font-medium text-[var(--muted-foreground)]">Height (cm)</label>
           <input type="number" id="embed-height-cm" placeholder="" min="50" max="250" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-base sm:text-sm text-[var(--foreground)] font-bold focus:border-[var(--accent)] focus:outline-none transition-colors" />
         </div>
 
         <div id="embed-height-imperial-box" class="hidden grid-cols-2 gap-1.5">
           <div class="space-y-1">
-            <label class="block text-xs font-medium text-[var(--muted-foreground)]">Ft</label>
+            <label for="embed-height-ft" class="block text-xs font-medium text-[var(--muted-foreground)]"><span class="sr-only">Height </span>Ft</label>
             <input type="number" id="embed-height-ft" placeholder="" min="1" max="8" class="w-full min-h-[48px] px-2 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-base sm:text-sm text-[var(--foreground)] font-bold focus:border-[var(--accent)] focus:outline-none transition-colors" />
           </div>
           <div class="space-y-1">
-            <label class="block text-xs font-medium text-[var(--muted-foreground)]">In</label>
+            <label for="embed-height-in" class="block text-xs font-medium text-[var(--muted-foreground)]"><span class="sr-only">Height </span>In</label>
             <input type="number" id="embed-height-in" placeholder="" min="0" max="11" class="w-full min-h-[48px] px-2 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-base sm:text-sm text-[var(--foreground)] font-bold focus:border-[var(--accent)] focus:outline-none transition-colors" />
           </div>
         </div>
 
         <!-- Weight Input -->
         <div class="space-y-1">
-          <label id="embed-weight-label" class="block text-xs font-medium text-[var(--muted-foreground)]">Weight (kg)</label>
+          <label for="embed-weight" id="embed-weight-label" class="block text-xs font-medium text-[var(--muted-foreground)]">Weight (kg)</label>
           <input type="number" id="embed-weight" placeholder="" min="20" max="300" class="w-full min-h-[48px] px-3 py-2.5 rounded-xl bg-[var(--background)] border border-[var(--border)] text-base sm:text-sm text-[var(--foreground)] font-bold focus:border-[var(--accent)] focus:outline-none transition-colors" />
         </div>
       </div>
@@ -85,7 +85,7 @@ import Layout from '../../layouts/Layout.astro';
     <!-- Widget Attribution (rel="nofollow noopener" per Google Link Schemes guidelines) -->
     <div class="mt-4 text-center text-xs text-[var(--muted-foreground)] flex items-center justify-center gap-1.5">
       <span>Powered by</span>
-      <a href="https://realbmicalculator.com/en/" target="_blank" rel="nofollow noopener" class="font-bold text-[var(--accent)] hover:underline flex items-center gap-1">
+      <a href="https://realbmicalculator.com/" target="_blank" rel="nofollow noopener" class="font-bold text-[var(--accent)] hover:underline flex items-center gap-1">
         Real BMI Calculator
         <svg class="w-3 h-3 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
       </a>

@@ -1,4 +1,5 @@
 import assert from 'assert';
+import fs from 'fs';
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
@@ -252,6 +253,240 @@ test('Embed BMI Widget: Ideal weight range properly converted for Imperial and M
   assert.strictEqual(imperialMin, '125.3');
   assert.strictEqual(imperialMax, '168.6');
   assert.ok(parseFloat(imperialMin) > 100, 'Imperial min weight must be in pounds, not kilograms');
+});
+
+// 10. Phase 5 Step 2: Parity, Boundary & Validation Tests Across 6 Remediated Calculators
+test('Parity & Boundary [pregnancy-weight-gain-calculator]: Clamps week 1-40 and outputs both week and 40-week targets', () => {
+  const calc = calcMap.get('pregnancy-weight-gain-calculator');
+  const week24 = calc.calculate({ weight: 66.5, preweight: 60, age: 24 }, 'metric');
+  assert.strictEqual(week24.primary.value, '6.5');
+  assert.strictEqual(week24.secondary[0].value, '6.9 - 9.6');
+  assert.strictEqual(week24.secondary[1].value, '11.5 - 16.0');
+
+  // Boundary week > 40 clamps to 40; week <= 0 uses fallback week 1
+  const week50 = calc.calculate({ weight: 74, preweight: 60, age: 50 }, 'metric');
+  assert.strictEqual(week50.secondary[0].value, '11.5 - 16.0');
+  const week0 = calc.calculate({ weight: 60.5, preweight: 60, age: 0 }, 'metric');
+  assert.strictEqual(week0.secondary[0].value, '0.3 - 0.4');
+});
+
+test('Parity & Boundary [1rm-calculator]: Outputs Epley, Brzycki, Lander, and 90%/85%/75% loads with reps>=37 guard', () => {
+  const calc = calcMap.get('1rm-calculator');
+  const res = calc.calculate({ weight: 100, age: 5 }, 'metric');
+  assert.strictEqual(res.primary.value, 117);
+  assert.strictEqual(res.secondary[0].value, 113); // Brzycki: 100 * 36 / 32 = 112.5 -> 113
+  assert.strictEqual(res.secondary[1].value, 114); // Lander: 10000 / 87.94385 = 113.71 -> 114
+  assert.strictEqual(res.secondary[2].value, 105); // 90%
+  assert.strictEqual(res.secondary[3].value, 99);  // 85%
+  assert.strictEqual(res.secondary[4].value, 88);  // 75%
+
+  // Boundary: reps = 37 (must not divide by zero in Brzycki)
+  const highReps = calc.calculate({ weight: 50, age: 37 }, 'metric');
+  assert.strictEqual(highReps.primary.value, 112);
+  assert.strictEqual(highReps.secondary[0].value, 112);
+});
+
+test('Parity & Boundary [ideal-weight-calculator]: Computes Devine, Robinson, Miller, Hamwi, and Healthy BMI Range', () => {
+  const calc = calcMap.get('ideal-weight-calculator');
+  const male = calc.calculate({ height: 178, gender: 'male' }, 'metric');
+  // 178 cm = 70.0787 in -> 10.0787 in over 5ft
+  assert.strictEqual(male.primary.value, '73.2'); // Devine
+  assert.strictEqual(male.secondary[0].value, '71.1'); // Robinson (52 + 1.9 * 10.0787 = 71.15 -> 71.1)
+  assert.strictEqual(male.secondary[1].value, '70.4'); // Miller
+  assert.strictEqual(male.secondary[2].value, '75.2'); // Hamwi
+  assert.strictEqual(male.secondary[3].value, '58.6 - 78.9'); // WHO BMI 18.5-24.9
+
+  // Boundary: height <= 5ft (145 cm -> over5Ft = 0)
+  const shortF = calc.calculate({ height: 145, gender: 'female' }, 'metric');
+  assert.strictEqual(shortF.primary.value, '45.5');
+});
+
+test('Parity & Boundary [diabetes-risk-calculator]: Ages <45 receive 0 points; 45-54 receive 2 points', () => {
+  const calc = calcMap.get('diabetes-risk-calculator');
+  const age44 = calc.calculate({ age: 44, gender: 'male', height: 175, weight: 82, waist: 96, activity: 'active' }, 'metric');
+  const age35 = calc.calculate({ age: 35, gender: 'male', height: 175, weight: 82, waist: 96, activity: 'active' }, 'metric');
+  const age45 = calc.calculate({ age: 45, gender: 'male', height: 175, weight: 82, waist: 96, activity: 'active' }, 'metric');
+  assert.strictEqual(age35.primary.value.en, '4 / 13 Points'); // 0 (age) + 1 (BMI 26.8) + 3 (waist 96) + 0 (active)
+  assert.strictEqual(age44.primary.value.en, '4 / 13 Points');
+  assert.strictEqual(age45.primary.value.en, '6 / 13 Points'); // +2 age pts
+});
+
+test('Parity & Boundary [karvonen-heart-rate-calculator]: Computes all 5 HRR zones + HRR', () => {
+  const calc = calcMap.get('karvonen-heart-rate-calculator');
+  const res = calc.calculate({ age: 30, rhr: 60 }, 'metric');
+  assert.strictEqual(res.primary.value, '138 - 151');
+  assert.strictEqual(res.secondary.length, 6);
+  assert.strictEqual(res.secondary[0].value, '125 - 138'); // Z1
+  assert.strictEqual(res.secondary[1].value, '138 - 151'); // Z2
+  assert.strictEqual(res.secondary[2].value, '151 - 164'); // Z3
+  assert.strictEqual(res.secondary[3].value, '164 - 177'); // Z4
+  assert.strictEqual(res.secondary[4].value, '177 - 190'); // Z5
+  assert.strictEqual(res.secondary[5].value, 130);         // HRR
+});
+
+test('Parity & Validation [body-fat-calculator]: Valid male/female outputs + explicit invalid circumference guard', () => {
+  const calc = calcMap.get('body-fat-calculator');
+  const male = calc.calculate({ gender: 'male', height: 178, waist: 86, neck: 38 }, 'metric');
+  assert.strictEqual(male.primary.value, '17.2');
+  assert.strictEqual(male.secondary[0].value.en, 'Fitness (14-17%)');
+  assert.strictEqual(male.secondary[2].value, '82.8'); // Lean mass ratio
+
+  const female = calc.calculate({ gender: 'female', height: 165, waist: 75, neck: 33, hip: 98 }, 'metric');
+  assert.ok(parseFloat(female.primary.value) > 20 && parseFloat(female.primary.value) < 35);
+
+  // Invalid waist <= neck must NOT clamp silently to 2.0%
+  const invalid = calc.calculate({ gender: 'male', height: 178, waist: 36, neck: 38 }, 'metric');
+  assert.notStrictEqual(invalid.primary.value, '2.0');
+  assert.ok(typeof invalid.primary.value === 'object' && /Invalid/i.test(invalid.primary.value.en));
+});
+
+test('Browser Script Parity [UniversalCalculator.astro]: No duplicate 1rm branches and live UI engine matches calculators.ts across all 6 tools', () => {
+  const univRaw = fs.readFileSync('src/components/UniversalCalculator.astro', 'utf8');
+  const oneRmBranches = univRaw.match(/slug\s*===\s*'1rm-calculator'/g) || [];
+  assert.strictEqual(oneRmBranches.length, 1, 'UniversalCalculator.astro must have exactly one 1rm-calculator branch');
+
+  const scriptMatch = univRaw.match(/<script>([\s\S]*?)<\/script>\s*$/);
+  assert.ok(scriptMatch, 'UniversalCalculator inline script must exist');
+  const compiledJs = esbuild.transformSync(scriptMatch[1], { loader: 'ts', format: 'cjs' }).code;
+
+  function runBrowserCalc(slug, values, opts = {}) {
+    const classSet = (initial = []) => {
+      const s = new Set(initial);
+      return {
+        add: (...a) => a.forEach(x => s.add(x)),
+        remove: (...a) => a.forEach(x => s.delete(x)),
+        toggle: (c, force) => (force === undefined ? (s.has(c) ? s.delete(c) : s.add(c)) : (force ? s.add(c) : s.delete(c))),
+        contains: (c) => s.has(c)
+      };
+    };
+    const makeEl = (id, initVal = '') => ({
+      id,
+      value: initVal,
+      required: true,
+      textContent: '',
+      classList: classSet(id.includes('error') || id.includes('calcErrorMsg') || id.includes('imperialHeightGroup') ? ['hidden'] : []),
+      dataset: { metricUnit: 'cm', imperialUnit: 'in' },
+      listeners: {},
+      addEventListener(ev, fn) { (this.listeners[ev] ||= []).push(fn); },
+      querySelectorAll: () => []
+    });
+
+    const elements = new Map();
+    const container = makeEl('calculator-' + slug);
+    container.dataset = { slug, lang: 'en', enterPrompt: 'Please enter required inputs.' };
+    elements.set(container.id, container);
+
+    const btnCalc = makeEl('runCalcBtn-' + slug);
+    const errEl = makeEl('calcErrorMsg-' + slug);
+    elements.set(btnCalc.id, btnCalc);
+    elements.set(errEl.id, errEl);
+    elements.set('unitBtnMetric-' + slug, makeEl('unitBtnMetric-' + slug));
+    elements.set('unitBtnImperial-' + slug, makeEl('unitBtnImperial-' + slug));
+
+    if (opts.hasHeight) {
+      elements.set('metricHeightGroup-' + slug, makeEl('metricHeightGroup-' + slug));
+      elements.set('imperialHeightGroup-' + slug, makeEl('imperialHeightGroup-' + slug));
+    }
+    if (slug === 'body-fat-calculator') {
+      elements.set('inputGroup-' + slug + '-hip', makeEl('inputGroup-' + slug + '-hip'));
+    }
+
+    for (const [k, v] of Object.entries(values)) {
+      elements.set(`input-${slug}-${k}`, makeEl(`input-${slug}-${k}`, v === undefined || v === null ? '' : String(v)));
+    }
+
+    let lastDetail = null;
+    const mockWin = {
+      innerWidth: 1280,
+      dispatchEvent(ev) {
+        if (ev.type === 'calculationCompleted') lastDetail = ev.detail;
+      }
+    };
+    const mockDoc = {
+      documentElement: { lang: 'en' },
+      getElementById: (id) => elements.get(id) || null,
+      querySelectorAll: (sel) => (sel === '[data-slug]' ? [container] : []),
+      addEventListener: () => {}
+    };
+    function MockCustomEvent(type, init) {
+      this.type = type;
+      this.detail = init?.detail;
+    }
+
+    const runner = new Function('window', 'document', 'localStorage', 'CustomEvent', compiledJs);
+    runner(mockWin, mockDoc, { getItem: () => opts.unit || 'metric', setItem: () => {} }, MockCustomEvent);
+
+    // Click calculate button
+    (btnCalc.listeners.click || []).forEach(fn => fn({ preventDefault: () => {} }));
+    return {
+      result: lastDetail,
+      errorVisible: !errEl.classList.contains('hidden'),
+      errorText: errEl.textContent,
+      hipHidden: elements.get('inputGroup-' + slug + '-hip')?.classList.contains('hidden'),
+      hipRequired: elements.get('input-' + slug + '-hip')?.required
+    };
+  }
+
+  // 1. Pregnancy Weight Gain parity
+  const pregBrowser = runBrowserCalc('pregnancy-weight-gain-calculator', { weight: 66.5, preweight: 60, age: 24 });
+  assert.strictEqual(pregBrowser.result.primary.value, '6.5');
+  assert.strictEqual(pregBrowser.result.secondary[0].value, '6.9 - 9.6');
+  assert.strictEqual(pregBrowser.result.secondary[1].value, '11.5 - 16.0');
+
+  // 2. 1RM parity + blank reps validation
+  const oneRmInvalid = runBrowserCalc('1rm-calculator', { weight: 100, age: '' });
+  assert.strictEqual(oneRmInvalid.errorVisible, true);
+  assert.strictEqual(oneRmInvalid.result, null);
+  const oneRmBrowser = runBrowserCalc('1rm-calculator', { weight: 100, age: 5 });
+  assert.strictEqual(oneRmBrowser.result.primary.value, 117);
+  assert.strictEqual(oneRmBrowser.result.secondary.length, 5);
+  assert.strictEqual(oneRmBrowser.result.secondary[1].value, 114); // Lander
+  assert.strictEqual(oneRmBrowser.result.secondary[4].value, 88);  // 75%
+
+  // 3. Ideal Weight parity (Devine, Robinson, Miller, Hamwi, BMI Range)
+  const ibwBrowser = runBrowserCalc('ideal-weight-calculator', { height: 178, gender: 'male' }, { hasHeight: true });
+  assert.strictEqual(ibwBrowser.result.primary.value, '73.2');
+  assert.strictEqual(ibwBrowser.result.secondary.length, 4);
+  assert.strictEqual(ibwBrowser.result.secondary[1].value, '70.4');
+  assert.strictEqual(ibwBrowser.result.secondary[2].value, '75.2');
+  assert.strictEqual(ibwBrowser.result.secondary[3].value, '58.6 - 78.9');
+
+  // 4. Diabetes Risk parity (blank age rejected, age 35 & 44 -> 4/13, age 48 -> 6/13)
+  const diabBlankAge = runBrowserCalc('diabetes-risk-calculator', { weight: 82, height: 175, waist: 96, age: '', gender: 'male', activity: 'active' }, { hasHeight: true });
+  assert.strictEqual(diabBlankAge.errorVisible, true);
+  assert.strictEqual(diabBlankAge.result, null);
+  const diab35 = runBrowserCalc('diabetes-risk-calculator', { weight: 82, height: 175, waist: 96, age: 35, gender: 'male', activity: 'active' }, { hasHeight: true });
+  assert.strictEqual(diab35.result.primary.value, '4 / 13 Points');
+  const diab48 = runBrowserCalc('diabetes-risk-calculator', { weight: 82, height: 175, waist: 96, age: 48, gender: 'male', activity: 'active' }, { hasHeight: true });
+  assert.strictEqual(diab48.result.primary.value, '6 / 13 Points');
+
+  // 5. Karvonen parity (all 5 zones + HRR + invalid RHR >= maxHr guard)
+  const karvBadRhr = runBrowserCalc('karvonen-heart-rate-calculator', { age: 80, rhr: 150 });
+  assert.strictEqual(karvBadRhr.errorVisible, true);
+  assert.strictEqual(karvBadRhr.result, null);
+  const karvBrowser = runBrowserCalc('karvonen-heart-rate-calculator', { age: 30, rhr: 60 });
+  assert.strictEqual(karvBrowser.result.primary.value, '138 - 151');
+  assert.strictEqual(karvBrowser.result.secondary.length, 6);
+  assert.strictEqual(karvBrowser.result.secondary[4].value, '177 - 190'); // Z5
+  assert.strictEqual(karvBrowser.result.secondary[5].value, 130);         // HRR
+
+  // 6. Body Fat parity (male hip hidden/not required, female hip visible/required, waist <= neck blocked)
+  const bfMale = runBrowserCalc('body-fat-calculator', { gender: 'male', height: 178, waist: 86, neck: 38, hip: '' }, { hasHeight: true });
+  assert.strictEqual(bfMale.hipHidden, true);
+  assert.strictEqual(bfMale.hipRequired, false);
+  assert.strictEqual(bfMale.errorVisible, false);
+  assert.strictEqual(bfMale.result.primary.value, '17.2');
+  assert.strictEqual(bfMale.result.secondary[0].value, 'Fitness (14-17%)');
+  assert.strictEqual(bfMale.result.secondary[1].value, '82.8');
+
+  const bfFemale = runBrowserCalc('body-fat-calculator', { gender: 'female', height: 165, waist: 75, neck: 33, hip: 98 }, { hasHeight: true });
+  assert.strictEqual(bfFemale.hipHidden, false);
+  assert.strictEqual(bfFemale.hipRequired, true);
+  assert.ok(parseFloat(bfFemale.result.primary.value) > 20);
+
+  const bfInvalidDelta = runBrowserCalc('body-fat-calculator', { gender: 'male', height: 178, waist: 36, neck: 38, hip: '' }, { hasHeight: true });
+  assert.strictEqual(bfInvalidDelta.errorVisible, true);
+  assert.strictEqual(bfInvalidDelta.result, null);
 });
 
 console.log('====================================================');

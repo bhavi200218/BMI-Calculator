@@ -3,7 +3,7 @@
 > Real BMI provides free, evidence-based health, metabolic, and body composition calculators based on official World Health Organization (WHO) and Centers for Disease Control and Prevention (CDC) standards. All mathematical calculations run client-side in the browser with 100% data privacy and zero server storage.
 
 ## Language Hubs
-- [Real BMI English Hub](https://realbmicalculator.com/en/): Free BMI, BMR, TDEE, body fat, and wellness calculators in English.
+- [Real BMI English Hub](https://realbmicalculator.com/): Free BMI, BMR, TDEE, body fat, and wellness calculators in English.
 - [Real BMI Spanish Hub](https://realbmicalculator.com/es/): Free BMI, BMR, TDEE, body fat, and wellness calculators in Spanish.
 - [Real BMI French Hub](https://realbmicalculator.com/fr/): Free BMI, BMR, TDEE, body fat, and wellness calculators in French.
 - [Real BMI German Hub](https://realbmicalculator.com/de/): Free BMI, BMR, TDEE, body fat, and wellness calculators in German.
@@ -20,7 +20,7 @@
 - [Accurate BMR Calculator](https://realbmicalculator.com/en/bmr-calculator/): Determine basal metabolic resting calorie burn using the clinical Mifflin-St Jeor formula and legacy Harris-Benedict comparison.
 - [TDEE Calculator](https://realbmicalculator.com/en/tdee-calculator/): Compute total daily energy expenditure by pairing resting basal rate with physical activity multipliers from sedentary to extreme athletic conditioning.
 - [Maintenance Calorie Calculator](https://realbmicalculator.com/en/maintenance-calorie-calculator/): Identify exact daily caloric equilibrium to maintain current body weight and stable body composition.
-- [US Navy Body Fat Calculator](https://realbmicalculator.com/en/body-fat-calculator/): Calculate body fat percentage and fat-free mass using validated US Navy circumference formulas for men and women.
+- [US Navy Body Fat Calculator](https://realbmicalculator.com/en/body-fat-calculator/): Calculate body fat percentage and lean mass ratio using US Navy circumference formulas for men and women.
 - [Lean Body Mass Calculator](https://realbmicalculator.com/en/lean-body-mass-calculator/): Estimate fat-free mass using validated clinical Boer, James, and Hume anthropometric equations.
 - [Ideal Body Weight Calculator](https://realbmicalculator.com/en/ideal-weight-calculator/): Evaluate healthy target body weight across peer-reviewed clinical equations: Devine (1974), Robinson (1983), Miller (1983), and Hamwi (1964).
 - [Calorie Target Calculator](https://realbmicalculator.com/en/calorie-calculator/): Plan structured caloric deficits for fat loss or caloric surpluses for lean muscle gain based on individual energy expenditure.
@@ -31,9 +31,9 @@
 - [Body Surface Area Calculator](https://realbmicalculator.com/en/body-surface-area-calculator/): Estimate body surface area (m²) via Mosteller, Du Bois, and Haycock clinical formulas for physiological and metabolic assessment.
 - [Target Heart Rate Zone Calculator](https://realbmicalculator.com/en/heart-rate-zone-calculator/): Determine 5 distinct aerobic and anaerobic cardiovascular training zones based on age-predicted maximum heart rate.
 - [Karvonen Heart Rate Calculator](https://realbmicalculator.com/en/karvonen-heart-rate-calculator/): Calculate individualized heart rate training zones using the Karvonen formula incorporating heart rate reserve (HRR) and resting heart rate.
-- [One Rep Max (1RM) Calculator](https://realbmicalculator.com/en/1rm-calculator/): Safely estimate maximal strength capacity for bench press, squat, and deadlift using validated Epley, Brzycki, Lander, and Lombardi formulas.
-- [Pregnancy Weight Gain Calculator](https://realbmicalculator.com/en/pregnancy-weight-gain-calculator/): Track trimester-specific gestational weight gain curves according to Institute of Medicine (IOM) pre-pregnancy BMI guidelines.
-- [Type 2 Diabetes Risk Calculator (FINDRISC)](https://realbmicalculator.com/en/diabetes-risk-calculator/): Non-invasive Finnish Diabetes Risk Score evaluating age, BMI, waist circumference, physical activity, and diet.
+- [One Rep Max (1RM) Calculator](https://realbmicalculator.com/en/1rm-calculator/): Safely estimate maximal strength capacity for bench press, squat, and deadlift using Epley, Brzycki, and Lander formulas.
+- [Pregnancy Weight Gain Calculator](https://realbmicalculator.com/en/pregnancy-weight-gain-calculator/): Simplified educational tracker scaling the Institute of Medicine (IOM) normal pre-pregnancy BMI singleton 40-week range linearly across weeks 1–40.
+- [Type 2 Diabetes Risk Calculator](https://realbmicalculator.com/en/diabetes-risk-calculator/): Simplified, unvalidated 4-factor educational score using selected lifestyle variables (age, BMI, waist circumference, and physical activity) without diet evaluation or clinical risk diagnosis.
 
 ## In-Depth Guides & Clinical Resources
 - [BMI Chart for Men and Women](https://realbmicalculator.com/en/blog/bmi-chart-for-men-women/): Understand BMI ranges, health categories, and body composition differences across sexes.

@@ -19,6 +19,12 @@ export async function onRequest(context: EventContext): Promise<Response> {
     });
   }
 
+  // 1a. Consolidate /en and /en/ homepage directly into canonical root /
+  if (url.pathname === '/en' || url.pathname === '/en/') {
+    url.pathname = '/';
+    return Response.redirect(url.toString(), 301);
+  }
+
   // 1b. Handle legacy Cloudflare email protection crawler probes with 301 to /en/contact/
   if (url.pathname.startsWith('/cdn-cgi/l/email-protection')) {
     url.hostname = 'realbmicalculator.com';

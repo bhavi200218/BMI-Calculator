@@ -31,56 +31,87 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Science of Dietary Protein Requirements</h2>
-      <p>Dietary protein is unique among the three primary macronutrients. Unlike carbohydrates and dietary fats, which are stored in substantial quantities as glycogen in the liver and skeletal muscle or as triglycerides in adipose depots for future energy mobilization, <strong>the human body maintains no dedicated, non-functional storage depot for amino acids</strong>. Every single gram of protein in your body serves an active, indispensable biological role: structural contractile myofibrils in skeletal muscle, circulating transport immunoglobulins, peptide hormones (such as insulin, glucagon, and growth hormone), neurotransmitters, digestive enzymes, and connective collagen fibers.</p>
+      <h2>Why Dietary Protein Needs Vary Beyond the Basic 0.8 g/kg Minimum</h2>
+      <p>Among carbohydrates, fats, and proteins, dietary protein is unique because the human body maintains no idle, dedicated amino acid storage depot. Carbohydrates store as liver and muscle glycogen and fats store in adipose tissue, whereas body proteins are always doing active biological work: skeletal muscle contraction, immune antibodies, peptide hormones (such as insulin), digestive enzymes, and structural collagen.</p>
+      <p>The standard Recommended Dietary Allowance (RDA) of <strong>0.8 g/kg/day</strong> was designed as a minimum nitrogen-balance floor to prevent deficiency in sedentary adults—not as an optimal target for preserving lean muscle during exercise, aging, or calorie restriction.</p>
 
-      <h2>Evidence-Based Protein Intake Guidelines by Population</h2>
+      <h2>Evidence-Based Daily Protein Targets by Goal (With 75 kg Example)</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Population Cohort</th>
+              <th class="p-3 border border-[#e6e6e6]">Cohort / Goal</th>
               <th class="p-3 border border-[#e6e6e6] font-mono text-[#464feb] font-bold">Daily Target (g/kg)</th>
-              <th class="p-3 border border-[#e6e6e6]">Daily Grams for 75 kg Adult</th>
-              <th class="p-3 border border-[#e6e6e6]">Primary Physiological Objective</th>
+              <th class="p-3 border border-[#e6e6e6]">75 kg Adult Daily Grams</th>
+              <th class="p-3 border border-[#e6e6e6]">Supporting Research Context</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Sedentary Adult Baseline (RDA)</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Sedentary Baseline (RDA)</td>
               <td class="p-3 border border-[#e6e6e6] font-mono">0.8 – 1.0 g/kg</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono">60 – 75 grams</td>
-              <td class="p-3 border border-[#e6e6e6]">Prevention of nitrogen deficit and basic enzymatic maintenance</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono">60 – 75 g/day</td>
+              <td class="p-3 border border-[#e6e6e6]">Minimum nitrogen-balance threshold for inactive adults</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-emerald-600 font-bold">Resistance Athletes (Hypertrophy / Strength)</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold text-emerald-600 font-bold">Resistance Training &amp; Muscle Gain</td>
               <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">1.6 – 2.2 g/kg</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">120 – 165 grams</td>
-              <td class="p-3 border border-[#e6e6e6]">Maximizing fractional synthetic rate of skeletal muscle protein</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">120 – 165 g/day</td>
+              <td class="p-3 border border-[#e6e6e6]">Morton et al. (2018) meta-analysis found FFM gains plateau around ~1.62 g/kg/day</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-blue-500 font-bold">Active Fat Loss (Calorie Deficit)</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-blue-500">1.8 – 2.4 g/kg</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-blue-500">135 – 180 grams</td>
-              <td class="p-3 border border-[#e6e6e6]">Preventing skeletal muscle proteolysis during hypocaloric dieting</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold text-blue-500 font-bold">Fat Loss / Calorie Deficit</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-blue-500">1.6 – 2.2 g/kg</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-blue-500">120 – 165 g/day</td>
+              <td class="p-3 border border-[#e6e6e6]">Protects skeletal muscle and improves fullness during energy restriction</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold text-amber-600 font-bold">Older Adults (Ages 65+)</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-amber-600">1.2 – 1.5 g/kg</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-amber-600">90 – 112 grams</td>
-              <td class="p-3 border border-[#e6e6e6]">Overcoming age-related anabolic resistance; sarcopenia prevention</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-amber-600">1.0 – 1.2+ g/kg</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-amber-600">75 – 90+ g/day</td>
+              <td class="p-3 border border-[#e6e6e6]">PROT-AGE Study Group (Bauer et al., 2013): &ge; 1.2 g/kg if exercising</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>The Leucine Trigger and Muscle Protein Synthesis (MPS)</h2>
-      <p>Muscle mass is governed by the dynamic equilibrium between <strong>Muscle Protein Synthesis (MPS)</strong> and <strong>Muscle Protein Breakdown (MPB)</strong>. To stimulate MPS, meal ingestion must achieve the <strong>"Leucine Threshold"</strong> (approximately 2.5 to 3.0 grams of leucine per meal), which directly triggers the mTORC1 signaling cascade inside muscle cells.</p>
+      <h2>What the Morton (2018) Meta-Analysis Showed About Muscle Growth</h2>
+      <p>To pinpoint where extra protein stops yielding additional muscle gain, Morton et al. (<em>Br J Sports Med</em> 2018; PMID: 28698222) analyzed 49 randomized controlled trials encompassing 1,863 healthy adults performing resistance exercise. Protein supplementation reliably enhanced fat-free mass and one-repetition-maximum strength gains, with a breakpoint analysis identifying <strong>~1.62 g/kg/day</strong> as the threshold beyond which additional protein produced little further hypertrophy—while intakes up to 2.2 g/kg remain practical during steep fat-loss phases (Helms et al., 2014).</p>
+
+      <h2>Meal Distribution, Leucine &amp; Practical Food Portions</h2>
+      <p>Rather than loading 90 grams of protein into dinner alone while eating almost none at breakfast, spreading daily intake evenly across 3–4 meals helps trigger muscle protein synthesis reliably (especially targeting roughly <strong>25–35 g of quality protein</strong>—roughly 0.4 g/kg per meal—containing 2–3 g of essential L-leucine):</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Lean poultry or fish (120 g cooked):</strong> ~30–34 g complete protein</li>
+        <li><strong>Plain Greek yogurt (200 g) + chia/hemp seeds:</strong> ~22–25 g protein</li>
+        <li><strong>3 whole eggs + 100 g egg whites:</strong> ~29 g protein</li>
+        <li><strong>Extra-firm tofu or tempeh (170 g):</strong> ~20–30 g plant protein</li>
+        <li><strong>Cooked lentils + quinoa bowl (1.5 cups combined) + edamame:</strong> ~25–28 g complementary plant protein</li>
+      </ul>
+
+      <h2>Sizing Protein When Carrying Significant Excess Body Fat</h2>
+      <p>Multiplying total scale weight by 2.0 g/kg can push protein excessively high for someone weighing 125 kg with 40% body fat. In that case, basing protein on <strong>estimated Lean Body Mass</strong> (for instance 1.8–2.2 g/kg LBM) or <strong>height-based Ideal Body Weight</strong> provides plenty of amino acids for lean tissue protection without crowding out dietary fiber and healthy fats.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Does eating 1.6–2.0 g/kg of protein harm healthy kidneys?</h3>
+          <p>Clinical literature shows no evidence that higher-protein diets impair kidney function in adults with healthy kidneys. However, individuals diagnosed with pre-existing chronic kidney disease (non-dialysis) often require personalized protein limits set by their nephrologist or dietitian.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Is plant protein effective for building muscle compared with dairy or meat?</h3>
+          <p>Yes—provided total daily protein reaches ~1.6+ g/kg and leucine-rich plant sources (soy, tofu, tempeh, seitan, pea/rice protein blends, or generous legume-grain pairings) are distributed across meals.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Do I need a protein shake immediately within 30 minutes of lifting?</h3>
+          <p>Total daily protein matters far more than a narrow 30-minute "anabolic window." Having a balanced protein-rich meal within roughly 2 hours before or after training covers muscle recovery effectively.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Morton RW, et al. <em>A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training.</em> Br J Sports Med 2018; 52(6):376-384. PMID: 28698222.</li>
-        <li>Bauer J, et al. <em>Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group.</em> J Am Med Dir Assoc 2013; 14(8):542-559. PMID: 23867520.</li>
+        <li>Morton RW, Murphy KT, McKellar SR, et al. <em>A systematic review, meta-analysis and meta-regression of the effect of protein supplementation on resistance training-induced gains in muscle mass and strength in healthy adults.</em> Br J Sports Med 2018; 52(6):376-384. PMID: 28698222.</li>
+        <li>Bauer J, Biolo G, Cederholm T, et al. <em>Evidence-based recommendations for optimal dietary protein intake in older people: a position paper from the PROT-AGE Study Group.</em> J Am Med Dir Assoc 2013; 14(8):542-559. PMID: 23867520.</li>
+        <li>Helms ER, Aragon AA, Fitschen PJ. <em>Evidence-based recommendations for natural bodybuilding contest preparation: nutrition and supplementation.</em> J Int Soc Sports Nutr 2014; 11:20. PMID: 24864135.</li>
       </ul>
 `,
       "hi": `
@@ -185,72 +216,91 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Thermodynamics of Macronutrient Caloric Density: The Atwater 4-4-9 Rule</h2>
-      <p>Every calorie in human food originates from three core macronutrients, plus alcohol. Wilbur Atwater established the bomb-calorimetry energy densities:</p>
+      <h2>The Atwater 4-4-9 Energy Density Rule &amp; AMDR Baselines</h2>
+      <p>Every food calorie comes from macronutrients (plus 7 kcal/g from alcohol if consumed). Using Wilbur Atwater's physiological fuel factors, nutrition labels and macro calculators convert gram targets to calories and back:</p>
       <ul>
-        <li><strong>Protein:</strong> 4.0 kcal per gram</li>
-        <li><strong>Carbohydrate:</strong> 4.0 kcal per gram</li>
-        <li><strong>Dietary Fat:</strong> 9.0 kcal per gram (more than double the energy density)</li>
+        <li><strong>Protein:</strong> 4 kcal per gram (tissue repair, enzymes, immune function, fullness)</li>
+        <li><strong>Carbohydrates:</strong> 4 kcal per gram (primary glycogen fuel for brain and high-intensity exercise)</li>
+        <li><strong>Dietary Fat:</strong> 9 kcal per gram (cell membranes, fat-soluble vitamins A, D, E, K, and hormone synthesis)</li>
       </ul>
+      <p>For general adult populations, the National Academies (IOM) established <strong>Acceptable Macronutrient Distribution Ranges (AMDR)</strong> of <strong>45%–65% carbohydrates</strong>, <strong>20%–35% dietary fat</strong>, and <strong>10%–35% protein</strong>. Meanwhile, joint sports nutrition guidelines (Thomas, Erdman &amp; Burke, 2016; PMID: 26920240) recommend sizing protein (1.2–2.0 g/kg) and carbs (3–12 g/kg depending on training demand) relative to body weight rather than relying blindly on fixed percentages.</p>
 
-      <h2>Evidence-Based Macronutrient Split Templates</h2>
+      <h2>Common Macronutrient Distribution Frameworks</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Dietary Strategy</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Protein %</th>
-              <th class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">Carbohydrate %</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Dietary Fat %</th>
-              <th class="p-3 border border-[#e6e6e6]">Common Practical Application</th>
+              <th class="p-3 border border-[#e6e6e6]">Approach</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Protein</th>
+              <th class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">Carbohydrate</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Fat</th>
+              <th class="p-3 border border-[#e6e6e6]">Best-Suited Use Case</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6] font-mono">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-[#464feb]">Balanced Athletic (Zone)</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500">30%</td>
-              <td class="p-3 border border-[#e6e6e6] text-amber-600">40%</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600">30%</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">General fitness, sports conditioning, sustained satiety</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-[#464feb]">Balanced Everyday Fitness</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500">25%–30%</td>
+              <td class="p-3 border border-[#e6e6e6] text-amber-600">40%–45%</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-600">25%–30%</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">General wellness, mixed strength + walking, steady energy</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">High-Carb Endurance</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500">20%</td>
-              <td class="p-3 border border-[#e6e6e6] text-amber-600">55–60%</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600">20–25%</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Marathon runners, cyclists, glycogen replenishment</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Endurance Fueling</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500">18%–22%</td>
+              <td class="p-3 border border-[#e6e6e6] text-amber-600">50%–60%</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-600">20%–25%</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Distance running, cycling, swimming, high-volume cardio</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-emerald-600 font-bold">Bodybuilding / Cutting</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">35–40%</td>
-              <td class="p-3 border border-[#e6e6e6] text-amber-600">35–40%</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600">20–25%</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Maximal muscle sparing during aggressive fat loss</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-emerald-600 font-bold">Lean-Preserving Cut</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">30%–35%</td>
+              <td class="p-3 border border-[#e6e6e6] text-amber-600">35%–45%</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-600">20%–30%</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Calorie deficits aiming to keep muscle mass &amp; satiety high</td>
             </tr>
           </tbody>
         </table>
-        <p class="text-xs text-[var(--muted-foreground)] mt-2">Note: Individual macronutrient requirements vary according to age, biological sex, activity level, and metabolic goals. These templates serve as practical reference frameworks rather than universally optimal distributions.</p>
       </div>
 
-      <h2>Step-by-Step Gram Calculation for a 2,000 kcal Target (40/30/30 Split)</h2>
+      <h2>Two Worked Calculation Methods: Fixed Ratio vs. Protein-First</h2>
+      <p><strong>Method 1 — Fixed 30/40/30 Split at 2,000 kcal/day:</strong></p>
       <ul>
-        <li><strong>Protein (30%):</strong> <code>(2,000 &times; 0.30) / 4 kcal/g = 600 / 4 = 150 grams</code></li>
-        <li><strong>Carbs (40%):</strong> <code>(2,000 &times; 0.40) / 4 kcal/g = 800 / 4 = 200 grams</code></li>
-        <li><strong>Fat (30%):</strong> <code>(2,000 &times; 0.30) / 9 kcal/g = 600 / 9 = 67 grams</code></li>
+        <li><strong>Protein (30%):</strong> <code>(2,000 &times; 0.30) / 4 = 600 / 4 = <strong>150 g</strong></code></li>
+        <li><strong>Carbs (40%):</strong> <code>(2,000 &times; 0.40) / 4 = 800 / 4 = <strong>200 g</strong></code></li>
+        <li><strong>Fat (30%):</strong> <code>(2,000 &times; 0.30) / 9 = 600 / 9 = 66.67 g &approx; <strong>67 g</strong></code> <em>(rounding up adds ~3 kcal across total macros: 150&times;4 + 200&times;4 + 67&times;9 = 2,003 kcal)</em></li>
+      </ul>
+      <p><strong>Method 2 — "Protein-First &amp; Fat-Floor" Method (70 kg Active Adult at 2,200 kcal/day):</strong></p>
+      <ol class="space-y-1.5 my-3">
+        <li><strong>Anchor Protein by Body Weight:</strong> Set 1.6 g/kg &rarr; <code>70 &times; 1.6 = <strong>112 g protein</strong></code> (<code>112 &times; 4 = 448 kcal</code>).</li>
+        <li><strong>Set Healthy Fat Floor:</strong> Avoid dropping chronically under ~20% calories or ~0.6–0.8 g/kg (Thomas et al., 2016 cautions against very-low-fat diets under 15%). At 0.8 g/kg &rarr; <code>70 &times; 0.8 = <strong>56 g fat</strong></code> (<code>56 &times; 9 = 504 kcal</code>, or ~23% of total calories).</li>
+        <li><strong>Fill Remaining Calories With Carbs &amp; Fiber:</strong> Remaining calories = <code>2,200 - 448 - 504 = 1,248 kcal</code> &rarr; <code>1,248 / 4 = <strong>312 g carbohydrates</strong></code> to fuel daily movement and gym output.</li>
+      </ol>
+
+      <h2>Food Quality Still Matters Inside Your Macros</h2>
+      <p>Two meals can hit identical macro numbers while delivering wildly different fiber, potassium, magnesium, and fullness. Build most daily targets from minimally processed foods:</p>
+      <ul class="my-3 space-y-1.5 list-disc pl-5 text-sm">
+        <li><strong>Protein Staples:</strong> Chicken, fish, eggs, Greek yogurt, cottage cheese, tofu, tempeh, edamame, lentils.</li>
+        <li><strong>Fiber-Rich Carbs:</strong> Oats, potatoes, brown/basmati rice, quinoa, chickpeas, berries, apples, leafy greens (aiming for ~25–38 g daily fiber).</li>
+        <li><strong>Unsaturated Fats:</strong> Extra-virgin olive oil, avocados, walnuts, chia/flax seeds, and fatty fish (salmon, mackerel, sardines).</li>
       </ul>
 
-      <h2>Selecting High-Quality Whole Foods for Each Macronutrient</h2>
-      <p>Hitting your target macronutrient distribution is most effective when prioritized through nutrient-dense, minimally processed whole foods:</p>
-      <ul class="my-3 space-y-1.5 list-disc pl-5 text-sm">
-        <li><strong>Quality Protein Sources:</strong> Poultry, wild fish, eggs, Greek yogurt, and lean beef supply complete essential amino acid profiles. Plant sources such as tofu, tempeh, lentils, and legumes provide complementary amino acids and dietary fiber to support muscle protein synthesis and satiety.</li>
-        <li><strong>Complex Carbohydrate Sources:</strong> Rolled oats, brown rice, quinoa, sweet potatoes, legumes, and fresh berries provide sustained glycogen replenishment alongside dietary fiber for glycemic stability.</li>
-        <li><strong>Healthy Dietary Fats:</strong> Extra virgin olive oil and avocados deliver heart-healthy monounsaturated fatty acids (oleic acid), while fatty fish (salmon, sardines), flaxseeds, and walnuts provide essential omega-3 polyunsaturated fatty acids (EPA, DHA, and ALA) critical for cardiovascular and cellular function.</li>
-      </ul>
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Do I need to hit exact macro grams to the single gram every day?</h3>
+          <p>No. Staying within roughly &plusmn;5–10 grams on protein and fat and within &plusmn;50–100 kcal on total calories across your weekly average produces essentially identical body-composition outcomes without food stress.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Are higher-carb or lower-carb splits better for losing weight?</h3>
+          <p>When daily calories and daily protein are matched, both balanced-carb and lower-carb splits drive similar fat loss over months. Choose whichever carb-to-fat balance keeps your energy, workout quality, and long-term adherence steadiest.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-2">
         <li class="my-1.5"><a href="https://naldc.nal.usda.gov/catalog/IND43894451" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">Atwater WO. <em>Principles of Nutrition and Nutritive Value of Food.</em> USDA Farmers' Bulletin 1902; 142 &rarr;</a></li>
-        <li class="my-1.5"><a href="https://pubmed.ncbi.nlm.nih.gov/26920240/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">Thomas DT, Erdman KA, Burke LM. <em>Position of the Academy of Nutrition and Dietetics: Nutrition and Athletic Performance.</em> J Acad Nutr Diet 2016; 116(3):501-528 (PMID: 26920240) &rarr;</a></li>
+        <li class="my-1.5"><a href="https://pubmed.ncbi.nlm.nih.gov/26920240/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">Thomas DT, Erdman KA, Burke LM. <em>Position of the Academy of Nutrition and Dietetics, Dietitians of Canada, and ACSM: Nutrition and Athletic Performance.</em> J Acad Nutr Diet 2016; 116(3):501-528 (PMID: 26920240) &rarr;</a></li>
       </ul>
 `,
       "hi": `
@@ -362,53 +412,74 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Physiology of Human Fluid Balance</h2>
-      <p>Water constitutes approximately 55% to 65% of adult human body mass (~73% of lean muscle tissue, ~10% of adipose tissue). The National Academies of Sciences, Engineering, and Medicine (NASEM) established baseline adequate fluid intakes:</p>
+      <h2>Daily Fluid Needs: Why "8 Glasses" Is Only a Rough Average</h2>
+      <p>Water makes up roughly 55% to 65% of adult body weight (~73% of lean muscle tissue versus ~10% of adipose tissue), driving blood volume, thermoregulation, kidney filtration, and nutrient transport. Yet the popular "8 glasses of 8 ounces" slogan (~1.9 liters) overlooks body size, climate, sweat losses, and water already present in meals.</p>
+      <p>To establish population-wide benchmarks, the <strong>National Academies of Sciences, Engineering, and Medicine (NASEM, 2005)</strong> defined Adequate Intake (AI) levels for total daily water—including plain water, all beverages, and food moisture (which typically supplies roughly 20% of total fluid intake):</p>
       <ul>
-        <li><strong>Adult Men:</strong> 3.7 liters (125 oz) total daily fluid (including ~20% from food)</li>
-        <li><strong>Adult Women:</strong> 2.7 liters (91 oz) total daily fluid (including ~20% from food)</li>
+        <li><strong>Adult Men:</strong> <strong>3.7 liters (125 oz)</strong> total water daily (~3.0 liters from beverages and ~0.7 liters from foods like fruits, vegetables, and soups).</li>
+        <li><strong>Adult Women:</strong> <strong>2.7 liters (91 oz)</strong> total water daily (~2.2 liters from beverages and ~0.5 liters from foods).</li>
       </ul>
 
-      <h2>The Weight-Based Hydration Formula</h2>
-      <p>Sports science researchers use the validated body weight equation: <strong>30 to 35 mL of water per kilogram of body weight daily</strong> (plus 500 mL per hour of vigorous sweat exercise).</p>
+      <h2>Body-Weight Fluid Calculation &amp; Exercise Sweat Replacement</h2>
+      <p>For personalized baseline targets, sports dietitians commonly estimate daily fluid needs at <strong>30 to 35 mL per kilogram of body weight</strong> (centered near <code>Weight in kg &times; 0.033 liters</code>), adjusted upward for heat and training sweat:</p>
       <div class="my-4 p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)] font-mono text-sm">
-        <code>Daily Fluid Target (Liters) = Body Weight (kg) &times; 0.033</code>
+        <code>Baseline Daily Fluid (Liters) = Body Weight (kg) &times; 0.033</code>
       </div>
-      <p>For a 70 kg individual: <code>70 &times; 0.033 = 2.3 liters of pure drinking fluid daily</code>.</p>
+      <p><strong>Worked Example (75 kg Runner):</strong></p>
+      <ol class="space-y-1.5 my-3">
+        <li><strong>Baseline Fluid:</strong> <code>75 &times; 0.033 = <strong>2.48 liters/day</strong></code> on a rest day in mild weather.</li>
+        <li><strong>Sweat-Loss Check:</strong> Weigh yourself without extra clothes before and after a 60-minute warm-weather run. If scale weight drops by 0.8 kg (roughly 800 mL of sweat loss) and you drank nothing during the run, replace ~1.0–1.2 L over the next 2–3 hours alongside normal salty foods so total daily fluid reaches ~3.5–3.7 L.</li>
+      </ol>
 
-      <h2>Armstrong Urine Color Scale for Real-Time Hydration</h2>
+      <h2>Armstrong Urine Color Chart for Practical Self-Monitoring</h2>
+      <p>Dr. Lawrence Armstrong and colleagues validated morning/daytime urine color against urine osmolality and specific gravity as an accessible hydration check (<em>Int J Sport Nutr</em> 1998; PMID: 9841955):</p>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Urine Shade</th>
-              <th class="p-3 border border-[#e6e6e6]">Hydration Status</th>
-              <th class="p-3 border border-[#e6e6e6]">Recommended Action</th>
+              <th class="p-3 border border-[#e6e6e6]">Urine Color Cue</th>
+              <th class="p-3 border border-[#e6e6e6]">Practical Hydration State</th>
+              <th class="p-3 border border-[#e6e6e6]">Sensible Adjustment</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-emerald-600 font-bold">Pale Straw / Clear Lemonade</td>
-              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Optimal Euhydration</td>
-              <td class="p-3 border border-[#e6e6e6]">Maintain current fluid intake schedule</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold text-emerald-600 font-bold">Pale Straw / Light Lemonade</td>
+              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Well Hydrated</td>
+              <td class="p-3 border border-[#e6e6e6]">Keep your regular beverage pacing with meals and thirst</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold text-amber-600 font-bold">Dark Yellow / Apple Juice</td>
-              <td class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">Mild Dehydration (1–2% body mass deficit)</td>
-              <td class="p-3 border border-[#e6e6e6]">Drink 500 mL of water immediately</td>
+              <td class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">Mild Fluid Deficit</td>
+              <td class="p-3 border border-[#e6e6e6]">Drink 400–600 mL water steadily over the next 1–2 hours</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-rose-600 font-bold">Amber / Tea Colored</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Severe Clinical Hypohydration</td>
-              <td class="p-3 border border-[#e6e6e6]">Rehydrate immediately with balanced water and electrolytes</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold text-rose-600 font-bold">Amber / Brownish (Persistent)</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">Pronounced Dehydration (or medical signal)</td>
+              <td class="p-3 border border-[#e6e6e6]">Rehydrate with fluids + electrolytes; seek medical care if accompanied by dizziness or fever</td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <h2>Safety Note: Avoid Over-Hydrating Plain Water (Hyponatremia)</h2>
+      <p>Drinking huge volumes of plain water blindly—especially during slow marathons, hiking in heat, or without sodium replacement—can dilute blood sodium dangerously (exercise-associated hyponatremia). Let thirst guide fluid pacing during moderate activities, keep urine pale straw rather than crystal clear all day, and pair multi-hour heavy sweating with electrolyte-containing drinks or salted foods. Also note that B-complex vitamins (especially riboflavin) naturally turn urine bright neon yellow without signaling dehydration.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Do coffee and tea count toward daily fluid intake?</h3>
+          <p>Yes. Habitual moderate intake of coffee and tea contributes meaningfully to daily hydration rather than acting as strong diuretics in regular drinkers, alongside broths, milk, and water-rich produce.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Do people with kidney or heart failure follow standard 35 mL/kg fluid formulas?</h3>
+          <p>No. Weight-based hydration formulas apply to generally healthy adults. Individuals with heart failure, edema, or dialysis-dependent kidney disease frequently require strict physician-prescribed daily fluid caps.</p>
+        </div>
+      </div>
+
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Armstrong LE, et al. <em>Urinary indices during dehydration, exercise, and rehydration.</em> Int J Sport Nutr 1998; 8(4):345-355. PMID: 9841955.</li>
+        <li>Armstrong LE, Soto JA, Hacker FT Jr, et al. <em>Urinary indices during dehydration, exercise, and rehydration.</em> Int J Sport Nutr 1998; 8(4):345-355. PMID: 9841955.</li>
         <li>National Academies of Sciences, Engineering, and Medicine (NASEM). <em>Dietary Reference Intakes for Water, Potassium, Sodium, Chloride, and Sulfate.</em> Washington, DC: The National Academies Press, 2005.</li>
       </ul>
 `,
@@ -511,46 +582,98 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>What is Body Surface Area (BSA) and Why Does It Matter?</h2>
-      <p>In clinical oncology, nephrology, and pediatric critical care, dosing narrow-therapeutic-index drugs based on weight alone leads to severe toxicity in obese patients or ineffective underdosing in slender patients. <strong>Body Surface Area (BSA)</strong>—the measured or calculated surface area of the human body expressed in square meters (m²)—correlates far more closely with cardiac output, renal blood flow, and basal metabolic rate than simple body mass.</p>
+      <h2>What Is Body Surface Area (BSA) and Why Do Clinicians Measure It?</h2>
+      <p>Body Mass Index divides weight by height squared to screen body weight categories, whereas <strong>Body Surface Area (BSA)</strong> estimates the total external skin surface area of the human body in square meters (m²). In oncology, cardiology, pediatrics, and burn physiology, physiological processes like cardiac output, resting metabolic heat loss, and glomerular filtration rate often correlate more consistently with BSA than with raw kilogram body weight alone.</p>
+      <p>When dosing drugs with a narrow margin between therapeutic benefit and toxicity, scaling by BSA avoids dangerously under-dosing taller lean patients or over-dosing shorter patients compared with crude flat adult doses.</p>
 
-      <h2>The Two Universal BSA Formulas Compared</h2>
+      <h2>Mosteller (1987) vs. Du Bois &amp; Du Bois (1916) Formulas</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
               <th class="p-3 border border-[#e6e6e6]">Formula</th>
               <th class="p-3 border border-[#e6e6e6] font-mono text-[#464feb] font-bold">Mathematical Equation</th>
-              <th class="p-3 border border-[#e6e6e6]">Primary Application</th>
+              <th class="p-3 border border-[#e6e6e6]">Why Clinicians Use It</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold text-[#464feb]">Mosteller Formula (1987)</td>
               <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-[#464feb]">BSA (m²) = &radic;([Height (cm) &times; Weight (kg)] / 3600)</td>
-              <td class="p-3 border border-[#e6e6e6]">Universal modern reference standard, simple to compute, widely validated</td>
+              <td class="p-3 border border-[#e6e6e6]">Published in NEJM (1987); needs only simple multiplication, division, and one square root, minimizing bedside calculation errors</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Du Bois &amp; Du Bois (1916)</td>
               <td class="p-3 border border-[#e6e6e6] font-mono">BSA (m²) = 0.007184 &times; Weight(kg)<sup>0.425</sup> &times; Height(cm)<sup>0.725</sup></td>
-              <td class="p-3 border border-[#e6e6e6]">Historical gold standard derived from coated paper whole-body wrap studies</td>
+              <td class="p-3 border border-[#e6e6e6]">Historical foundational standard requiring fractional exponents; remains a classic academic benchmark</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Step-by-Step Mosteller Calculation</h2>
-      <p>For an adult male with height 175 cm and weight 70 kg:</p>
-      <ul>
-        <li><code>Height &times; Weight = 175 &times; 70 = 12,250</code></li>
-        <li><code>12,250 / 3600 = 3.4028</code></li>
-        <li><code>&radic;3.4028 = 1.84 m² (Standard adult average is ~1.73 m²)</code></li>
+      <h2>Worked Calculation Comparison Across 3 Adult Body Sizes</h2>
+      <p><strong>Step-by-step Mosteller example (175 cm, 70 kg):</strong></p>
+      <ol class="space-y-1 my-3">
+        <li>Multiply height and weight: <code>175 &times; 70 = 12,250</code>.</li>
+        <li>Divide by 3,600 (metric normalization constant; if using inches and pounds, divide by 3,131): <code>12,250 / 3,600 = 3.4028</code>.</li>
+        <li>Take the square root: <code>&radic;3.4028 = <strong>1.84 m²</strong></code> (Du Bois computes <code>1.85 m²</code> for the same adult).</li>
+      </ol>
+      <div class="my-5 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
+              <th class="p-3 border border-[#e6e6e6]">Profile</th>
+              <th class="p-3 border border-[#e6e6e6] text-[#464feb]">Mosteller BSA</th>
+              <th class="p-3 border border-[#e6e6e6]">Du Bois BSA</th>
+              <th class="p-3 border border-[#e6e6e6]">Difference</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#e6e6e6] font-mono">
+            <tr>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Petite Adult (160 cm, 52 kg)</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold text-[#464feb]">1.52 m²</td>
+              <td class="p-3 border border-[#e6e6e6]">1.53 m²</td>
+              <td class="p-3 border border-[#e6e6e6]">0.01 m²</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Average Adult (175 cm, 70 kg)</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold text-[#464feb]">1.84 m²</td>
+              <td class="p-3 border border-[#e6e6e6]">1.85 m²</td>
+              <td class="p-3 border border-[#e6e6e6]">0.01 m²</td>
+            </tr>
+            <tr>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Tall / Heavy Adult (190 cm, 105 kg)</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold text-[#464feb]">2.35 m²</td>
+              <td class="p-3 border border-[#e6e6e6]">2.33 m²</td>
+              <td class="p-3 border border-[#e6e6e6]">0.02 m²</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Where BSA Is Applied—and Where Limits Apply</h2>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Cardiac Index &amp; Kidney Indexing:</strong> Echocardiography normalizes cardiac output by BSA (Cardiac Index = Cardiac Output / BSA), and estimated GFR lab reports normalize filtration to a standard <code>1.73 m²</code> reference surface area.</li>
+        <li><strong>Chemotherapy &amp; Pediatric Dosing:</strong> Many systemic oncology regimens use mg/m² tables, though modern protocols note exceptions in severe obesity (where actual weight can overestimate metabolically clearing lean tissue, so oncology teams follow specific clinical capping or pharmacokinetic guidelines).</li>
+        <li><strong>Educational Scope Only:</strong> Online BSA calculators help students, patients reading lab reports, and health learners understand the math behind <code>m²</code> metrics; medication dosages must always be calculated and verified by a licensed physician or clinical pharmacist.</li>
       </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Why is 1.73 m² printed on kidney blood test (eGFR) lab reports?</h3>
+          <p>Lab equations normalize estimated glomerular filtration rate (mL/min/1.73 m²) to a historical average adult BSA of 1.73 m² so kidney filtration scores can be compared consistently across people of different heights and weights.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Does losing fat lower Body Surface Area?</h3>
+          <p>Yes, gently—because BSA depends on the square root of weight times height. Dropping from 90 kg to 75 kg at 175 cm lowers Mosteller BSA from 2.09 m² to 1.91 m², reflecting smaller body surface volume.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Mosteller RD. <em>Simplified calculation of body-surface area.</em> N Engl J Med 1987; 317(17):1098. PMID: 3657876.</li>
-        <li>Du Bois D, Du Bois EF. <em>A formula to estimate the approximate surface area if height and weight be known.</em> Arch Intern Med 1916; 17(6):863-871.</li>
+        <li>Du Bois D, Du Bois EF. <em>A formula to estimate the approximate surface area if height and weight be known.</em> Arch Intern Med 1916; 17(6):863-871. PMID: 2520314.</li>
       </ul>
 `,
       "hi": `
@@ -1373,58 +1496,79 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Physiology of Progressive Mechanical Overload</h2>
-      <p>Resistance training—whether performed using free weights, cable machines, resistance bands, or bodyweight calisthenics—is the most potent non-pharmacological stimulus for preserving and augmenting human lean body mass. When skeletal muscle fibers contract against an external gravitational load, mechanosensors embedded in the sarcolemma (specifically focal adhesion kinases and costameres) transduce mechanical force into intracellular biochemical signals.</p>
-      <p>This biomechanical transduction upregulates the <strong>mechanistic target of rapamycin complex 1 (mTORC1)</strong> pathway. Active mTORC1 phosphorylates downstream effectors (p70S6K and 4E-BP1), initiating ribosome biogenesis and accelerating <strong>Muscle Protein Synthesis (MPS)</strong>. Over a typical 24- to 48-hour recovery window, when sufficient essential amino acids (notably L-leucine) are present in the bloodstream, muscle protein synthesis exceeds muscle protein breakdown (MPB), resulting in positive net nitrogen balance and skeletal muscle hypertrophy.</p>
+      <h2>How Mechanical Tension Drives Muscle Growth (MPS)</h2>
+      <p>Resistance training—using barbells, dumbbells, machines, resistance bands, or bodyweight exercises—is the primary stimulus for building and keeping skeletal muscle mass. When muscle fibers contract forcefully against resistance near fatigue, cellular mechanosensors activate the <strong>mTORC1 pathway</strong>, elevating <strong>Muscle Protein Synthesis (MPS)</strong> over the next 24 to 48 hours (Phillips, 2014; PMID: 24791918). Paired with adequate daily dietary protein, repeated lifting cycles produce positive net muscle accretion and stronger connective tissue.</p>
 
-      <h2>How Muscle Mass Protects Resting Metabolic Rate (BMR) During Fat Loss</h2>
-      <p>During caloric deficits, the human body inevitably draws upon both adipose stores and functional lean tissue for energy. Without resistance training, up to <strong>25% to 35% of total lost scale weight comes from metabolically active skeletal muscle</strong>.</p>
-      <p>Because each kilogram of skeletal muscle burns approximately 13 kcal/day at rest (compared to only 4.5 kcal/day per kilogram of adipose tissue), losing muscle mass causes a permanent downturn in Basal Metabolic Rate (BMR), paving the way for the dreaded "rebound weight gain" cycle. Heavy resistance training provides the essential neuromuscular stimulus that signals the body to preserve muscle tissue while oxidizing fat reserves almost exclusively.</p>
+      <h2>The True Role of Muscle &amp; Lifting in Resting Metabolism</h2>
+      <p>Many fitness myths exaggerate resting calorie burn from muscle—promising "500 extra calories per day" from a few pounds of muscle. In reality, mechanistic organ-tissue research by Elia (1992) and Wang et al. estimates resting metabolic expenditure of skeletal muscle at roughly <strong>13 kcal per kilogram per day</strong> versus roughly <strong>4.5 kcal/kg/day</strong> for adipose tissue.</p>
+      <p>That means gaining 3 kg of pure skeletal muscle adds ~39 kcal/day at strict bed rest—useful, yet modest on its own. So why does resistance training transform body composition? Because of three combined effects:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Preserves Muscle During Fat Loss:</strong> Dieting without lifting causes a noticeable share (often a quarter or more) of lost scale weight to come from lean mass rather than body fat. Progressive resistance training signals your body to retain skeletal muscle while pulling energy preferentially from adipose tissue.</li>
+        <li><strong>Direct Workout + Recovery Burn:</strong> Three to four full-body lifting sessions expend energy during training itself plus post-workout protein remodeling.</li>
+        <li><strong>Improves Glucose Disposal:</strong> Skeletal muscle acts as the body's primary glycogen sink after carbohydrate meals, supporting healthier insulin sensitivity.</li>
+      </ul>
 
-      <h2>Key Exercise Variables for Hypertrophy and Strength</h2>
+      <h2>Training Variables: What Volume &amp; Load Evidence Shows</h2>
+      <p>In a meta-analysis of 15 studies (34 treatment groups), Schoenfeld et al. (<em>J Sports Sci</em> 2017; PMID: 27433992) documented a graded dose-response between weekly working sets per muscle group and muscle growth: reaching <strong>10+ hard sets per muscle group per week</strong> yielded meaningfully greater hypertrophy (~9.8% average gain across categorized trials) than under 5 sets (~5.4%) or 5–9 sets (~6.6%), provided recovery stays adequate.</p>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Training Parameter</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Strength Focus</th>
-              <th class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Hypertrophy (Muscle Growth)</th>
-              <th class="p-3 border border-[#e6e6e6]">Physiological Mechanism</th>
+              <th class="p-3 border border-[#e6e6e6]">Training Variable</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Maximal Strength Focus</th>
+              <th class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">Hypertrophy Focus</th>
+              <th class="p-3 border border-[#e6e6e6]">Practical Application</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Intensity (% of 1RM)</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-blue-500">&ge; 85% 1RM</td>
-              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-emerald-600">65% – 80% 1RM</td>
-              <td class="p-3 border border-[#e6e6e6]">Higher loads recruit high-threshold Type IIx motor units</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Load (% of 1RM)</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-blue-500">&ge; 80%–85% 1RM</td>
+              <td class="p-3 border border-[#e6e6e6] font-mono font-bold text-emerald-600">60%–80% 1RM</td>
+              <td class="p-3 border border-[#e6e6e6]">Both heavy and moderate loads build muscle if sets end 1–3 reps shy of failure</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Repetition Range</td>
-              <td class="p-3 border border-[#e6e6e6]">1 – 5 reps per set</td>
-              <td class="p-3 border border-[#e6e6e6]">6 – 15 reps per set</td>
-              <td class="p-3 border border-[#e6e6e6]">Balances high mechanical tension with cumulative metabolic stress</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Reps per Set</td>
+              <td class="p-3 border border-[#e6e6e6]">1 – 5 reps</td>
+              <td class="p-3 border border-[#e6e6e6]">6 – 15 reps (up to 20)</td>
+              <td class="p-3 border border-[#e6e6e6]">Pick rep ranges that stay smooth and joint-friendly per exercise</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Weekly Direct Sets per Muscle</td>
-              <td class="p-3 border border-[#e6e6e6]">6 – 12 hard sets</td>
-              <td class="p-3 border border-[#e6e6e6] font-bold text-emerald-600">10 – 20 hard sets</td>
-              <td class="p-3 border border-[#e6e6e6]">Dose-response curve plateaus around 15–20 sets/week per muscle group</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Weekly Hard Sets / Muscle</td>
+              <td class="p-3 border border-[#e6e6e6]">6 – 12 sets</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold text-emerald-600">10 – 18 sets</td>
+              <td class="p-3 border border-[#e6e6e6]">Start beginners at 6–10 weekly sets; build volume gradually</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Rest Periods</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Rest Between Sets</td>
               <td class="p-3 border border-[#e6e6e6]">3 – 5 minutes</td>
-              <td class="p-3 border border-[#e6e6e6]">2 – 3 minutes</td>
-              <td class="p-3 border border-[#e6e6e6]">Allows full phosphocreatine (PCr) resynthesis in mitochondria</td>
+              <td class="p-3 border border-[#e6e6e6]">1.5 – 3 minutes</td>
+              <td class="p-3 border border-[#e6e6e6]">Longer rest maintains total reps and mechanical tension on compound lifts</td>
             </tr>
           </tbody>
         </table>
       </div>
 
+      <h2>Worked Example: Simple 3-Day Progressive Overload Schedule</h2>
+      <p>For a beginner or busy adult lifting Monday, Wednesday, and Friday (45 minutes per session), focus on 5 compound patterns: a squat/leg press, hinge (Romanian deadlift), horizontal push (bench/push-up), horizontal pull (cable/dumbbell row), and overhead press/pulldown (3 sets of 8–12 reps each = 9 weekly sets per major pattern). Once all 3 sets hit 12 clean reps with good form, increase load by the smallest increment (for example +2.5 kg) next session.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Do I have to train to complete muscular failure on every set?</h3>
+          <p>No. Stopping 1 to 3 repetitions short of mechanical failure ("reps in reserve") delivers strong hypertrophy and strength stimulus while keeping joint fatigue and soreness manageable across the week.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Can I gain muscle and lose fat simultaneously?</h3>
+          <p>Beginners, returning lifters, and adults with moderate-to-higher body fat often achieve simultaneous fat loss and lean muscle gain ("body recomposition") by pairing a small calorie deficit (250–350 kcal), 1.6+ g/kg protein, and 3 weekly progressive lifting sessions.</p>
+        </div>
+      </div>
+
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Schoenfeld BJ, et al. <em>Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis.</em> J Sports Sci 2017; 35(11):1073-1082. PMID: 27433992.</li>
-        <li>Phillips SM. <em>A brief review of critical processes in exercise-induced muscular hypertrophy.</em> Sports Med 2014; 44(Suppl 1):71-77. PMID: 24791918.</li>
+        <li>Schoenfeld BJ, Ogborn D, Krieger JW. <em>Dose-response relationship between weekly resistance training volume and increases in muscle mass: A systematic review and meta-analysis.</em> J Sports Sci 2017; 35(11):1073-1082. PMID: 27433992.</li>
+        <li>Phillips SM. <em>A brief review of critical processes in exercise-induced muscular hypertrophy.</em> Sports Med 2014; 44(Suppl 1):S71-S77. PMID: 24791918.</li>
+        <li>Wang Z, Ying Z, Bosy-Westphal A, et al. <em>Specific metabolic rates of major organs and tissues across adulthood: evaluation by mechanistic model of resting energy expenditure.</em> Am J Clin Nutr 2010; 92(6):1369-1377. PMID: 20962155.</li>
       </ul>
 `,
       "hi": `
@@ -1482,28 +1626,28 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>What is VO2 Max and Why Is It the Gold Standard of Cardiorespiratory Fitness?</h2>
-      <p><strong>VO2 Max (Maximal Oxygen Uptake)</strong> measures the maximum volume of oxygen (in milliliters) that your body can transport and metabolize per kilogram of body weight per minute (mL/kg/min) during exhaustive, incremental exercise. It represents the physiological ceiling of your cardiorespiratory and oxidative energy system.</p>
-      <p>Cardiorespiratory capacity reflects the integrated harmony of three physiological subsystems:</p>
+      <h2>What Is VO2 Max and Why Does It Anchor Aerobic Longevity?</h2>
+      <p><strong>VO2 Max (Maximal Oxygen Uptake)</strong> measures the maximum volume of oxygen your body can take in, deliver, and consume per kilogram of body weight per minute (mL/kg/min) during progressively harder aerobic exercise. Three physiological systems set that ceiling together:</p>
       <ol class="space-y-1 my-3 list-decimal pl-5 text-sm text-[var(--muted-foreground)]">
-        <li><strong>Pulmonary Ventilation:</strong> Diffusion capacity of alveolar capillary membranes in the lungs.</li>
-        <li><strong>Cardiovascular Transport:</strong> Cardiac output (stroke volume &times; heart rate) and hemoglobin oxygen-carrying capacity.</li>
-        <li><strong>Muscular Extraction:</strong> Capillary density and mitochondrial density in working skeletal muscle fibers.</li>
+        <li><strong>Pulmonary Ventilation:</strong> Oxygen diffusion across lung alveoli into hemoglobin.</li>
+        <li><strong>Cardiac Delivery:</strong> Heart stroke volume multiplied by heart rate (improved heavily by consistent aerobic conditioning).</li>
+        <li><strong>Muscular Extraction:</strong> Muscle capillary network density and mitochondrial capacity converting oxygen into ATP energy.</li>
       </ol>
 
-      <h2>The Landmark Mandsager / Cleveland Clinic Study on Longevity</h2>
-      <p>In a landmark 2018 study published in <em>JAMA Network Open</em>, researchers evaluated 122,007 patients undergoing treadmill stress testing at the Cleveland Clinic over two decades. The researchers revealed that <strong>extremely high cardiorespiratory fitness (top 2.5% of VO2 Max) was associated with a 500% reduction in all-cause mortality</strong> compared to the lowest performing quintile—a protective health factor larger than avoiding smoking, diabetes, or hypertension.</p>
+      <h2>What the Cleveland Clinic Study (122,007 Patients) Demonstrated</h2>
+      <p>In a landmark 2018 cohort study published in <em>JAMA Network Open</em> (Mandsager et al., 2018; PMID: 30646252), researchers followed <strong>122,007 adults</strong> undergoing exercise treadmill testing over a median of 8.4 years. Higher cardiorespiratory fitness tracked continuously with lower all-cause mortality across all ages—with <strong>no observed upper ceiling effect</strong> where fitness stopped helping. In fact, low cardiorespiratory fitness carried roughly a fivefold higher mortality risk than elite aerobic fitness, exceeding the relative risk penalty of several traditional clinical factors.</p>
 
-      <h2>VO2 Max Reference Standards by Age and Gender (mL/kg/min)</h2>
+      <h2>Illustrative VO2 Max Reference Estimates by Age and Sex (mL/kg/min)</h2>
+      <p class="text-xs text-[var(--muted-foreground)] mb-3"><em>Note:</em> The bands below provide general illustrative orientation rather than a single universal clinical standard; exact percentile cutoffs vary by testing protocol (treadmill vs. cycle ergometer) and population registry (such as Cooper Institute/ACSM norms or the FRIEND Registry).</p>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
               <th class="p-3 border border-[#e6e6e6]">Age Group</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men: Poor / Below Avg</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men: Good / Excellent</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women: Poor / Below Avg</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women: Good / Excellent</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men: Lower Tier</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men: Good / High</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women: Lower Tier</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women: Good / High</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6] font-mono">
@@ -1546,16 +1690,40 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
         </table>
       </div>
 
-      <h2>How to Estimate VO2 Max: The Cooper 12-Minute Run Test</h2>
-      <p>While direct measurement requires a metabolic cart with a face mask in a physiology laboratory, Dr. Kenneth Cooper's field test accurately estimates VO2 Max using a standard 12-minute run for maximum distance on a flat track:</p>
+      <h2>Cooper 12-Minute Run Test: Formula &amp; Worked Examples</h2>
+      <p>Although laboratory testing uses a gas-exchange mask during a graded treadmill ramp test, Dr. Kenneth Cooper (<em>JAMA</em> 1968; PMID: 5694044) developed a simple flat-track 12-minute field test:</p>
       <div class="my-4 p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)] font-mono text-sm">
         <code>Estimated VO2 Max (mL/kg/min) = (Distance in meters - 504.9) / 44.73</code>
+      </div>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Recreational Runner (2,400 meters / 6 track laps in 12 min):</strong> <code>(2,400 - 504.9) / 44.73 = <strong>42.4 mL/kg/min</strong></code>.</li>
+        <li><strong>Trained Endurance Runner (2,800 meters / 7 track laps in 12 min):</strong> <code>(2,800 - 504.9) / 44.73 = <strong>51.3 mL/kg/min</strong></code>.</li>
+      </ul>
+
+      <h2>How to Raise VO2 Max Safely (Zone 2 Base + Intervals)</h2>
+      <p>Consistent weekly training combining two complementary intensities builds both heart stroke volume and mitochondrial efficiency without overtraining:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Base Aerobic Volume (~75%–80% of cardio minutes in Zone 2):</strong> Easy-to-moderate conversational jogging, cycling, swimming, or brisk uphill walking (roughly 60%–70% Heart Rate Reserve) expands capillary beds and fat-oxidation enzymes with minimal recovery stress.</li>
+        <li><strong>Focused Intervals (~1 session/week once cleared):</strong> For example, 4 repeats of 3–4 minutes hard effort at ~85%–90% max heart rate with 3 minutes easy walking/jogging between bouts challenges peak cardiac stroke volume directly.</li>
+      </ul>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Why does my smartwatch VO2 Max drop suddenly in summer heat?</h3>
+          <p>Watches estimate VO2 Max from running pace divided by heart rate. In hot or humid weather, extra blood flows to the skin for cooling, raising heart rate at the same running pace—making the watch underestimate your true fitness until temperatures cool.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Can losing excess body fat raise my VO2 Max score?</h3>
+          <p>Yes. Because VO2 Max is reported per kilogram of total body weight (mL/kg/min), preserving aerobic power while reducing excess fat automatically lifts your relative mL/kg/min score and makes hill running or stair climbing feel noticeably easier.</p>
+        </div>
       </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Mandsager K, et al. <em>Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing.</em> JAMA Netw Open 2018; 1(6):e183605. PMID: 30646262.</li>
+        <li>Mandsager K, Harb S, Cremer P, et al. <em>Association of cardiorespiratory fitness with long-term mortality among adults undergoing exercise treadmill testing.</em> JAMA Netw Open 2018; 1(6):e183605. PMID: 30646252.</li>
         <li>Cooper KH. <em>A means of assessing maximal oxygen intake: Correlation between field and treadmill testing.</em> JAMA 1968; 203(3):201-204. PMID: 5694044.</li>
+        <li>Tanaka H, Monahan KD, Seals DR. <em>Age-predicted maximal heart rate revisited.</em> J Am Coll Cardiol 2001; 37(1):153-156. PMID: 11153730.</li>
       </ul>
 `,
       "hi": `
@@ -1613,66 +1781,76 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Critical Science of Food Label Literacy</h2>
-      <p>In contemporary food environments dominated by ultra-processed formulations, understanding how to decipher standardized nutrition fact panels is one of the most vital life skills for maintaining healthy body composition and preventing metabolic dysregulation. Food manufacturers often utilize psychological packaging tactics, unregulated front-of-package buzzwords ("natural", "multigrain", "gluten-free"), and unrealistically diminutive serving sizes to disguise high caloric density and excessive refined sugars.</p>
+      <h2>Why Food Labels Matter More Than Front-of-Package Marketing</h2>
+      <p>Grocery shelves are filled with eye-catching front labels like "multigrain," "made with real fruit," or "lightly sweetened." Those claims follow loose marketing conventions, whereas the standardized <strong>Nutrition Facts panel and Ingredient List</strong> follow strict regulatory rules. Learning to audit four spots on a label in 15 seconds prevents accidental calorie creep and reveals hidden added sugars—especially critical because inpatient trials show ultra-processed diets can drive markedly higher spontaneous calorie intake than minimally processed meals (Hall et al., <em>Cell Metab</em> 2019; PMID: 31105044).</p>
 
-      <h2>Step 1: Check the Serving Size and Servings Per Container</h2>
-      <p>The single most pervasive pitfall when reviewing food labels is assuming the displayed nutrient metrics represent the entire package. By regulatory mandate, all nutrient quantities (calories, carbohydrates, fats, sodium) correspond to a <strong>single standardized serving</strong>, not the entire bottle or bag.</p>
+      <h2>Step 1: Multiply by Servings Per Container First</h2>
+      <p>Always look at the top two lines before glancing at bold calorie numbers. Every gram and calorie figure below applies to <strong>one serving</strong>, not necessarily the whole bottle, muffin, or snack bag.</p>
       <div class="my-4 p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)] font-mono text-sm">
         <code>Total Package Calories = Calories per Serving &times; Servings per Container</code>
       </div>
-      <p>For instance, a commercial bottled smoothie displaying 140 calories with "2.5 servings per bottle" actually provides <strong>350 total calories</strong> and upwards of 55 grams of sugar when consumed in its entirety.</p>
+      <p><strong>Worked Label Audit:</strong> Suppose a snack pouch lists <strong>160 kcal</strong> per serving and <strong>2.5 servings per bag</strong> (total 400 kcal if finished in one sitting), with 5 g protein, 22 g carbs, and 6 g fat per serving. Applying the Atwater 4-4-9 check gives <code>(5 &times; 4) + (22 &times; 4) + (6 &times; 9) = 20 + 88 + 54 = <strong>162 kcal</strong></code>—matching the rounded 160 kcal label cleanly.</p>
 
-      <h2>Step 2: The Atwater 4-4-9 Calorie Verification Rule</h2>
-      <p>You can independently verify whether a food label's advertised caloric count matches its macronutrient profile using standard Atwater physiological combustion factors:</p>
-      <ul>
-        <li><strong>Protein:</strong> 4 calories per gram</li>
-        <li><strong>Carbohydrates:</strong> 4 calories per gram</li>
-        <li><strong>Dietary Fat:</strong> 9 calories per gram</li>
+      <h2>Step 2: Why Total Carbs Minus Fiber Differs &amp; Total vs. Added Sugars</h2>
+      <ul class="space-y-2 my-3">
+        <li><strong>Fiber &amp; Sugar Alcohols Explain Rounding Gaps:</strong> If a high-fiber protein bar prints slightly fewer calories than 4-4-9 predicts, that happens because insoluble dietary fiber contributes minimal metabolizable calories and sugar alcohols (like erythritol or xylitol) yield fewer kcal/g than glucose.</li>
+        <li><strong>Total Sugars vs. Added Sugars:</strong> Under modern FDA labeling rules, "Total Sugars" combines natural sugars (like milk lactose or whole fruit) with syrups and sugars added during processing, whereas <strong>"Includes X g Added Sugars"</strong> isolates refined sweeteners added during manufacturing. Focus on keeping Added Sugars low rather than avoiding plain dairy or whole fruit.</li>
       </ul>
-      <p>If a protein bar claims 150 calories with 10g protein (40 kcal), 20g carbs (80 kcal), and 8g fat (72 kcal), the true caloric sum is <code>40 + 80 + 72 = 192 calories</code>. Such discrepancies occur because regulatory frameworks permit manufacturers to round down numbers or deduct non-digestible fiber fractions.</p>
 
-      <h2>Common Hidden Aliases for Added Sugar on Ingredient Lists</h2>
+      <h2>Common Ingredient Aliases for Added Sugar</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
               <th class="p-3 border border-[#e6e6e6]">Sugar Category</th>
-              <th class="p-3 border border-[#e6e6e6]">Label Alias / Ingredient Name</th>
-              <th class="p-3 border border-[#e6e6e6]">Physiological Metabolic Impact</th>
+              <th class="p-3 border border-[#e6e6e6]">Common Ingredient List Names</th>
+              <th class="p-3 border border-[#e6e6e6]">Why Labels Use Multiple Names</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Syrups</td>
-              <td class="p-3 border border-[#e6e6e6]">High-fructose corn syrup, agave nectar, rice syrup, malt syrup</td>
-              <td class="p-3 border border-[#e6e6e6]">Rapid hepatic fructose extraction; drives visceral steatosis</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Liquid Syrups</td>
+              <td class="p-3 border border-[#e6e6e6]">High-fructose corn syrup, rice syrup, agave, corn syrup, invert syrup</td>
+              <td class="p-3 border border-[#e6e6e6]">Adds sweetness and moisture; easily splits total sugar across ingredients</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Crystalline Sugars</td>
-              <td class="p-3 border border-[#e6e6e6]">Dextrose, maltodextrin, cane crystals, turbinado, sucrose</td>
-              <td class="p-3 border border-[#e6e6e6]">High glycemic index; spikes postprandial insulin surges</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Dry / Crystalline Sugars</td>
+              <td class="p-3 border border-[#e6e6e6]">Dextrose, maltodextrin, sucrose, cane sugar, maltose, turbinado</td>
+              <td class="p-3 border border-[#e6e6e6]">Ingredients appear in descending weight order—splitting sugars keeps each lower on the list</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">"Natural" Concentrates</td>
-              <td class="p-3 border border-[#e6e6e6]">Apple juice concentrate, evaporated cane juice, grape concentrate</td>
-              <td class="p-3 border border-[#e6e6e6]">Stripped of dietary fiber matrix; behaves metabolically as table sugar</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Juice Concentrates</td>
+              <td class="p-3 border border-[#e6e6e6]">Apple juice concentrate, pear juice concentrate, white grape concentrate</td>
+              <td class="p-3 border border-[#e6e6e6]">Markets "fruit-sweetened" appeal without intact whole-fruit fiber</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>The 5-20 Rule for Daily Values (%DV)</h2>
-      <p>The percent Daily Value (%DV) helps you determine whether a serving of food is high or low in a specific nutrient based on a 2,000-calorie reference intake:</p>
+      <h2>Step 3: The FDA 5%–20% Daily Value (%DV) Rule &amp; Ingredient Clues</h2>
+      <p>The % Daily Value (%DV) column tells you quickly whether one serving is low or high in a nutrient against a 2,000-calorie reference pattern (FDA 2024):</p>
       <ul>
-        <li><strong>5% DV or less:</strong> Low in that nutrient (aim low for added sugars, sodium, and saturated fats).</li>
-        <li><strong>20% DV or more:</strong> High in that nutrient (aim high for dietary fiber, calcium, iron, and potassium).</li>
+        <li><strong>5% DV or less is LOW:</strong> Aim for 5% DV or lower on sodium, saturated fat, and added sugars.</li>
+        <li><strong>20% DV or more is HIGH:</strong> Aim for 20% DV or higher on dietary fiber, potassium, vitamin D, calcium, and iron.</li>
       </ul>
+      <p>Also scan the ingredient list whenever you see "0 g Trans Fat" on snack pastries or coffee creamers: U.S. labeling permits rounding down amounts below 0.5 g per serving to "0 g," so checking that "partially hydrogenated oil" is absent confirms zero industrial trans fat.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Are nutrition labels printed for raw or cooked weights?</h3>
+          <p>Nutrition facts apply to the product <strong>as packaged</strong> unless the column explicitly says "as prepared." For dry rice, pasta, oats, or raw meats that gain or lose water when cooked, weigh foods in their packaged raw/dry state for accurate calorie tracking.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Should I subtract all dietary fiber to count "net carbs"?</h3>
+          <p>Food labels track total carbohydrates and dietary fiber separately. Unless managing diabetes with insulin dosing guidance from a clinician, tracking total calories, protein, and whole-food fiber intake (25–38 g/day) is more practical than strictly subtracting fiber for weight loss.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>US Food and Drug Administration (FDA). <em>How to Understand and Use the Nutrition Facts Label.</em> Center for Food Safety and Applied Nutrition, 2024.</li>
-        <li>Hall KD, et al. <em>Ultra-processed diets cause excess calorie intake and weight gain: An inpatient randomized controlled trial of ad libitum food intake.</em> Cell Metab 2019; 30(1):67-77. PMID: 31105044.</li>
+        <li>Hall KD, Ayuketah A, Brychta R, et al. <em>Ultra-processed diets cause excess calorie intake and weight gain: An inpatient randomized controlled trial of ad libitum food intake.</em> Cell Metab 2019; 30(1):67-77. PMID: 31105044.</li>
       </ul>
 `,
       "hi": `

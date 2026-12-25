@@ -66,9 +66,9 @@ test('UI & Reference Table Repetition Regression Tests', async (t) => {
   });
 
   await t.test('Homepage Index: No duplicate DeepHealthSEO alongside HealthContent on index pages', () => {
-    const enIndexPath = path.resolve('src/pages/en/index.astro');
-    const enIndexContent = fs.readFileSync(enIndexPath, 'utf8');
-    assert.strictEqual(enIndexContent.includes('<DeepHealthSEO'), false, 'en/index.astro must not duplicate generic health guide alongside HealthContent');
+    const rootIndexPath = path.resolve('src/pages/index.astro');
+    const rootIndexContent = fs.readFileSync(rootIndexPath, 'utf8');
+    assert.strictEqual(rootIndexContent.includes('<DeepHealthSEO'), false, 'index.astro must not duplicate generic health guide alongside HealthContent');
   });
 
   const calcPagePath = path.resolve('src/pages/[lang]/[calculator].astro');

@@ -8,9 +8,10 @@ interface Props {
   title?: string;
   subtitle?: string;
   limit?: number;
+  compact?: boolean;
 }
 
-const { lang: propLang, slugs: propSlugs, title: propTitle, subtitle: propSubtitle, limit: propLimit } = Astro.props;
+const { lang: propLang, slugs: propSlugs, title: propTitle, subtitle: propSubtitle, limit: propLimit, compact = false } = Astro.props;
 const { currentLocale } = Astro;
 const lang = (propLang || currentLocale || 'en') as Locale;
 
@@ -118,9 +119,11 @@ const blogIndexUrl = lang === 'en' ? '/en/blog/' : `/${lang}/blog/`;
                 {article.title}<span class="sr-only">. </span>
               </h3>
 
-              <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium line-clamp-2">
-                {article.description}
-              </p>
+              {!compact && article.description && (
+                <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium line-clamp-2">
+                  {article.description}
+                </p>
+              )}
             </div>
 
             <div class="flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-[var(--accent)] pt-2">

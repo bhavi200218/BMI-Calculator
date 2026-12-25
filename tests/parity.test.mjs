@@ -60,7 +60,9 @@ test('[lang]/[calculator].astro: Shared Master Hero Template enforces 100% struc
 
 // 3. Homepage Hero & Layout Parity across all 6 locales
 LOCALES.forEach(lang => {
-  const hpPath = path.join(WORKSPACE, `src/pages/${lang}/index.astro`);
+  const hpPath = lang === 'en'
+    ? path.join(WORKSPACE, 'src/pages/index.astro')
+    : path.join(WORKSPACE, `src/pages/${lang}/index.astro`);
   test(`Homepage Parity [${lang}]: File exists and matches Master Hero Template`, () => {
     assert.strictEqual(fs.existsSync(hpPath), true, `Homepage for ${lang} does not exist`);
     const hpCode = fs.readFileSync(hpPath, 'utf-8');

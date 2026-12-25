@@ -2323,7 +2323,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24451310/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24451310.</li>
+        <li>Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, Bahat G, Bauer J, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30312372/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">Sarcopenia: revised European consensus on definition and diagnosis.</a></em> Age Ageing 2019; 48(1):16-31. PMID: 30312372.</li>
         <li>Volkert D, Beck AM, Cederholm T, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30352776/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition and hydration in geriatrics.</a></em> Clin Nutr 2019; 38(1):10-47. PMID: 30352776.</li>
       </ul>
@@ -2406,7 +2406,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>Referencias Científicas</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24451310/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24451310.</li>
+        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30312372/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">Sarcopenia: revised European consensus.</a></em> Age Ageing 2019; PMID: 30312372.</li>
       </ul>
 `,
@@ -2485,7 +2485,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>Références Scientifiques</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24451310/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24451310.</li>
+        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24452240.</li>
         <li>Volkert D, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30352776/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition in geriatrics.</a></em> Clin Nutr 2019; PMID: 30352776.</li>
       </ul>
 `,
@@ -2567,7 +2567,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>Wissenschaftliche Referenzen</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24451310/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24451310.</li>
+        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30312372/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">Sarcopenia: revised European consensus.</a></em> Age Ageing 2019; PMID: 30312372.</li>
       </ul>
 `,
@@ -2649,7 +2649,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>학술 참고문헌</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24451310/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24451310.</li>
+        <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30312372/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">Sarcopenia: revised European consensus.</a></em> Age Ageing 2019; PMID: 30312372.</li>
       </ul>
 `,
@@ -2750,7 +2750,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>प्राथमिक वैज्ञानिक संदर्भ (Scientific References)</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24451310/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24451310.</li>
+        <li>Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, Bahat G, Bauer J, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30312372/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">Sarcopenia: revised European consensus on definition and diagnosis.</a></em> Age Ageing 2019; 48(1):16-31. PMID: 30312372.</li>
         <li>Volkert D, Beck AM, Cederholm T, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30352776/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition and hydration in geriatrics.</a></em> Clin Nutr 2019; 38(1):10-47. PMID: 30352776.</li>
       </ul>

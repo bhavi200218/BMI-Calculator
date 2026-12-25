@@ -264,7 +264,7 @@ LOCALES.forEach(lang => {
 runTest('ToolSEOContent: Karvonen and 1RM have verified tool-specific citations, not generic BMI citations', () => {
   const toolSeoContent = fs.readFileSync(path.resolve('src/components/ToolSEOContent.astro'), 'utf8');
   assert.ok(toolSeoContent.includes("'karvonen-heart-rate-calculator'"), 'Karvonen must have entry in toolSpecificReferences');
-  assert.ok(toolSeoContent.includes('13443783'), 'Karvonen entry must reference Karvonen 1957 study (PMID 13443783)');
+  assert.ok(toolSeoContent.includes('13470504'), 'Karvonen entry must reference Karvonen 1957 study (PMID 13470504)');
   assert.ok(toolSeoContent.includes('heart.org'), 'Karvonen entry must reference AHA Target Heart Rates');
   
   assert.ok(toolSeoContent.includes("'1rm-calculator'"), '1RM must have entry in toolSpecificReferences');
@@ -404,7 +404,7 @@ if (fs.existsSync(path.resolve('dist'))) {
   // 11.4 Homepage HTML pillars & footer
   LOCALES.forEach(lang => {
     runTest(`dist/[${lang}] Homepage: 4 distinct HealthContent pillars and standardized footer`, () => {
-      const htmlPath = path.resolve(`dist/${lang}/index.html`);
+      const htmlPath = lang === 'en' ? path.resolve('dist/index.html') : path.resolve(`dist/${lang}/index.html`);
       assert.ok(fs.existsSync(htmlPath), `File must exist: ${htmlPath}`);
       const html = fs.readFileSync(htmlPath, 'utf8');
 
@@ -412,6 +412,17 @@ if (fs.existsSync(path.resolve('dist'))) {
       assert.strictEqual(html.includes('BMI & Complementary Health Measures: Understanding Reference Standards'), false, 'Duplicate stub title absent');
       assert.strictEqual(html.includes('Understanding BMI & Waist Reference Standards'), false, 'Duplicate waist stub title absent');
     });
+  });
+
+  runTest('_redirects: /en/ homepage consolidates via 301 to canonical root /', () => {
+    assert.ok(redirectsContent.includes('/en/  /  301'), '_redirects must redirect /en/ to /');
+    const enIndexHtml = path.resolve('dist/en/index.html');
+    if (fs.existsSync(enIndexHtml)) {
+      const content = fs.readFileSync(enIndexHtml, 'utf8');
+      assert.ok(content.includes('url=/'), 'dist/en/index.html must redirect to /');
+      assert.ok(content.includes('noindex'), 'dist/en/index.html redirect stub must be noindex');
+      assert.ok(content.includes('href="https://realbmicalculator.com/"'), 'dist/en/index.html must canonicalize to /');
+    }
   });
 
 
@@ -447,7 +458,7 @@ if (fs.existsSync(path.resolve('dist'))) {
   // 11.6 Homepage dist/ HTML: Exactly one table and in-depth chart link present
   LOCALES.forEach(lang => {
     runTest(`dist/[${lang}] Homepage: Single responsive WHO table and in-depth chart link`, () => {
-      const htmlPath = path.resolve(`dist/${lang}/index.html`);
+      const htmlPath = lang === 'en' ? path.resolve('dist/index.html') : path.resolve(`dist/${lang}/index.html`);
       assert.ok(fs.existsSync(htmlPath), `File must exist: ${htmlPath}`);
       const html = fs.readFileSync(htmlPath, 'utf8');
 
@@ -594,15 +605,14 @@ if (fs.existsSync(path.resolve('dist'))) {
     assert.ok(hubWrapper.includes('karvonen-heart-rate-calculator'), 'HubWrapper must include karvonen calculator');
     assert.ok(hubWrapper.includes('bmi-chart'), 'HubWrapper must include bmi-chart');
 
-    // 2. Root index and en index badges say 23
+    // 2. Root index serves direct English homepage with 23 Tools, and /en/ redirects cleanly to /
     const rootIndex = fs.readFileSync(path.resolve('src/pages/index.astro'), 'utf8');
     assert.ok(rootIndex.includes('23 Tools'), 'Root index must say 23 Tools');
     assert.strictEqual(rootIndex.includes('18+ Tools'), false, 'Root index must NOT say 18+ Tools');
+    assert.strictEqual(rootIndex.includes('15+'), false, 'Root index must NOT say 15+');
 
     const enIndex = fs.readFileSync(path.resolve('src/pages/en/index.astro'), 'utf8');
-    assert.ok(enIndex.includes('23 Tools'), 'EN index must say 23 Tools');
-    assert.strictEqual(enIndex.includes('18+ Tools'), false, 'EN index must NOT say 18+ Tools');
-    assert.strictEqual(enIndex.includes('15+'), false, 'EN index must NOT say 15+');
+    assert.ok(enIndex.includes("Astro.redirect('/', 301)"), 'en/index.astro must redirect /en/ to /');
 
     // 3. Contact page scope says 23
     const enContact = fs.readFileSync(path.resolve('src/pages/en/contact.astro'), 'utf8');

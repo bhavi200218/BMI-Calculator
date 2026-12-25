@@ -220,7 +220,7 @@ function getCardCta(locale: string, topic: string): string {
   title={`${h.title} | Real BMI`}
   description={h.desc}
   canonicalURL={`https://realbmicalculator.com/${lang}/blog/`}
-  robots="index, follow"
+  robots={lang === 'en' ? 'index, follow' : 'noindex, follow'}
 >
   <Navbar />
 
@@ -231,7 +231,7 @@ function getCardCta(locale: string, topic: string): string {
       <header class="space-y-3.5 text-center sm:text-left max-w-4xl">
         <!-- Breadcrumb Navigation -->
         <nav aria-label="Breadcrumb" class="flex items-center justify-center sm:justify-start gap-1.5 text-xs font-display font-medium text-[var(--muted-foreground)]">
-          <a href={`/${lang}/`} class="hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1 py-1">
+          <a href={lang === 'en' ? '/' : `/${lang}/`} class="hover:text-[var(--accent)] transition-colors inline-flex items-center gap-1 py-1">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
             <span>{homeLabels[lang] || homeLabels.en}</span>
           </a>

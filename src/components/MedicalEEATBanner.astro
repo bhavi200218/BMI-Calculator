@@ -7,35 +7,35 @@ const { lang = 'en' } = Astro.props;
 
 const labels: Record<string, any> = {
   en: {
-    reviewedTag: "Sources & Math",
-    reviewedTitle: "Public Health Rules & Proven Formulas",
-    reviewedDesc: "Our tools follow trusted public formulas like Mifflin-St Jeor, Devine, and Karvonen. Ranges match WHO and CDC charts.",
-    boardLabel: "Standards",
-    boardValue: "WHO & CDC Health Charts",
+    reviewedTag: "Methodology & Sources",
+    reviewedTitle: "Evidence-Based Formulas & Public Health Standards",
+    reviewedDesc: "All calculations follow published equations (Mifflin-St Jeor, Devine, and Karvonen) and reference ranges established by the WHO and CDC.",
+    boardLabel: "Reference Framework",
+    boardValue: "WHO & CDC Published Guidelines",
     lastUpdated: "Updated: 2026",
-    icdCode: "Standard Math Rules",
-    authorBadge: "Creator",
+    icdCode: "Standard Health Equations",
+    authorBadge: "Creator & Verification",
     authorName: "Bhawanshi Dosi",
     authorInitials: "BD",
-    authorRole: "Software Engineer (Banswara, Rajasthan, India)",
-    authorCredentials: ["Public Rules", "Local Privacy", "Daily Code Checks"],
-    authorBio: "Built and maintained by Bhawanshi Dosi. Real BMI gives you private health tools that run right inside your browser.",
-    authorProfileLink: "Creator & Math Guide",
-    verifiedBadge: "Solo Creator",
-    reviewPanelName: "Code Checks",
-    reviewProtocolTitle: "Unit Tests",
-    reviewProtocolDesc: "Every formula is checked with unit tests against WHO and CDC charts. Built as an open learning tool by Bhawanshi Dosi.",
+    authorRole: "Independent Software Engineer (Banswara, Rajasthan, India)",
+    authorCredentials: ["Published Equations", "Local Browser Privacy", "Automated Code Checks"],
+    authorBio: "Founder and sole developer of Real BMI. Built as an independent educational platform providing private, browser-based health calculators aligned with WHO and CDC guidelines.",
+    authorProfileLink: "Creator Profile & Methodology",
+    verifiedBadge: "Independent Creator",
+    reviewPanelName: "Formula Verification",
+    reviewProtocolTitle: "Automated Unit Tests",
+    reviewProtocolDesc: "All equations are verified against published WHO and CDC reference thresholds via automated test suites. Real BMI is an independent software project maintained by Bhawanshi Dosi, not a clinical medical service.",
     editorialPolicy: "Editorial Policy",
-    scientificSources: "Health Sources",
-    editorialContact: "Contact",
-    sourcesTitle: "Key Health Links",
+    scientificSources: "Scientific Sources",
+    editorialContact: "Contact Creator",
+    sourcesTitle: "Primary Health Sources",
     sources: [
       { name: "WHO Obesity Guide", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight", org: "World Health Organization" },
       { name: "ACS Body Weight Guide", url: "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/body-weight-and-cancer-risk.html", org: "American Cancer Society" },
       { name: "CDC Adult BMI Guide", url: "https://www.cdc.gov/bmi/faq/", org: "US CDC Health Stats" },
-      { name: "NIH Body Metrics Paper", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2872290/", org: "NIH PubMed Central" }
+      { name: "NIH Assessing Weight & Risk", url: "https://www.nhlbi.nih.gov/health/educational/lose_wt/risk.htm", org: "NIH NHLBI" }
     ],
-    disclaimer: "Real BMI is a learning site run by Bhawanshi Dosi in Banswara, India. These tools give quick estimates from WHO and CDC charts. They do not offer medical care or health advice. Speak with your doctor before making big health changes."
+    disclaimer: "Real BMI is an independent educational website created and operated by Bhawanshi Dosi in Banswara, India. Our tools provide general mathematical estimates based on published WHO and CDC formulas; they do not offer physician review, clinical diagnosis, or medical advice. Speak with a licensed healthcare provider before making medical or major dietary changes."
   },
   hi: {
     reviewedTag: "विधि एवं शोध स्रोत",
@@ -64,7 +64,7 @@ const labels: Record<string, any> = {
       { name: "डब्ल्यूएचओ मोटापा दिशानिर्देश", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight", org: "विश्व स्वास्थ्य संगठन" },
       { name: "अमेरिकन कैंसर सोसाइटी वजन एवं स्वास्थ्य गाइड", url: "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/body-weight-and-cancer-risk.html", org: "American Cancer Society (ACS)" },
       { name: "सीडीसी एडल्ट बीएमआई मानक", url: "https://www.cdc.gov/bmi/faq/", org: "सीडीसी हेल्थ स्टैटिस्टिक्स" },
-      { name: "एनआईएच शरीर संरचना मूल्यांकन", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2872290/", org: "नेशनल इंस्टीट्यूट ऑफ हेल्थ" }
+      { name: "एनआईएच वजन एवं स्वास्थ्य जोखिम मानक", url: "https://www.nhlbi.nih.gov/health/educational/lose_wt/risk.htm", org: "NIH NHLBI" }
     ],
     disclaimer: "Real BMI बांसवाड़ा (राजस्थान, भारत) स्थित भवांशी दोसी द्वारा संचालित एक स्वतंत्र शैक्षिक वेबसाइट है। यहाँ उपलब्ध कैलकुलेटर WHO और CDC के प्रकाशित सूत्रों पर आधारित सामान्य अनुमान प्रदान करते हैं। यह कोई चिकित्सीय सलाह, निदान या उपचार नहीं है। स्वास्थ्य संबंधी किसी भी निर्णय के लिए हमेशा योग्य चिकित्सक से परामर्श लें।"
   },
@@ -95,7 +95,7 @@ const labels: Record<string, any> = {
       { name: "Pautas de Obesidad de la OMS", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight", org: "Organización Mundial de la Salud" },
       { name: "Estándares de Peso y Cáncer de la ACS", url: "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/body-weight-and-cancer-risk.html", org: "Sociedad Americana del Cáncer" },
       { name: "Estándar de IMC de los CDC", url: "https://www.cdc.gov/bmi/faq/", org: "CDC Centro de Estadísticas de Salud" },
-      { name: "Evaluación de Composición Corporal de los NIH", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2872290/", org: "Institutos Nacionales de Salud" }
+      { name: "Guía NIH de Peso y Riesgo", url: "https://www.nhlbi.nih.gov/health/educational/lose_wt/risk.htm", org: "NIH NHLBI" }
     ],
     disclaimer: "Real BMI es un sitio web educativo independiente creado por Bhawanshi Dosi en Banswara (Rajastán, India). Las calculadoras ofrecen estimaciones generales basadas en fórmulas publicadas de la OMS y los CDC. No proporcionan diagnóstico médico, tratamiento clínico ni asesoramiento profesional. Consulte siempre a un médico calificado para decisiones de salud."
   },
@@ -126,7 +126,7 @@ const labels: Record<string, any> = {
       { name: "Directives de l'OMS sur l'Obésité", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight", org: "Organisation Mondiale de la Santé" },
       { name: "Normes Poids et Cancer de l'ACS", url: "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/body-weight-and-cancer-risk.html", org: "American Cancer Society" },
       { name: "Norme d'IMC des CDC", url: "https://www.cdc.gov/bmi/faq/", org: "CDC National Center for Health Statistics" },
-      { name: "Évaluation de la Composition Corporelle du NIH", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2872290/", org: "National Institutes of Health" }
+      { name: "Guide NIH Poids et Risques", url: "https://www.nhlbi.nih.gov/health/educational/lose_wt/risk.htm", org: "NIH NHLBI" }
     ],
     disclaimer: "Real BMI est un site éducatif indépendant créé par Bhawanshi Dosi à Banswara (Rajasthan, Inde). Les calculateurs fournissent des estimations générales fondées sur les formules publiées de l'OMS et des CDC. Ils ne constituent pas un avis médical, un diagnostic clinique ou un traitement. Consultez toujours un professionnel de santé qualifié pour vos décisions médicales."
   },
@@ -157,7 +157,7 @@ const labels: Record<string, any> = {
       { name: "WHO Adipositas-Richtlinien", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight", org: "Weltgesundheitsorganisation" },
       { name: "ACS Gewicht & Krebsrisiko Standards", url: "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/body-weight-and-cancer-risk.html", org: "American Cancer Society" },
       { name: "CDC Erwachsenen-BMI-Standard", url: "https://www.cdc.gov/bmi/faq/", org: "CDC National Center for Health Statistics" },
-      { name: "NIH Körperzusammensetzung Bewertung", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2872290/", org: "National Institutes of Health" }
+      { name: "NIH Gewicht & Gesundheitsrisiko", url: "https://www.nhlbi.nih.gov/health/educational/lose_wt/risk.htm", org: "NIH NHLBI" }
     ],
     disclaimer: "Real BMI ist eine unabhängige Bildungswebsite, erstellt von Bhawanshi Dosi in Banswara (Rajasthan, Indien). Die Rechner liefern allgemeine Schätzwerte auf Grundlage veröffentlichter Formeln der WHO und CDC. Sie bieten keine medizinische Beratung, Diagnose oder Behandlung. Wenden Sie sich bei gesundheitlichen Fragen stets an qualifiziertes medizinisches Fachpersonal."
   },
@@ -188,7 +188,7 @@ const labels: Record<string, any> = {
       { name: "WHO 비만 지침", url: "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight", org: "세계보건기구" },
       { name: "ACS 체중 및 암 위험 표준", url: "https://www.cancer.org/cancer/risk-prevention/diet-physical-activity/body-weight-and-cancer-risk.html", org: "미국암학회" },
       { name: "CDC 성인 BMI 표준", url: "https://www.cdc.gov/bmi/faq/", org: "CDC 국립보건통계센터" },
-      { name: "NIH 체성분 평가", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2872290/", org: "미국 국립보건원" }
+      { name: "NIH 체중 및 건강 위험 기준", url: "https://www.nhlbi.nih.gov/health/educational/lose_wt/risk.htm", org: "NIH NHLBI" }
     ],
     disclaimer: "Real BMI는 인도 라자스탄주 반스와라의 바완시 도시(Bhawanshi Dosi)가 운영하는 독립적인 교육용 웹사이트입니다. 본 사이트의 계산기는 WHO 및 CDC의 공표된 공식에 기반한 일반적인 추정치만을 제공합니다. 의학적 진단, 치료 또는 전문적인 의료 조언을 제공하지 않으므로, 건강 관련 결정은 항상 전문 의료진과 상담하십시오."
   }

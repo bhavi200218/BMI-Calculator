@@ -279,67 +279,104 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>Scientific Modalities for Measuring Human Body Fat Percentage</h2>
-      <p>Accurately determining human body fat percentage requires specialized measurement modalities. Each technique balances precision against cost, practical convenience, and accessibility. Below, we compare the five primary modalities used in sports science and health research.</p>
+      <h2>Why Measure Body Fat Percentage Instead of Weight Alone?</h2>
+      <p>Two adults with the exact same height and scale weight share an identical Body Mass Index (BMI), yet one may carry 14% body fat from strength training while the other carries 32% body fat with lower skeletal muscle mass. Measuring <strong>body fat percentage</strong> separates essential and stored adipose tissue from bone, organs, water, and muscle, making it far more informative for tracking body recomposition and metabolic risk.</p>
+      <p>No single measurement tool fits every budget or situation. Laboratory scans measure bone and soft tissue directly, whereas home methods estimate fat from skinfold thickness, body circumferences, or electrical resistance. Understanding how each method works—and what throws its readings off—prevents chasing noisy daily fluctuations.</p>
 
-      <h2>The 5 Primary Body Fat Measurement Modalities Compared</h2>
+      <h2>The 5 Primary Body Fat Measurement Methods Compared</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Modality</th>
-              <th class="p-3 border border-[#e6e6e6]">Accuracy Benchmark</th>
-              <th class="p-3 border border-[#e6e6e6]">Underlying Mechanism</th>
-              <th class="p-3 border border-[#e6e6e6]">Primary Limitation</th>
+              <th class="p-3 border border-[#e6e6e6]">Method</th>
+              <th class="p-3 border border-[#e6e6e6]">Typical Error Margin</th>
+              <th class="p-3 border border-[#e6e6e6]">How It Works</th>
+              <th class="p-3 border border-[#e6e6e6]">Main Practical Trade-off</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6]">
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold text-[#464feb]">DEXA Scan (DXA)</td>
-              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">&plusmn; 1.0–1.5% (Gold Standard)</td>
-              <td class="p-3 border border-[#e6e6e6]">Dual-energy X-ray photon attenuation through bone, fat, and lean mass</td>
-              <td class="p-3 border border-[#e6e6e6]">High clinical cost ($100–$250), minimal ionizing radiation</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold">± 1%–2% (Clinical Reference)</td>
+              <td class="p-3 border border-[#e6e6e6]">Dual-energy X-ray beams differentiate bone mineral, lean soft tissue, and fat mass</td>
+              <td class="p-3 border border-[#e6e6e6]">Clinic visit required; out-of-pocket imaging fee and very low radiation dose</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Hydrostatic Weighing</td>
-              <td class="p-3 border border-[#e6e6e6] font-bold">&plusmn; 1.5–2.0%</td>
-              <td class="p-3 border border-[#e6e6e6]">Archimedes water displacement to compute total body density (Siri equation)</td>
-              <td class="p-3 border border-[#e6e6e6]">Requires total underwater submersion after complete lung exhalation</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Hydrostatic (Underwater) Weighing</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold">± 1.5%–2.5%</td>
+              <td class="p-3 border border-[#e6e6e6]">Computes whole-body density via water displacement after full exhalation (Siri equation)</td>
+              <td class="p-3 border border-[#e6e6e6]">Rarely available outside university labs; sensitive to trapped lung air</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-semibold">Skinfold Calipers (Jackson-Pollock)</td>
-              <td class="p-3 border border-[#e6e6e6] font-bold">&plusmn; 3.0–3.5%</td>
-              <td class="p-3 border border-[#e6e6e6]">Double-fold subcutaneous pinch at 3 or 7 anatomical landmark sites</td>
-              <td class="p-3 border border-[#e6e6e6]">Highly dependent on practitioner calibration; misses deep visceral fat</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold">± 3%–4%</td>
+              <td class="p-3 border border-[#e6e6e6]">Measures double-fold subcutaneous fat thickness at 3 or 7 anatomical sites</td>
+              <td class="p-3 border border-[#e6e6e6]">Accuracy depends heavily on consistent pinching technique; misses deep visceral fat</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold text-[#464feb]">U.S. Navy Circumference Formula</td>
-              <td class="p-3 border border-[#e6e6e6] font-bold">&plusmn; 3.0–4.0%</td>
-              <td class="p-3 border border-[#e6e6e6]">Logarithmic equations using neck, waist, hip circumferences and height</td>
-              <td class="p-3 border border-[#e6e6e6]">Zero cost, accessible at home; requires strict standardized tape placement</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold text-[#464feb]">U.S. Navy Tape Formula</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold">± 3%–4%</td>
+              <td class="p-3 border border-[#e6e6e6]">Logarithmic equation using height plus neck, abdomen/waist, and hip circumferences</td>
+              <td class="p-3 border border-[#e6e6e6]">Free and repeatable at home; sensitive to tape tension and posture</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-semibold">Bioelectrical Impedance (BIA)</td>
-              <td class="p-3 border border-[#e6e6e6] font-bold">&plusmn; 4.0–6.0%</td>
-              <td class="p-3 border border-[#e6e6e6]">Alternating micro-current voltage drop (impedance) through fluid compartments</td>
-              <td class="p-3 border border-[#e6e6e6]">Heavily distorted by hydration state, recent meals, caffeine, and menstrual cycle</td>
+              <td class="p-3 border border-[#e6e6e6] font-semibold">Bioelectrical Impedance (BIA Scales)</td>
+              <td class="p-3 border border-[#e6e6e6] font-bold">± 4%–6%</td>
+              <td class="p-3 border border-[#e6e6e6]">Measures resistance to a mild electrical current passing through body water</td>
+              <td class="p-3 border border-[#e6e6e6]">Swings sharply with hydration status, salt intake, recent exercise, and meals</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>The U.S. Navy Method: Mathematical Architecture</h2>
-      <p>Developed by Hodgdon and Beckett (1984) at the Naval Health Research Center, this validated equation estimates body fat using circumferences:</p>
+      <h2>The U.S. Navy Circumference Method: Exact Formulas &amp; Worked Example</h2>
+      <p>Developed by Hodgdon and Beckett (1984) at the Naval Health Research Center, the U.S. Navy equation relies on the biological contrast between skeletal frame size (approximated by height and neck circumference) and central/hip fat storage. Using inches for measurements:</p>
       <ul>
-        <li><strong>Men Formula:</strong> <code>%BF = 86.010 &times; log10(waist - neck) - 70.041 &times; log10(height) + 36.76</code></li>
-        <li><strong>Women Formula:</strong> <code>%BF = 163.205 &times; log10(waist + hip - neck) - 97.684 &times; log10(height) - 78.387</code></li>
+        <li><strong>Men (inches):</strong> <code>%BF = 86.010 &times; log10(abdomen - neck) - 70.041 &times; log10(height) + 36.76</code></li>
+        <li><strong>Women (inches):</strong> <code>%BF = 163.205 &times; log10(waist + hip - neck) - 97.684 &times; log10(height) - 78.387</code></li>
       </ul>
-      <p>It remains the most reliable, zero-cost screening tool available for home use.</p>
+      <p><strong>Worked Example (Male):</strong> Consider a man who is <strong>70 inches</strong> tall (5 ft 10 in / 177.8 cm) with a <strong>15-inch</strong> neck and a <strong>34-inch</strong> abdomen:</p>
+      <ol class="space-y-1.5 my-3">
+        <li>Subtract neck from abdomen: <code>34 - 15 = 19 inches</code>.</li>
+        <li>Take base-10 logarithms: <code>log10(19) = 1.2788</code> and <code>log10(70) = 1.8451</code>.</li>
+        <li>Compute score: <code>(86.010 &times; 1.2788) - (70.041 &times; 1.8451) + 36.76 = 109.99 - 129.23 + 36.76 = <strong>17.5% body fat</strong></code>.</li>
+      </ol>
+      <p><strong>Worked Example (Female):</strong> A woman measuring <strong>65 inches</strong> tall (165.1 cm) with a <strong>13-inch</strong> neck, <strong>28-inch</strong> waist, and <strong>38-inch</strong> hip calculates <code>28 + 38 - 13 = 53 inches</code>, yielding <code>(163.205 &times; 1.7243) - (97.684 &times; 1.8129) - 78.387 = <strong>25.9% body fat</strong></code>.</p>
+
+      <h2>Standardized Tape Measurement Protocol for Consistent Home Tracking</h2>
+      <p>Even the best circumference formula loses precision if you shift tape placement between weeks. Follow these repeatable steps every time:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Measure fasted in the morning:</strong> Take readings after using the restroom and before breakfast or exercise so abdominal bloating and fluid shifts remain minimal.</li>
+        <li><strong>Neck:</strong> Measure just below the larynx (Adam's apple) with the tape angled slightly downward toward the front while looking straight ahead.</li>
+        <li><strong>Waist / Abdomen:</strong> For men using the Navy equation, wrap horizontally across the navel; for women, measure at the narrowest natural waist indentation at the end of a relaxed exhale without sucking in.</li>
+        <li><strong>Hips (women):</strong> Stand with feet together and wrap horizontally around the widest protrusion of the glutes.</li>
+        <li><strong>Keep tape snug but not indented:</strong> Use a flexible fiberglass tailor's tape resting flat against bare skin—never compress soft tissue.</li>
+      </ul>
+
+      <h2>How to Reduce BIA Smart-Scale Noise</h2>
+      <p>Bioelectrical impedance scales do not measure fat directly; they measure total body water and infer fat-free mass using proprietary population formulas. If you become slightly dehydrated after a run or low-carb diet, total water drops, impedance rises, and the scale falsely reports an overnight jump in body fat. To track real long-term trends on a BIA scale, weigh under identical hydration conditions once or twice weekly and look at 14-day rolling averages rather than single readings.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Why does a smart scale give a different body fat number than the U.S. Navy method?</h3>
+          <p>Foot-to-foot BIA scales send current mainly up one leg and down the other, estimating total body composition from lower-body hydration and manufacturer regression curves. Circumference formulas model trunk-to-height proportions directly. Pick one primary method and compare changes over 4–8 weeks rather than mixing numbers across devices.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Why do women naturally require higher body fat percentages than men?</h3>
+          <p>Essential fat—required for hormone synthesis, cell membranes, and reproductive function—averages roughly 2%–5% in men compared with 10%–13% in women. Dropping below essential levels impairs endocrine and bone health.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">How often should I re-measure body fat percentage?</h3>
+          <p>Every 2 to 4 weeks is ideal for tape circumferences or skinfold calipers. Meaningful changes in adipose tissue happen gradually; measuring every day mostly reflects water, glycogen, and digestive fluctuations.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Hodgdon JA, Beckett PR. <em>Prediction of percent body fat for U.S. Navy men and women from body circumferences and height.</em> Naval Health Research Center Reports 1984; 84-29.</li>
-        <li>Jackson AS, Pollock ML. <em>Generalized equations for predicting body density of men.</em> Br J Nutr 1978; 40(3):497-504.</li>
+        <li>Hodgdon JA, Beckett MB. <em>Prediction of percent body fat for U.S. Navy men and women from body circumferences and height.</em> Naval Health Research Center Report No. 84-11 &amp; 84-29, 1984.</li>
+        <li>Jackson AS, Pollock ML. <em>Generalized equations for predicting body density of men.</em> Br J Nutr 1978; 40(3):497-504. PMID: 718832.</li>
+        <li>Siri WE. <em>Body composition from fluid spaces and density: analysis of methods.</em> In: Techniques for Measuring Body Composition. National Academy of Sciences, 1961.</li>
       </ul>
 `,
       "hi": `
@@ -454,10 +491,11 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The Significance of Lean Body Mass (LBM)</h2>
-      <p><strong>Lean Body Mass (LBM)</strong>—also referred to as Fat-Free Mass (FFM)—represents the total weight of all non-adipose tissues in the human body: skeletal muscle, vital organs (heart, liver, kidneys, brain), bone mineral structure, and intracellular and extracellular fluids. Unlike total scale weight, LBM is the primary physiological driver of resting basal metabolic rate (BMR), systemic glucose disposal, and physical longevity.</p>
+      <h2>What Is Lean Body Mass (LBM) and Why Does It Matter?</h2>
+      <p><strong>Lean Body Mass (LBM)</strong> represents the combined weight of every non-adipose compartment in the body: skeletal muscle, vital organs (heart, liver, kidneys, brain), bone mineral matrix, connective tissue, and total body water (note that strict "Fat-Free Mass" excludes tiny amounts of essential lipids in nerve and organ membranes, whereas in practical nutrition and anthropometry the two terms are commonly used interchangeably).</p>
+      <p>Because adipose tissue has very low metabolic activity per kilogram compared with organs and skeletal muscle, knowing your LBM is much more useful than scale weight alone. It guides daily protein targets, explains resting energy expenditure differences between muscular and sedentary people of identical weight, and anchors pharmacokinetic fluid normalization.</p>
 
-      <h2>The Three Primary LBM Equations</h2>
+      <h2>Boer, James &amp; Hume LBM Equations Compared</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
@@ -465,7 +503,7 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
               <th class="p-3 border border-[#e6e6e6]">Formula</th>
               <th class="p-3 border border-[#e6e6e6] text-blue-500">Men Equation (W in kg, H in cm)</th>
               <th class="p-3 border border-[#e6e6e6] text-rose-500">Women Equation (W in kg, H in cm)</th>
-              <th class="p-3 border border-[#e6e6e6]">Primary Application</th>
+              <th class="p-3 border border-[#e6e6e6]">Primary Use &amp; Behavior</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6] font-mono text-xs">
@@ -473,35 +511,61 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
               <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-[#464feb]">Boer Formula (1984)</td>
               <td class="p-3 border border-[#e6e6e6] text-blue-500">0.407 &times; W + 0.267 &times; H - 19.2</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-500">0.252 &times; W + 0.473 &times; H - 48.3</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Hospital medication dosing, renal filtration estimation</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Fluid-volume &amp; GFR normalization; remains stable across heavier weights</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">James Formula (1976)</td>
               <td class="p-3 border border-[#e6e6e6] text-blue-500">1.10 &times; W - 128 &times; (W / H)²</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-500">1.07 &times; W - 148 &times; (W / H)²</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Anesthetic drug clearance, baseline metabolic estimation</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Classic metabolic baseline; quadratic term skews downward at very high BMI</td>
             </tr>
             <tr>
               <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Hume Formula (1966)</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500">0.3281 &times; W + 0.33929 &times; H - 29.5336</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500">0.32810 &times; W + 0.33929 &times; H - 29.5336</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-500">0.29569 &times; W + 0.41813 &times; H - 43.2933</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Pharmacokinetics and body water volume modeling</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Total body water modeling (Journal of Clinical Pathology 1966)</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>The Katch-McArdle Formula: Linking Lean Body Mass to BMR</h2>
-      <p>Standard equations calculate calories using total scale weight. However, fat burns very few calories compared to muscle. The <strong>Katch-McArdle equation</strong> calculates resting metabolic rate directly from Lean Body Mass:</p>
-      <div class="my-4 p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)] font-mono text-sm">
-        <code>BMR (kcal/day) = 370 + (21.6 &times; Lean Body Mass in kg)</code>
+      <h2>Worked Calculation &amp; Why Formulas Diverge at Higher Weight</h2>
+      <p>Take an adult male weighing <strong>75 kg</strong> at <strong>175 cm</strong> (5 ft 9 in):</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Boer (1984):</strong> <code>(0.407 &times; 75) + (0.267 &times; 175) - 19.2 = 30.525 + 46.725 - 19.2 = <strong>58.1 kg</strong></code> (58.05 kg exact)</li>
+        <li><strong>James (1976):</strong> <code>(1.10 &times; 75) - 128 &times; (75 / 175)² = 82.5 - 23.51 = <strong>59.0 kg</strong></code></li>
+        <li><strong>Hume (1966):</strong> <code>(0.32810 &times; 75) + (0.33929 &times; 175) - 29.5336 = 24.61 + 59.38 - 29.53 = <strong>54.4 kg</strong></code></li>
+      </ul>
+      <p>Notice what happens if the same 175 cm individual weighs <strong>130 kg</strong> (BMI 42.4 kg/m²): Boer estimates <strong>80.4 kg</strong> of lean mass (reflecting extra structural bone, blood volume, and leg musculature carried at heavier weight), whereas James drops to <strong>72.4 kg</strong> because its negative squared <code>(W/H)²</code> term penalizes very high weights disproportionately. This is why modern clinical and fluid-normalization benchmarks commonly favor the Boer formula across wide BMI ranges.</p>
+
+      <h2>Linking Lean Body Mass to Calories &amp; Daily Protein</h2>
+      <p>Once you have an LBM estimate—either from height/weight equations above or more accurately from <code>Scale Weight &times; (1 - Body Fat % / 100)</code>—you can apply two practical calculations:</p>
+      <ol class="space-y-2 my-3">
+        <li><strong>Katch-McArdle BMR Formula:</strong> Estimates resting expenditure directly from lean mass rather than total weight: <code>BMR (kcal/day) = 370 + (21.6 &times; LBM in kg)</code>. For 58.1 kg of LBM: <code>370 + (21.6 &times; 58.1) = <strong>1,625 kcal/day</strong></code> (or 1,624 kcal/day using unrounded 58.05 kg). This is particularly useful for lean strength athletes whose total weight underestimates their metabolic mass.</li>
+        <li><strong>Protein Sizing Without Over-Dosing Fat Mass:</strong> General resistance-training protein targets (1.6 g/kg total weight) work well at moderate body fat, but for someone carrying significant excess adiposity (35%+ body fat), multiplying total weight can overshoot practical protein needs. Sizing protein closer to 1.8–2.2 g per kg of estimated LBM keeps intake tied to active lean tissue.</li>
+      </ol>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Does gaining water weight or muscle glycogen count as Lean Body Mass?</h3>
+          <p>Yes. Because LBM includes intracellular and extracellular water as well as stored muscle glycogen (each gram of glycogen binds roughly 3 grams of water), high-carbohydrate meals, creatine supplementation, or dehydration can shift measured LBM on DEXA or BIA scans by 1–2 kg even without true muscle protein growth.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Are Boer and Hume accurate for competitive bodybuilders?</h3>
+          <p>Height-and-weight LBM equations assume typical population muscle-to-fat proportions. An athlete carrying unusually high skeletal muscle at 8%–10% body fat will be underestimated by Boer, James, and Hume. When body fat percentage is known from calipers, U.S. Navy tape, or DEXA, computing <code>Weight &times; (1 - %BF/100)</code> is much closer to true LBM.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Can you lose fat while keeping Lean Body Mass intact?</h3>
+          <p>Maintaining a moderate calorie deficit (300–500 kcal/day), eating adequate daily protein, and performing progressive resistance training two to three times per week strongly preserve skeletal muscle mass during fat loss.</p>
+        </div>
       </div>
-      <p>For an individual with 60 kg of LBM: <code>BMR = 370 + (21.6 &times; 60) = 1,666 kcal/day</code>.</p>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Boer P. <em>Estimated lean body mass as an index for normalization of body fluid volumes in humans.</em> Am J Physiol 1984; 247(4 Pt 2):F632-F636. PMID: 6496712.</li>
-        <li>Katch FI, McArdle WD. <em>Nutrition, Weight Control, and Exercise.</em> Boston: Houghton Mifflin, 1977.</li>
+        <li>Boer P. <em>Estimated lean body mass as an index for normalization of body fluid volumes in humans.</em> Am J Physiol 1984; 247(4 Pt 2):F632-F635. PMID: 6496691.</li>
+        <li>Hume R. <em>Prediction of lean body mass from height and weight.</em> J Clin Pathol 1966; 19(4):389-391. PMID: 5929341.</li>
+        <li>Mifflin MD, St Jeor ST, et al. <em>A new predictive equation for resting energy expenditure in healthy individuals.</em> Am J Clin Nutr 1990; 51(2):241-247. PMID: 2305711.</li>
       </ul>
 `,
       "hi": `
@@ -558,7 +622,7 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
 
       <h2>वैज्ञानिक संदर्भ</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Boer P. <em>Estimated lean body mass as an index for normalization of body fluid volumes in humans.</em> Am J Physiol 1984; 247:F632-F636. PMID: 6496712.</li>
+        <li>Boer P. <em>Estimated lean body mass as an index for normalization of body fluid volumes in humans.</em> Am J Physiol 1984; 247:F632-F636. PMID: 6496691.</li>
         <li>Katch FI, McArdle WD. <em>Nutrition, Weight Control, and Exercise.</em> Boston: Houghton Mifflin, 1977.</li>
       </ul>
 `,
@@ -610,50 +674,85 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>Waist-to-Hip Ratio (WHR): Measurement Guidelines and Health Value</h2>
-      <p>While Body Mass Index evaluates overall weight relative to height, it provides zero insight into where fat is stored on the body. Clinical cardiology and endocrinology recognize that <strong>fat distribution matters far more than total scale weight</strong> in predicting cardiovascular events, stroke, and metabolic syndrome. The <strong>Waist-to-Hip Ratio (WHR)</strong> is the gold-standard epidemiological measurement for distinguishing android (abdominal/apple) from gynoid (gluteofemoral/pear) fat distribution.</p>
+      <h2>Why Waist-to-Hip Ratio Captures Risk That BMI Misses</h2>
+      <p>Body Mass Index evaluates total mass relative to height, yet two adults with the same BMI can carry completely different health profiles depending on where adipose tissue sits. Subcutaneous fat stored around the hips and thighs behaves quite differently from metabolically active <strong>visceral fat</strong> packed around abdominal organs like the liver and pancreas.</p>
+      <p>The <strong>Waist-to-Hip Ratio (WHR)</strong> quantifies that distribution simply as <code>Waist Circumference &divide; Hip Circumference</code>. Higher ratios point toward central ("android" or apple-shaped) fat accumulation, while lower ratios reflect gluteofemoral ("gynoid" or pear-shaped) storage.</p>
 
-      <h2>Official WHO and International Diabetes Federation (IDF) Risk Thresholds</h2>
+      <h2>WHO Standardized Tape Measurement Protocol</h2>
+      <p>Accurate comparison against World Health Organization (WHO) cutoffs requires consistent anatomical landmarks rather than guessing by belt size (pants sit below the anatomical waist):</p>
+      <ol class="space-y-1.5 my-3">
+        <li><strong>Stand upright and relaxed:</strong> Measure on bare skin with feet close together and weight evenly balanced.</li>
+        <li><strong>Find the anatomical waist:</strong> Locate the midpoint between the bottom edge of your lowest palpable rib and the top ridge of your hip bone (iliac crest). Wrap a flexible tape horizontally around this level and take the reading at the end of a normal, relaxed exhale without pulling the tape tight into the skin.</li>
+        <li><strong>Measure the widest hip circumference:</strong> Wrap the tape horizontally around the maximum protrusion of the buttocks while keeping the tape parallel to the floor.</li>
+        <li><strong>Divide waist by hip:</strong> Both numbers must share the same unit (cm or inches).</li>
+      </ol>
+
+      <h2>Official WHO Waist-to-Hip Ratio Thresholds &amp; Complementary Metrics</h2>
+      <p>In its 2011 expert consultation report on waist circumference and waist-to-hip ratio, the World Health Organization defined substantially increased risk of metabolic complications (type 2 diabetes and cardiovascular disease) at <strong>WHR &ge; 0.90 for men</strong> and <strong>WHR &ge; 0.85 for women</strong>. Many health screenings group lower thresholds as below:</p>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
-              <th class="p-3 border border-[#e6e6e6]">Cardiometabolic Risk Level</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men WHR Range</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women WHR Range</th>
-              <th class="p-3 border border-[#e6e6e6]">Clinical Meaning</th>
+              <th class="p-3 border border-[#e6e6e6]">Metabolic Risk Category</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500 font-bold">Men WHR</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-500 font-bold">Women WHR</th>
+              <th class="p-3 border border-[#e6e6e6]">Practical Interpretation</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6] font-mono">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-emerald-600 font-bold">Low Risk (Healthy Gynoid)</td>
-              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">&le; 0.90</td>
-              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">&le; 0.80</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Optimal visceral fat levels; lowest cardiovascular morbidity</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-emerald-600 font-bold">Lower Risk</td>
+              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">&lt; 0.90</td>
+              <td class="p-3 border border-[#e6e6e6] text-emerald-600 font-bold">&lt; 0.80</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Lower central visceral fat relative to hip frame</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-amber-600 font-bold">Moderate Risk</td>
-              <td class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">0.91 – 0.99</td>
-              <td class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">0.81 – 0.84</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Early central fat accumulation; lifestyle intervention recommended</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-amber-600 font-bold">Borderline / Moderate Band</td>
+              <td class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">0.90 – 0.99 (WHO cutoff &ge; 0.90)</td>
+              <td class="p-3 border border-[#e6e6e6] text-amber-600 font-bold">0.80 – 0.84</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">In men, &ge; 0.90 already triggers WHO substantially increased risk</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-rose-600 font-bold">High Risk (Android Obesity)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-rose-600 font-bold">Substantially Elevated Risk</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">&ge; 1.00</td>
               <td class="p-3 border border-[#e6e6e6] text-rose-600 font-bold">&ge; 0.85</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans text-rose-600">Substantially elevated incidence of Type 2 diabetes and heart attacks</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Strong central adiposity signal warranting cardiometabolic checkup</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>The INTERHEART Study: Why WHR Outperforms BMI</h2>
-      <p>The definitive scientific justification for prioritizing WHR over BMI came from the landmark <strong>INTERHEART study</strong> in <em>The Lancet</em> (27,098 participants across 52 countries). Researchers proved that abdominal obesity measured by Waist-to-Hip Ratio accounts for over <strong>24% of all first heart attacks worldwide</strong>, whereas BMI showed a weak and inconsistent correlation.</p>
+      <h2>Worked Example: Same BMI, Very Different WHR</h2>
+      <p>Suppose two women both stand <strong>165 cm</strong> tall and weigh <strong>67 kg</strong> (identical BMI of <strong>24.6 kg/m²</strong>, just inside the standard adult healthy bracket):</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Person A:</strong> Waist <strong>76 cm</strong>, Hips <strong>98 cm</strong> &rarr; <code>WHR = 76 / 98 = <strong>0.78</strong></code> (well below the WHO 0.85 risk threshold; waist-to-height ratio 0.46).</li>
+        <li><strong>Person B:</strong> Waist <strong>88 cm</strong>, Hips <strong>94 cm</strong> &rarr; <code>WHR = 88 / 94 = <strong>0.94</strong></code> (exceeds the WHO 0.85 threshold despite a "normal" BMI; waist-to-height ratio 0.53).</li>
+      </ul>
+      <p>BMI alone fails to flag Person B's central adiposity. Pairing WHR (or waist-to-height ratio, where &lt; 0.50 is a general target across sexes) catches central fat risk early.</p>
+
+      <h2>What the INTERHEART Study Demonstrated Globally</h2>
+      <p>Evidence from the large international <strong>INTERHEART case-control study</strong> (Yusuf et al., <em>The Lancet</em> 2005; 27,098 participants across 52 countries: 12,461 myocardial infarction cases and 14,637 controls) showed that abdominal obesity captured by waist-to-hip ratio was a much stronger and more consistent predictor of heart attack risk across men, women, and diverse ethnic groups than BMI. Once adjusted for WHR and standard risk factors, the modest association between BMI and heart attack was no longer statistically significant.</p>
+
+      <h2>Limitations of WHR &amp; Practical Tracking Tips</h2>
+      <p>Because WHR is a ratio, it can stay unchanged if both waist and hips expand equally—or rise slightly if someone builds or loses glute mass while waist stays steady. Therefore, always record your <strong>raw waist circumference in centimeters or inches alongside WHR</strong> every 4 weeks so you see whether waist size itself is shrinking.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Should I use Waist-to-Hip Ratio or Waist-to-Height Ratio?</h3>
+          <p>Both outperform BMI alone for central fat screening. WHR has decades of cardiovascular trial data (including WHO 2011 cutoffs and INTERHEART), while waist-to-height ratio (&lt; 0.50 target) needs only one circumference measurement and applies uniformly across heights. Tracking raw waist plus WHR gives clear context.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Can spot-reduction exercises lower my WHR?</h3>
+          <p>Abdominal exercises strengthen core musculature, but local fat cannot be burned selectively from the waist. Sustained modest calorie deficits, aerobic activity, sleep hygiene, and resistance training gradually reduce visceral adipose stores system-wide.</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>World Health Organization. <em>Waist circumference and waist-hip ratio: report of a WHO expert consultation.</em> Geneva: WHO, 2011.</li>
-        <li>Yusuf S, Hawken S, Ounpuu S, et al. <em>Obesity and the risk of myocardial infarction in 27,000 participants from 52 countries: a case-control study.</em> The Lancet 2005; 366(9497):1640-1649. PMID: 16271642.</li>
+        <li>Yusuf S, Hawken S, Ounpuu S, et al. <em>Obesity and the risk of myocardial infarction in 27,000 participants from 52 countries: a case-control study.</em> The Lancet 2005; 366(9497):1640-1649. PMID: 16271645.</li>
+        <li>Ashwell M, Gibson S. <em>Waist-to-height ratio as an indicator of early health risk: simpler and more predictive than using a matrix based on BMI and waist circumference.</em> BMJ Open 2016; 6(3):e010159. PMID: 26975935.</li>
       </ul>
 `,
       "hi": `
@@ -759,62 +858,93 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
     },
     "contentHtml": {
       "en": `
-      <h2>The History and Science of Ideal Body Weight (IBW)</h2>
-      <p>In pharmacokinetics, toxicology, and nutritional science, researchers frequently determine an individual's <strong>Ideal Body Weight (IBW)</strong>. While standard Body Mass Index provides a broad healthy weight range spanning nearly 20 kilograms, physiological reference models such as ventilator tidal volumes and narrow-index compounds require specific benchmarks based on stature and lean tissue distribution.</p>
+      <h2>Why Ideal Body Weight Equations Still Exist Alongside BMI</h2>
+      <p>Body Mass Index defines a broad healthy weight span covering roughly 15 to 22 kilograms for an average adult height. That range works well for population health screening, but pharmacokinetics, hospital dietetics, and mechanical ventilation protocols often require a single height-based reference weight—commonly called <strong>Ideal Body Weight (IBW)</strong> or <strong>Predicted Body Weight (PBW)</strong>—that ignores excess fat tissue.</p>
+      <p>Because organs and lungs scale tightly with skeletal stature rather than adipose gain, Pai and Paloucek (2000) documented how historical height-weight actuarial tables evolved into simple bedside rules of thumb (50 kg + 2.3 kg per inch above 5 feet for men) and regression equations like Devine and Robinson.</p>
 
-      <h2>The Four Major Ideal Body Weight Formulas</h2>
+      <h2>The Four Major Ideal Body Weight Formulas Compared</h2>
       <div class="my-6 overflow-x-auto rounded-xl border border-[#e6e6e6] bg-[var(--card)] p-4">
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b border-[#e6e6e6] bg-[#f5f5f5] font-bold text-[#1f2937]">
               <th class="p-3 border border-[#e6e6e6]">Formula</th>
-              <th class="p-3 border border-[#e6e6e6] text-blue-500">Men Equation (Height &gt; 5 ft / 60 inches)</th>
-              <th class="p-3 border border-[#e6e6e6] text-rose-500">Women Equation (Height &gt; 5 ft / 60 inches)</th>
-              <th class="p-3 border border-[#e6e6e6]">Primary Application</th>
+              <th class="p-3 border border-[#e6e6e6] text-blue-500">Men (Height &gt; 5 ft / 60 in)</th>
+              <th class="p-3 border border-[#e6e6e6] text-rose-500">Women (Height &gt; 5 ft / 60 in)</th>
+              <th class="p-3 border border-[#e6e6e6]">Origin &amp; Context</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#e6e6e6] font-mono text-xs">
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-[#464feb]">Devine Formula (1974)</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500">50.0 kg + 2.3 kg &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-500">45.5 kg + 2.3 kg &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Universal ICU standard, ventilator tidal volumes (ARDSnet)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold text-[#464feb]">Devine (1974)</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500">50.0 kg + 2.3 kg &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-500">45.5 kg + 2.3 kg &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Gentamicin pharmacokinetics; matches ARDSnet PBW baseline</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Robinson Formula (1983)</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500">52.0 kg + 1.9 kg &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-500">49.0 kg + 1.7 kg &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Empirical nutritional therapy, slightly higher baseline</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Robinson (1983)</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500">52.0 kg + 1.9 kg &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-500">49.0 kg + 1.7 kg &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Refined via Metropolitan Life regression data for drug dosing</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Miller Formula (1983)</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500">56.2 kg + 1.41 kg &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-500">53.1 kg + 1.36 kg &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Adjusts weight curve for shorter adult statures</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Miller (1983)</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500">56.2 kg + 1.41 kg &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-500">53.1 kg + 1.36 kg &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Flatter slope; produces higher IBW estimates for shorter adults</td>
             </tr>
             <tr>
-              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Hamwi Formula (1964)</td>
-              <td class="p-3 border border-[#e6e6e6] text-blue-500">106 lbs + 6 lbs &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] text-rose-500">100 lbs + 5 lbs &times; (Height in - 60)</td>
-              <td class="p-3 border border-[#e6e6e6] font-sans">Widely used in United States clinical dietetics</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans font-semibold">Hamwi (1964)</td>
+              <td class="p-3 border border-[#e6e6e6] text-blue-500">106 lbs + 6 lbs &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] text-rose-500">100 lbs + 5 lbs &times; (in - 60)</td>
+              <td class="p-3 border border-[#e6e6e6] font-sans">Quick clinical dietetics rule of thumb (~48.1 kg / ~45.4 kg base)</td>
             </tr>
           </tbody>
         </table>
       </div>
 
-      <h2>Adjusted Body Weight (AdjBW) for Individuals with Obesity</h2>
-      <p>When an individual weighs significantly above their Ideal Body Weight (BMI &ge; 30 kg/m² or Actual Weight &gt; 120% of IBW), dosing medications based purely on actual total weight causes drug toxicity. Clinical pharmacologists calculate <strong>Adjusted Body Weight (AdjBW)</strong>:</p>
+      <h2>Worked Calculation Comparison Across All Four Equations</h2>
+      <p>Notice how closely the equations align near average heights, yet diverge slightly at shorter or taller statures:</p>
+      <ul class="space-y-1.5 my-3">
+        <li><strong>Man at 5 ft 9 in (69 inches / 175 cm — 9 inches over 5 ft):</strong>
+          Devine = <code>50.0 + (2.3 &times; 9) = <strong>70.7 kg</strong></code>;
+          Robinson = <code>52.0 + (1.9 &times; 9) = <strong>69.1 kg</strong></code>;
+          Miller = <code>56.2 + (1.41 &times; 9) = <strong>68.9 kg</strong></code>;
+          Hamwi = <code>106 + (6 &times; 9) = 160 lbs (<strong>72.6 kg</strong>)</code>.</li>
+        <li><strong>Woman at 5 ft 4 in (64 inches / 163 cm — 4 inches over 5 ft):</strong>
+          Devine = <code>45.5 + (2.3 &times; 4) = <strong>54.7 kg</strong></code>;
+          Robinson = <code>49.0 + (1.7 &times; 4) = <strong>55.8 kg</strong></code>;
+          Miller = <code>53.1 + (1.36 &times; 4) = <strong>58.5 kg</strong></code>;
+          Hamwi = <code>100 + (5 &times; 4) = 120 lbs (<strong>54.4 kg</strong>)</code>.</li>
+      </ul>
+
+      <h2>Adjusted Body Weight &amp; Predicted Body Weight in Practice</h2>
+      <p>Pure IBW ignores excess tissue perfusion completely, which can under-estimate clearance for certain moderately water-soluble compounds or calorie estimates in heavy individuals. Pharmacologists therefore use <strong>Adjusted Body Weight (AdjBW)</strong> when actual body weight exceeds IBW by 20%–30% or more:</p>
       <div class="my-4 p-4 rounded-xl border border-[#e6e6e6] bg-[var(--card)] font-mono text-sm">
         <code>Adjusted Body Weight (kg) = IBW + 0.40 &times; (Actual Weight - IBW)</code>
       </div>
+      <p><strong>Worked AdjBW Example:</strong> A 5 ft 9 in man (Devine IBW = 70.7 kg) weighing 100 kg has an AdjBW of <code>70.7 + 0.40 &times; (100 - 70.7) = 70.7 + 11.72 = <strong>82.4 kg</strong></code>.</p>
+      <p>Meanwhile, in critical care lung-protective ventilation, the landmark <strong>ARDS Network trial</strong> (<em>NEJM</em> 2000; 861 patients) used Predicted Body Weight (50.0 + 2.3 &times; [height in - 60] for men; 45.5 + 2.3 &times; [height in - 60] for women) to set ventilator tidal volumes at <strong>6 mL/kg PBW</strong> rather than 12 mL/kg. Mortality dropped from 39.8% in the traditional-volume group to 31.0% in the lower-volume group (P = 0.007), demonstrating why scaling airway volume by height instead of fat mass saves lives.</p>
 
-      <h2>Critical Care: Mechanical Ventilation in ARDS</h2>
-      <p>During acute respiratory distress syndrome (ARDS), the ARDS Network clinical trial proved that mechanical ventilators must be set to deliver low tidal volumes of <strong>6 mL per kilogram of Ideal Body Weight (not actual weight)</strong>. Lungs do not expand when a person gains adipose tissue; setting ventilator volumes based on actual weight ruptures alveoli (barotrauma).</p>
+      <h2>Limitations for Athletes &amp; Adults Under 5 Feet Tall</h2>
+      <p>First, IBW formulas were never designed as aesthetic weight targets; muscular athletes frequently carry 10–15 kg above Devine IBW with low body fat and robust cardiovascular fitness. Second, because every classic formula begins at 60 inches (5 ft), subtracting inches below 5 ft can produce unrealistically low weights in shorter women (&lt; 152 cm), making the healthy WHO BMI range (18.5–24.9 kg/m², or 18.5–22.9 kg/m² for Asian/Indian adults) much better suited for everyday personal goals.</p>
+
+      <h2>Frequently Asked Questions</h2>
+      <div class="space-y-4 my-4">
+        <div>
+          <h3 class="text-base font-bold">Which IBW formula is considered the most accurate for personal weight goals?</h3>
+          <p>Pai and Paloucek (2000) concluded that Devine, Robinson, and Miller yield closely aligned clinical estimates because all descend from historical actuarial mortality tables. For personal lifestyle goals rather than clinical dosing, viewing the full healthy BMI weight range for your height gives a far healthier target than aiming at one rigid kilogram number.</p>
+        </div>
+        <div>
+          <h3 class="text-base font-bold">Why does Devine IBW differ from the middle of the healthy BMI range?</h3>
+          <p>Devine's equation increases weight linearly per inch, whereas BMI scales weight with height squared (height²). As a result, Devine tends to sit near BMI 22–23 for average-height men, slightly lower for shorter women, and leans lower at very tall statures (&gt; 190 cm).</p>
+        </div>
+      </div>
 
       <h2>Scientific References</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Devine BJ. <em>Gentamicin therapy.</em> Drug Intell Clin Pharm 1974; 8:650-655.</li>
-        <li>The ARDS Network. <em>Ventilation with lower tidal volumes for acute lung injury and ARDS.</em> N Engl J Med 2000; 342:1301-1308. PMID: 10793162.</li>
+        <li>Pai MP, Paloucek FP. <em>The origin of the "ideal" body weight equations.</em> Ann Pharmacother 2000; 34(9):1066-1069. PMID: 10981254.</li>
+        <li>Robinson JD, Lupkiewicz SM, Palenik L, Lopez LM, Ariet M. <em>Determination of ideal body weight for drug dosage calculations.</em> Am J Hosp Pharm 1983; 40(6):1016-1019. PMID: 6869387.</li>
+        <li>The Acute Respiratory Distress Syndrome Network. <em>Ventilation with lower tidal volumes as compared with traditional tidal volumes for acute lung injury and the acute respiratory distress syndrome.</em> N Engl J Med 2000; 342(18):1301-1308. PMID: 10793162.</li>
       </ul>
 `,
       "hi": `

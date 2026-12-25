@@ -99,12 +99,12 @@ const bylineLabels: Record<string, { writtenBy: string; author: string; role: st
 const byline = bylineLabels[lang] || bylineLabels.en;
 
 const verificationBadges: Record<string, { algo: string; edu: string }> = {
-  en: { algo: "Algorithmic Verification (WHO & CDC Equations)", edu: "Educational Resource • Non-Physician Authored" },
-  es: { algo: "Verificación Algorítmica (Ecuaciones de la OMS y CDC)", edu: "Recurso Educativo • Sin Autoría Médica" },
-  fr: { algo: "Vérification Algorithmique (Équations OMS & CDC)", edu: "Ressource Éducative • Non Rédigée par un Médecin" },
-  de: { algo: "Algorithmische Verifizierung (WHO- & CDC-Gleichungen)", edu: "Pädagogische Ressource • Nicht von Ärzten verfasst" },
-  ko: { algo: "알고리즘 수식 검증 (WHO 및 CDC 표준 공식)", edu: "교육용 건강 정보 • 의사 미작성 리소스" },
-  hi: { algo: "एल्गोरिदम सत्यापन (WHO एवं CDC मानक सूत्र)", edu: "शैक्षणिक संसाधन • चिकित्सक द्वारा अप्रमाणित" }
+  en: { algo: "Algorithmic Verification (WHO & CDC Equations)", edu: "Independent Educational Guide • Not Medical Advice" },
+  es: { algo: "Verificación Algorítmica (Ecuaciones de la OMS y CDC)", edu: "Guía Educativa Independiente • No Es Consejo Médico" },
+  fr: { algo: "Vérification Algorithmique (Équations OMS & CDC)", edu: "Guide Éducatif Indépendant • Avis Non Médical" },
+  de: { algo: "Algorithmische Verifizierung (WHO- & CDC-Gleichungen)", edu: "Unabhängiger Leitfaden • Keine Medizinische Beratung" },
+  ko: { algo: "알고리즘 수식 검증 (WHO 및 CDC 표준 공식)", edu: "독립 교육 가이드 • 의학적 조언 아님" },
+  hi: { algo: "एल्गोरिदम सत्यापन (WHO एवं CDC मानक सूत्र)", edu: "स्वतंत्र शैक्षिक गाइड • चिकित्सा सलाह नहीं" }
 };
 const badges = verificationBadges[lang] || verificationBadges.en;
 
@@ -131,8 +131,8 @@ const authorBoxContent: Record<string, {
     policyLink: "Editorial & Review Policy",
     verificationTitle: "Automated Algorithmic Verification",
     verificationDesc: "Every equation, imperial conversion constant (703), and metabolic formula (Mifflin-St Jeor, WHO cut-offs) cited in this guide is verified against published academic literature using automated test suites.",
-    disclaimerTitle: "Non-Physician Educational Disclaimer",
-    disclaimerDesc: "Real BMI is an independent educational tool, not a physician-reviewed or clinical healthcare service. This content is for educational screening only and is not medical advice. Always consult a licensed medical professional for clinical diagnosis or treatment."
+    disclaimerTitle: "Educational Scope & Medical Disclaimer",
+    disclaimerDesc: "Real BMI is an independent educational resource created by a software engineer, not a physician-reviewed or clinical healthcare service. This content is for informational awareness only and is not medical advice. Always consult a licensed medical professional for clinical diagnosis or treatment."
   },
   es: {
     aboutTitle: "Sobre la Autora",
@@ -248,7 +248,7 @@ const relatedToolsLabel: Record<string, string> = {
       title={articleTitle}
       eyebrow={articleCategory}
       description={articleDescription}
-      returnUrl="/en/blog/"
+      returnUrl={`/${lang}/blog/`}
       returnLabel={blogLabels[lang] || blogLabels.en}
     >
       <!-- Visible Editorial Byline & Verification Card -->
@@ -319,61 +319,42 @@ const relatedToolsLabel: Record<string, string> = {
           </div>
         )}
 
-        <!-- Author Profile & Clinical Transparency Section -->
-        <div class="mt-12 not-prose p-6 sm:p-8 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-sm space-y-6">
-          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 pb-6 border-b border-[var(--border)]">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[var(--accent)] to-[#d44f30] flex items-center justify-center text-white font-display font-black text-xl shadow-md shrink-0">
-              BD
+        <!-- Compact Author & Educational Scope Notice -->
+        <div class="mt-10 not-prose p-5 sm:p-6 rounded-2xl bg-[var(--card)] border border-[var(--border)] shadow-xs space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-[var(--border)]/70">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[#d44f30] flex items-center justify-center text-white font-display font-black text-sm shadow-xs shrink-0">
+                BD
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-sm font-bold text-[var(--foreground)]">Bhawanshi Dosi</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">{authorBox.badge}</span>
+                </div>
+                <p class="text-xs text-[var(--muted-foreground)]">{byline.role}</p>
+              </div>
             </div>
-            <div class="space-y-1.5">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="text-xs uppercase tracking-wider font-semibold text-[var(--muted-foreground)]">{authorBox.aboutTitle}</span>
-                <h4 class="text-lg font-bold text-[var(--foreground)]">Bhawanshi Dosi</h4>
-                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[var(--accent)]/10 text-[var(--accent)] border border-[var(--accent)]/20">{authorBox.badge}</span>
-              </div>
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                {authorBox.bio}
-              </p>
-              <div class="pt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-semibold text-[var(--accent)]">
-                <a href={`/${lang}/about/`} class="hover:underline">{authorBox.aboutLink} &rarr;</a>
-                <a href={`/${lang}/methodology/`} class="hover:underline">{authorBox.methodologyLink} &rarr;</a>
-                <a href={`/${lang}/sources/`} class="hover:underline">{authorBox.sourcesLink} &rarr;</a>
-                <a href={`/${lang}/editorial-policy/`} class="hover:underline">{authorBox.policyLink} &rarr;</a>
-              </div>
+            <div class="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-xs font-semibold text-[var(--accent)]">
+              <a href={`/${lang}/about/`} class="hover:underline">{authorBox.aboutLink}</a>
+              <a href={`/${lang}/methodology/`} class="hover:underline">{authorBox.methodologyLink}</a>
+              <a href={`/${lang}/sources/`} class="hover:underline">{authorBox.sourcesLink}</a>
+              <a href={`/${lang}/editorial-policy/`} class="hover:underline">{authorBox.policyLink}</a>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-            <div class="p-4 rounded-xl bg-[var(--muted)]/40 border border-[var(--border)] space-y-1.5">
-              <div class="flex items-center gap-2 font-bold text-[var(--foreground)]">
-                <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                <span>{authorBox.verificationTitle}</span>
-              </div>
-              <p class="text-[var(--muted-foreground)] leading-normal">
-                {authorBox.verificationDesc}
-              </p>
-            </div>
-
-            <div class="p-4 rounded-xl bg-[var(--muted)]/40 border border-[var(--border)] space-y-1.5">
-              <div class="flex items-center gap-2 font-bold text-[var(--foreground)]">
-                <svg class="w-4 h-4 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path></svg>
-                <span>{authorBox.disclaimerTitle}</span>
-              </div>
-              <p class="text-[var(--muted-foreground)] leading-normal">
-                {authorBox.disclaimerDesc}
-              </p>
-            </div>
-          </div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
+            <strong class="text-[var(--foreground)]">{authorBox.disclaimerTitle}:</strong> {authorBox.disclaimerDesc}
+          </p>
         </div>
 
         <!-- 1. Related Evidence-Based Guides -->
-        <div class="mt-14 not-prose">
+        <div class="mt-10 not-prose">
           <LatestArticles 
             lang={lang}
             slugs={relatedArticleSlugs}
             limit={3}
+            compact={true}
             title={relatedGuidesTitle[lang] || relatedGuidesTitle.en}
-            subtitle={relatedGuidesSubtitle[lang] || relatedGuidesSubtitle.en}
           />
         </div>
 
