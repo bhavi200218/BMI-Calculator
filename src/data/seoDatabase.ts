@@ -818,7 +818,7 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
         {
           "col1": "Overweight (Pre-obese)",
           "col2": "25.0 – 29.9 kg/m²",
-          "col3": " (Asian cutoff: 23.0 kg/m²)"
+          "col3": "Overweight reference range (Asian cutoff: 23.0 kg/m²)"
         },
         {
           "col1": "Obesity Class I",
@@ -1189,16 +1189,6 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col1": "मोटापा श्रेणी III (ओबेसिटी क्लास III)",
           "col2": "≥ 40.0 kg/m²",
           "col3": "गंभीर मोटापा संदर्भ श्रेणी"
-        },
-        {
-          "col1": "श्रेणी / स्तर 7",
-          "col2": "35.0 – 39.9 kg/m²",
-          "col3": "मोटापा श्रेणी II स्क्रीनिंग संदर्भ"
-        },
-        {
-          "col1": "श्रेणी / स्तर 8",
-          "col2": "≥ 40.0 kg/m²",
-          "col3": "गंभीर मोटापा श्रेणी III संदर्भ सीमा"
         }
       ],
       "faqs": [
@@ -1964,14 +1954,9 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col3": "आदर्श वजन: पुरुष ~77.6 kg | महिला ~73.1 kg"
         },
         {
-          "col1": "श्रेणी / स्तर 8",
-          "col2": "62.0 – 83.4 kg (136 – 184 lbs)",
-          "col3": "आदर्श डिवाइन वजन: पुरुष ~77.6 kg | महिला ~73.1 kg"
-        },
-        {
-          "col1": "श्रेणी / स्तर 9",
-          "col2": "65.4 – 88.0 kg (144 – 194 lbs)",
-          "col3": "आदर्श डिवाइन वजन: पुरुष ~82.2 kg | महिला ~77.7 kg"
+          "col1": "6 फीट 2 इंच (188 cm)",
+          "col2": "65.4 – 88.0 किग्रा (144 – 194 lbs)",
+          "col3": "आदर्श वजन: पुरुष ~82.2 kg | महिला ~77.7 kg"
         }
       ],
       "faqs": [
@@ -3665,8 +3650,8 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col3": "Rango común en adultos"
         },
         {
-          "col1": "Categoría / Nivel 5",
-          "col2": "Men: ≥ 25% | Women: ≥ 32%",
+          "col1": "Obesidad / Exceso de Grasa",
+          "col2": "Hombres: ≥ 25% | Mujeres: ≥ 32%",
           "col3": "Categoría de referencia de mayor grasa corporal; varía según edad y género"
         }
       ],
@@ -3713,18 +3698,18 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col3": "Niveau habituel chez les sportifs"
         },
         {
-          "col1": "Catégorie / Niveau 3",
-          "col2": "Men: 14% - 17% | Women: 21% - 24%",
+          "col1": "Forme / Fitness",
+          "col2": "Hommes : 14% - 17% | Femmes : 21% - 24%",
           "col3": "Plage de référence courante pour les populations sportives"
         },
         {
-          "col1": "Catégorie / Niveau 4",
-          "col2": "Men: 18% - 24% | Women: 25% - 31%",
+          "col1": "Moyenne Acceptable",
+          "col2": "Hommes : 18% - 24% | Femmes : 25% - 31%",
           "col3": "Plage de pourcentage de graisse corporelle acceptable pour adultes en bonne santé"
         },
         {
-          "col1": "Catégorie / Niveau 5",
-          "col2": "Men: ≥ 25% | Women: ≥ 32%",
+          "col1": "Taux Élevé / Obésité",
+          "col2": "Hommes : ≥ 25% | Femmes : ≥ 32%",
           "col3": "Catégorie de référence de masse grasse plus élevée ; varie selon l'âge et le sexe"
         }
       ],
@@ -3771,18 +3756,18 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col3": "Typisch für trainierte Athleten"
         },
         {
-          "col1": "Kategorie / Stufe 3",
-          "col2": "Men: 14% - 17% | Women: 21% - 24%",
+          "col1": "Fitness",
+          "col2": "Männer: 14% - 17% | Frauen: 21% - 24%",
           "col3": "Referenzbereich für fitnessorientierte Personen"
         },
         {
-          "col1": "Kategorie / Stufe 4",
-          "col2": "Men: 18% - 24% | Women: 25% - 31%",
+          "col1": "Durchschnitt / Akzeptabel",
+          "col2": "Männer: 18% - 24% | Frauen: 25% - 31%",
           "col3": "Standardmäßig akzeptabler Körperfettanteil für gesunde Erwachsene"
         },
         {
-          "col1": "Kategorie / Stufe 5",
-          "col2": "Men: ≥ 25% | Women: ≥ 32%",
+          "col1": "Adipositas / Erhöht",
+          "col2": "Männer: ≥ 25% | Frauen: ≥ 32%",
           "col3": "Höhere Körperfett-Referenzkategorie; Einordnung variiert nach Alter und Geschlecht"
         }
       ],
@@ -3829,18 +3814,18 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col3": "운동선수의 일반적 체지방률"
         },
         {
-          "col1": "범주 / 단계 3",
-          "col2": "Men: 14% - 17% | Women: 21% - 24%",
+          "col1": "피트니스 수준",
+          "col2": "남성: 14% - 17% | 여성: 21% - 24%",
           "col3": "피트니스 지향 인구에서 흔히 사용되는 기준 범위"
         },
         {
-          "col1": "범주 / 단계 4",
-          "col2": "Men: 18% - 24% | Women: 25% - 31%",
+          "col1": "평균 / 표준 범위",
+          "col2": "남성: 18% - 24% | 여성: 25% - 31%",
           "col3": "건강한 성인을 위한 표준 권장 체지방률 범위"
         },
         {
-          "col1": "범주 / 단계 5",
-          "col2": "Men: ≥ 25% | Women: ≥ 32%",
+          "col1": "체지방 과다 / 비만",
+          "col2": "남성: ≥ 25% | 여성: ≥ 32%",
           "col3": "높은 체지방 참고 범주; 연령 및 성별에 따라 해석 차이"
         }
       ],
@@ -3887,18 +3872,18 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
           "col3": "एथलीटों में सामान्य वसा"
         },
         {
-          "col1": "श्रेणी / स्तर 3",
-          "col2": "Men: 14% - 17% | Women: 21% - 24%",
+          "col1": "फिटनेस स्तर",
+          "col2": "पुरुष: 14% - 17% | महिला: 21% - 24%",
           "col3": "फिटनेस उन्मुख व्यक्तियों के लिए संदर्भ सीमा"
         },
         {
-          "col1": "श्रेणी / स्तर 4",
-          "col2": "Men: 18% - 24% | Women: 25% - 31%",
+          "col1": "औसत / सामान्य सीमा",
+          "col2": "पुरुष: 18% - 24% | महिला: 25% - 31%",
           "col3": "स्वस्थ वयस्कों के लिए मानक स्वीकार्य शरीर वसा प्रतिशत सीमा"
         },
         {
-          "col1": "श्रेणी / स्तर 5",
-          "col2": "Men: ≥ 25% | Women: ≥ 32%",
+          "col1": "अधिक वसा / मोटापा",
+          "col2": "पुरुष: ≥ 25% | महिला: ≥ 32%",
           "col3": "उच्च शरीर वसा संदर्भ श्रेणी; आयु और लिंग के अनुसार व्याख्या भिन्न"
         }
       ],
@@ -5788,17 +5773,17 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "tableRows": [
         {
           "col1": "Categoría de Riesgo Bajo",
-          "col2": "Men: < 0.90 | Women: < 0.80",
+          "col2": "Hombres: < 0.90 | Mujeres: < 0.80",
           "col3": "Referencia de distribución de grasa subcutánea"
         },
         {
           "col1": "Categoría de Riesgo Moderado",
-          "col2": "Men: 0.90 – 0.99 | Women: 0.80 – 0.84",
+          "col2": "Hombres: 0.90 – 0.99 | Mujeres: 0.80 – 0.84",
           "col3": "Referencia moderada de grasa abdominal central"
         },
         {
           "col1": "Categoría de Riesgo Alto",
-          "col2": "Men: ≥ 1.00 | Women: ≥ 0.85",
+          "col2": "Hombres: ≥ 1.00 | Mujeres: ≥ 0.85",
           "col3": "Mayor distribución de grasa central; contexto adicional"
         }
       ],
@@ -5836,17 +5821,17 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "tableRows": [
         {
           "col1": "Catégorie Risque Faible",
-          "col2": "Men: < 0.90 | Women: < 0.80",
+          "col2": "Hommes : < 0.90 | Femmes : < 0.80",
           "col3": "Fenêtre de distribution de graisse sous-cutanée"
         },
         {
           "col1": "Catégorie Risque Modéré",
-          "col2": "Men: 0.90 – 0.99 | Women: 0.80 – 0.84",
+          "col2": "Hommes : 0.90 – 0.99 | Femmes : 0.80 – 0.84",
           "col3": "Fenêtre modérée de graisse abdominale centrale"
         },
         {
           "col1": "Catégorie Risque Élevé",
-          "col2": "Men: ≥ 1.00 | Women: ≥ 0.85",
+          "col2": "Hommes : ≥ 1.00 | Femmes : ≥ 0.85",
           "col3": "Distribution plus élevée de graisse centrale ; contexte additionnel"
         }
       ],
@@ -5884,17 +5869,17 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "tableRows": [
         {
           "col1": "Niedrige Risiko-Kategorie",
-          "col2": "Men: < 0.90 | Women: < 0.80",
+          "col2": "Männer: < 0.90 | Frauen: < 0.80",
           "col3": "Referenzbereich für subkutane Fettverteilung"
         },
         {
           "col1": "Moderate Risiko-Kategorie",
-          "col2": "Men: 0.90 – 0.99 | Women: 0.80 – 0.84",
+          "col2": "Männer: 0.90 – 0.99 | Frauen: 0.80 – 0.84",
           "col3": "Moderater Referenzbereich für zentrales Bauchfett"
         },
         {
           "col1": "Höhere Risiko-Kategorie",
-          "col2": "Men: ≥ 1.00 | Women: ≥ 0.85",
+          "col2": "Männer: ≥ 1.00 | Frauen: ≥ 0.85",
           "col3": "Höhere zentrale Fettverteilung; zusätzlicher Screening-Kontext"
         }
       ],
@@ -5932,17 +5917,17 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "tableRows": [
         {
           "col1": "낮은 위험군",
-          "col2": "Men: < 0.90 | Women: < 0.80",
+          "col2": "남성: < 0.90 | 여성: < 0.80",
           "col3": "피하지방 분포 참고 기준"
         },
         {
           "col1": "중간 위험군",
-          "col2": "Men: 0.90 – 0.99 | Women: 0.80 – 0.84",
+          "col2": "남성: 0.90 – 0.99 | 여성: 0.80 – 0.84",
           "col3": "중등도 복부 내장지방 참고 기준"
         },
         {
           "col1": "높은 위험군",
-          "col2": "Men: ≥ 1.00 | Women: ≥ 0.85",
+          "col2": "남성: ≥ 1.00 | 여성: ≥ 0.85",
           "col3": "높은 중심부 지방 분포 기준; 추가 검토 필요"
         }
       ],
@@ -5980,17 +5965,17 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
       "tableRows": [
         {
           "col1": "निम्न जोखिम श्रेणी",
-          "col2": "Men: < 0.90 | Women: < 0.80",
+          "col2": "पुरुष: < 0.90 | महिला: < 0.80",
           "col3": "उपचर्म वसा वितरण संदर्भ सीमा"
         },
         {
           "col1": "मध्यम जोखिम श्रेणी",
-          "col2": "Men: 0.90 – 0.99 | Women: 0.80 – 0.84",
+          "col2": "पुरुष: 0.90 – 0.99 | महिला: 0.80 – 0.84",
           "col3": "मध्यम पेट की वसा संदर्भ सीमा"
         },
         {
           "col1": "उच्च जोखिम श्रेणी",
-          "col2": "Men: ≥ 1.00 | Women: ≥ 0.85",
+          "col2": "पुरुष: ≥ 1.00 | महिला: ≥ 0.85",
           "col3": "उच्च केंद्रीय वसा वितरण संदर्भ सीमा"
         }
       ],
@@ -6077,12 +6062,12 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
         {
           "col1": "Lactantes (0–12 meses)",
           "col2": "0.25 m² – 0.35 m²",
-          "col3": "Rango de referencia Infant population rango de referencia"
+          "col3": "Rango de referencia para población infantil (lactantes)"
         },
         {
           "col1": "Niños (1–12 años)",
           "col2": "0.50 m² – 1.07 m²",
-          "col3": "Rango de referencia Child population rango de referencia"
+          "col3": "Rango de referencia para población pediátrica"
         },
         {
           "col1": "Promedio Mujeres Adultas",
@@ -6122,12 +6107,12 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
         {
           "col1": "Nourrissons (0–12 mois)",
           "col2": "0.25 m² – 0.35 m²",
-          "col3": "Plage de référence Infant population plage de référence"
+          "col3": "Plage de référence pour les nourrissons"
         },
         {
           "col1": "Enfants (1–12 ans)",
           "col2": "0.50 m² – 1.07 m²",
-          "col3": "Plage de référence Child population plage de référence"
+          "col3": "Plage de référence pour la population pédiatrique"
         },
         {
           "col1": "Moyenne Femmes Adultes",
@@ -6167,12 +6152,12 @@ export const seoDatabase: Record<string, Record<string, ToolContent>> = {
         {
           "col1": "Säuglinge (0–12 Monate)",
           "col2": "0.25 m² – 0.35 m²",
-          "col3": "Referenzbereich Infant population Referenzbereich"
+          "col3": "Referenzbereich für Säuglinge"
         },
         {
           "col1": "Kinder (1–12 Jahre)",
           "col2": "0.50 m² – 1.07 m²",
-          "col3": "Referenzbereich Child population Referenzbereich"
+          "col3": "Referenzbereich für Kinder"
         },
         {
           "col1": "Erwachsene Frauen (Durchschnitt)",
