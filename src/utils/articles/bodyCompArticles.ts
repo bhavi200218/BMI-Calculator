@@ -806,7 +806,7 @@ export const bodyCompArticles: Record<string, BlogArticleData> = {
       <h2>वैज्ञानिक संदर्भ</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>World Health Organization. <em>Waist circumference and waist-hip ratio: report of a WHO expert consultation.</em> Geneva: WHO, 2011.</li>
-        <li>Yusuf S, et al. <em>Obesity and the risk of myocardial infarction in 27,000 participants from 52 countries.</em> The Lancet 2005; 366:1640-1649. PMID: 16271642.</li>
+        <li>Yusuf S, et al. <em>Obesity and the risk of myocardial infarction in 27,000 participants from 52 countries.</em> The Lancet 2005; 366:1640-1649. PMID: 16271645.</li>
       </ul>
 `,
       "es": `

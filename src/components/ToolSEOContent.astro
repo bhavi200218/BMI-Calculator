@@ -53,15 +53,15 @@ const faqSchema = {
 const toolSpecificReferences: Record<string, { name: string; url?: string }[]> = {
   '3d-bmi-calculator': [
     { name: 'Trefethen LN. A New BMI Calculation (Mathematical Institute, University of Oxford, 2013)', url: 'https://people.maths.ox.ac.uk/trefethen/bmi.html' },
-    { name: 'University of Oxford Mathematical Institute: New Body Mass Index Research', url: 'https://www.maths.ox.ac.uk/about-us/life-oxford-mathematics/oxford-mathematicians/nick-trefethen/bmi' },
+    { name: 'Trefethen LN. New BMI Calculator & Scaling Notes (Mathematical Institute, University of Oxford)', url: 'https://people.maths.ox.ac.uk/trefethen/bmi_calc.html' },
     { name: 'WHO Body Mass Index Classifications & Global Health Observatory', url: 'https://www.who.int/data/gho/data/themes/topics/indicator-groups/GHO/bmi-among-adults' },
     { name: 'CDC Body Mass Index (BMI) Adult Reference Guidelines', url: 'https://www.cdc.gov/bmi/faq/' }
   ],
   'bmr-calculator': [
     { name: 'Mifflin MD, St Jeor GE, et al. Predictive BMR Equation Study (AJCN)', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
-    { name: 'NIH PMC Research: Evaluation of Predictive Energy Equations', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4564867/' },
+    { name: 'Frankenfield D, Roth-Yousey L, Compher C. Comparison of predictive equations for resting metabolic rate in healthy nonobese and obese adults (J Am Diet Assoc 2005)', url: 'https://pubmed.ncbi.nlm.nih.gov/15883556/' },
     { name: 'Elia M. Organ and tissue contribution to metabolic rate. In: Kinney JM, Tucker HN, eds. Energy Metabolism: Tissue Determinants and Cellular Corollaries (Raven Press 1992, pp. 61–79)' },
-    { name: 'Gallagher D, et al. Organ-tissue biology of metabolic rate (Am J Clin Nutr 1998)', url: 'https://pubmed.ncbi.nlm.nih.gov/9537604/' }
+    { name: 'Gallagher D, Belmonte D, Deurenberg P, et al. Organ-tissue mass measurement allows modeling of REE and metabolically active tissue mass (Am J Physiol 1998)', url: 'https://pubmed.ncbi.nlm.nih.gov/9688626/' }
   ],
   'tdee-calculator': [
     { name: 'Mifflin MD, St Jeor GE, et al. Predictive BMR Equation Study (AJCN 1990)', url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
@@ -82,20 +82,19 @@ const toolSpecificReferences: Record<string, { name: string; url?: string }[]> =
     { name: 'CDC Steps for Losing Weight & Energy Balance Reference', url: 'https://www.cdc.gov/healthy-weight-growth/losing-weight/' }
   ],
   'ideal-weight-calculator': [
-    { name: 'Devine BJ. Ideal Body Weight Equations (Drug Intell Clin Pharm 1974)', url: 'https://pubmed.ncbi.nlm.nih.gov/4819440/' },
+    { name: 'Devine BJ. Gentamicin therapy / Ideal Body Weight Equations (Drug Intell Clin Pharm 1974; 8:650–655)', url: 'https://doi.org/10.1177/106002807400801104' },
     { name: 'Robinson JD, et al. Determination of Ideal Body Weight for Drug Dosing (Am J Hosp Pharm 1983)', url: 'https://pubmed.ncbi.nlm.nih.gov/6869387/' },
-    { name: 'NIH PMC Evaluation of Historical Ideal Body Weight Formulas', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4891157/' }
+    { name: 'Pai MP, Paloucek FP. The origin of the "ideal" body weight equations (Ann Pharmacother 2000)', url: 'https://pubmed.ncbi.nlm.nih.gov/10981254/' }
   ],
   'healthy-weight-by-height': [
     { name: 'WHO Global Health Observatory Adult BMI Range & Healthy Weight Standards', url: 'https://www.who.int/data/gho/data/themes/topics/indicator-groups/GHO/bmi-among-adults' },
-    { name: 'Devine BJ. Ideal Body Weight Equations (Drug Intell Clin Pharm 1974)', url: 'https://pubmed.ncbi.nlm.nih.gov/4819440/' },
+    { name: 'Devine BJ. Gentamicin therapy / Ideal Body Weight Equations (Drug Intell Clin Pharm 1974; 8:650–655)', url: 'https://doi.org/10.1177/106002807400801104' },
     { name: 'CDC Healthy Weight, Nutrition, and Physical Activity Guidelines', url: 'https://www.cdc.gov/healthy-weight-growth/losing-weight/' },
     { name: 'Hamwi GJ. Therapy: Changing concepts in diabetes mellitus. In: Danowski TS, ed. Diabetes Mellitus: Diagnosis and Treatment, Vol. 1 (ADA 1964, pp. 73–78)' }
   ],
   'lean-body-mass-calculator': [
     { name: 'Boer P. Estimated lean body mass as an index for normalization of body fluid volumes in humans (Am J Physiol 1984 Oct; 247(4 Pt 2):F632–F636)', url: 'https://pubmed.ncbi.nlm.nih.gov/6496691/' },
-    { name: 'Hume R. Prediction of Lean Body Mass from Height and Weight (J Clin Pathol 1966)', url: 'https://pubmed.ncbi.nlm.nih.gov/5918412/' },
-    { name: 'NIH PMC Research: Anthropometric Equations for Body Composition', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7355018/' }
+    { name: 'Hume R. Prediction of Lean Body Mass from Height and Weight (J Clin Pathol 1966)', url: 'https://pubmed.ncbi.nlm.nih.gov/5929341/' }
   ],
   'macro-calculator': [
     { name: 'USDA Dietary Guidelines for Americans (Acceptable Macronutrient Distribution Ranges)', url: 'https://www.dietaryguidelines.gov/' },
@@ -103,10 +102,10 @@ const toolSpecificReferences: Record<string, { name: string; url?: string }[]> =
   ],
   'waist-to-hip-ratio-calculator': [
     { name: 'WHO Waist Circumference and Waist-to-Hip Ratio Report (2011)', url: 'https://www.who.int/publications/i/item/9789241501491' },
-    { name: 'NIH PMC Anthropometric Proxy Measures for Abdominal Adiposity', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4926839/' }
+    { name: 'Yusuf S, Hawken S, Ounpuu S, et al. Obesity and the risk of myocardial infarction in 27,000 participants from 52 countries (Lancet 2005)', url: 'https://pubmed.ncbi.nlm.nih.gov/16271645/' }
   ],
   'water-intake-calculator': [
-    { name: 'Armstrong LE, et al. Urine Color as an Estimate of Hydration Status (Int J Sport Nutr)', url: 'https://pubmed.ncbi.nlm.nih.gov/9872034/' },
+    { name: 'Armstrong LE, et al. Urinary indices of hydration status (Int J Sport Nutr 1994)', url: 'https://pubmed.ncbi.nlm.nih.gov/7987361/' },
     { name: 'ACSM Position Stand: Exercise and Fluid Replacement (Med Sci Sports Exerc)', url: 'https://pubmed.ncbi.nlm.nih.gov/17277604/' },
     { name: 'National Academies Dietary Reference Intakes for Water, Potassium & Sodium', url: 'https://www.ncbi.nlm.nih.gov/books/NBK225932/' }
   ],
@@ -132,8 +131,8 @@ const toolSpecificReferences: Record<string, { name: string; url?: string }[]> =
   ],
   '1rm-calculator': [
     { name: 'ACSM Position Stand: Progression Models in Resistance Training for Healthy Adults', url: 'https://pubmed.ncbi.nlm.nih.gov/19204579/' },
-    { name: 'LeSuer DA, et al. Accuracy of Prediction Equations for Estimating 1-RM Performance (J Strength Cond Res)', url: 'https://pubmed.ncbi.nlm.nih.gov/9565931/' },
-    { name: 'Epley B. Poundage Chart. Boyd Epley Workout', url: 'https://pubmed.ncbi.nlm.nih.gov/9565931/' },
+    { name: 'LeSuer DA, et al. Accuracy of Prediction Equations for Estimating 1-RM Performance (J Strength Cond Res 1997)', url: 'https://doi.org/10.1519/00124278-199711000-00001' },
+    { name: 'Epley B. Poundage Chart. Boyd Epley Workout (University of Nebraska, 1985)' },
     { name: 'Brzycki M. Strength Testing—Predicting a One-Rep Max (JOHPERD)', url: 'https://www.tandfonline.com/doi/abs/10.1080/07303084.1993.10606684' }
   ],
   'body-fat-calculator': [
@@ -146,7 +145,7 @@ const toolSpecificReferences: Record<string, { name: string; url?: string }[]> =
   'body-surface-area-calculator': [
     { name: 'Mosteller RD. Simplified Calculation of Body-Surface Area (N Engl J Med 1987)', url: 'https://pubmed.ncbi.nlm.nih.gov/3657876/' },
     { name: 'Du Bois D, Du Bois EF. A formula to estimate approximate surface area if height and weight be known (Arch Intern Med 1916)', url: 'https://pubmed.ncbi.nlm.nih.gov/2520314/' },
-    { name: 'Haycock GB, Schwartz GJ, Wisotsky DH. Geometric method for measuring body surface area (J Pediatr 1978)', url: 'https://pubmed.ncbi.nlm.nih.gov/650486/' },
+    { name: 'Haycock GB, Schwartz GJ, Wisotsky DH. Geometric method for measuring body surface area (J Pediatr 1978)', url: 'https://pubmed.ncbi.nlm.nih.gov/650346/' },
     { name: 'Boyd E. The Growth of the Surface Area of the Human Body (Univ Minn Press 1935)', url: 'https://archive.org/details/growthofsurfacea0000boyd' }
   ],
   'diabetes-risk-calculator': [

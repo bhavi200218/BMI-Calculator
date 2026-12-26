@@ -134,9 +134,9 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       <h2>Scientific References and Foundational Literature</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-2">
         <li class="my-1.5"><a href="https://pubmed.ncbi.nlm.nih.gov/8594834/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">World Health Organization. <em>Physical status: The use and interpretation of anthropometry.</em> WHO Technical Report Series 854 (PMID: 8594834). Geneva: WHO, 1995 &rarr;</a></li>
-        <li class="my-1.5"><a href="https://pubmed.ncbi.nlm.nih.gov/4650629/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">Keys A, Fidanza F, Karvonen MJ, Kimura N, Taylor HL. <em>Indices of relative weight and obesity.</em> Journal of Chronic Diseases, 1972; 25(6-7):329-343 &rarr;</a></li>
+        <li class="my-1.5"><a href="https://pubmed.ncbi.nlm.nih.gov/4650929/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">Keys A, Fidanza F, Karvonen MJ, Kimura N, Taylor HL. <em>Indices of relative weight and obesity.</em> Journal of Chronic Diseases, 1972; 25(6-7):329-343 &rarr;</a></li>
         <li class="my-1.5"><a href="https://pubmed.ncbi.nlm.nih.gov/14726171/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">WHO Expert Consultation. <em>Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies.</em> The Lancet, 2004; 363(9403):157-163 &rarr;</a></li>
-        <li class="my-1.5"><a href="https://www.nhlbi.nih.gov/health-topics/guidelines-for-obesity-treatment" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">National Institutes of Health. <em>Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults.</em> Obes Res 1998; 6(Suppl 2):51S-209S &rarr;</a></li>
+        <li class="my-1.5"><a href="https://www.nhlbi.nih.gov/files/docs/guidelines/ob_gdlns.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">National Institutes of Health. <em>Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults.</em> Obes Res 1998; 6(Suppl 2):51S-209S &rarr;</a></li>
         <li class="my-1.5"><a href="https://www.cdc.gov/bmi/faq/" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--accent)] underline font-medium text-[var(--foreground)]/90 transition-colors">Centers for Disease Control and Prevention. <em>About Adult BMI.</em> CDC Division of Nutrition, Physical Activity, and Obesity &rarr;</a></li>
       </ul>
     `,
@@ -922,8 +922,8 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       <h2>वैज्ञानिक संदर्भ एवं साक्ष्य</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Romero-Corral A, et al. <em>Accuracy of body mass index in diagnosing obesity in the adult general population.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/18283284/" class="text-[#464feb] underline">Int J Obes (Lond) 2008; 32(6):959-966. PMID: 18283284</a>.</li>
-        <li>American Medical Association. <em>AMA adopts new policy on BMI as a measure in medicine.</em> <a href="https://www.ama-assn.org/press-center/press-releases/ama-adopts-new-policy-bmi-measure-medicine" class="text-[#464feb] underline">AMA Press Release; June 2023.</a></li>
-        <li>Ashwell M, et al. <em>Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors: systematic review and meta-analysis.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/22434878/" class="text-[#464feb] underline">Obes Rev 2012; 13(3):275-286. PMID: 22434878</a>.</li>
+        <li>American Medical Association. <em>AMA adopts new policy on BMI as a measure in medicine.</em> <a href="https://www.ama-assn.org/delivering-care/public-health/ama-use-bmi-alone-imperfect-clinical-measure" class="text-[#464feb] underline">AMA Press Release; June 2023.</a></li>
+        <li>Ashwell M, et al. <em>Waist-to-height ratio is a better screening tool than waist circumference and BMI for adult cardiometabolic risk factors: systematic review and meta-analysis.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/22106927/" class="text-[#464feb] underline">Obes Rev 2012; 13(3):275-286. PMID: 22106927</a>.</li>
       </ul>
     `
   }
@@ -1537,7 +1537,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Devine BJ. <em>Gentamicin therapy.</em> Drug Intell Clin Pharm 1974; 8:650-655.</li>
         <li>Robinson JD, Lupkiewicz SM, Palenik L, et al. <em>Determination of ideal body weight for drug dosage calculations.</em> Am J Hosp Pharm 1983; 40(6):1016-1019.</li>
-        <li>Miller PF, Sanchez-Garza M, Spencer DC. <em>Comparative evaluation of ideal weight equations.</em> Clin Pharm 1983; 2:562-566.</li>
+        <li><em>Determining ideal body weight (and mass).</em> Am J Hosp Pharm 1983; 40(10):1622, 1625. PMID: 6638023.</li>
       </ul>
 `,
       "es": `
@@ -1817,9 +1817,9 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>वैज्ञानिक संदर्भ एवं साक्ष्य</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Devine BJ. <em>Gentamicin therapy.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/4365738/" class="text-[#464feb] underline">Drug Intell Clin Pharm 1974; 8:650-655.</a></li>
+        <li>Devine BJ. <em>Gentamicin therapy.</em> <a href="https://doi.org/10.1177/106002807400801104" class="text-[#464feb] underline">Drug Intell Clin Pharm 1974; 8:650-655.</a></li>
         <li>Robinson JD, et al. <em>Determination of ideal body weight for drug dosage calculations.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/6869387/" class="text-[#464feb] underline">Am J Hosp Pharm 1983; 40(6):1016-1019. PMID: 6869387</a>.</li>
-        <li>Pai MP, Paloucek FP. <em>The origin of the "ideal" body weight equations.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/11075335/" class="text-[#464feb] underline">Ann Pharmacother 2000; 34(9):1066-1069. PMID: 11075335</a>.</li>
+        <li>Pai MP, Paloucek FP. <em>The origin of the "ideal" body weight equations.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/10981254/" class="text-[#464feb] underline">Ann Pharmacother 2000; 34(9):1066-1069. PMID: 10981254</a>.</li>
       </ul>
     `
     }
@@ -2192,8 +2192,8 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       <h2>वैज्ञानिक संदर्भ एवं साक्ष्य</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>World Health Organization. <em>Waist circumference and waist-hip ratio: report of a WHO expert consultation.</em> <a href="https://apps.who.int/iris/handle/10665/44583" class="text-[#464feb] underline">WHO Guidelines 2008.</a></li>
-        <li>Jackson AS, Pollock ML. <em>Generalized equations for predicting body density of men.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/7403453/" class="text-[#464feb] underline">Br J Nutr 1978; 40(3):497-504. PMID: 7403453</a>.</li>
-        <li>Jackson AS, et al. <em>Generalized equations for predicting body density of women.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/6298501/" class="text-[#464feb] underline">Med Sci Sports Exerc 1980; 12(3):175-181. PMID: 6298501</a>.</li>
+        <li>Jackson AS, Pollock ML. <em>Generalized equations for predicting body density of men.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/718832/" class="text-[#464feb] underline">Br J Nutr 1978; 40(3):497-504. PMID: 718832</a>.</li>
+        <li>Jackson AS, et al. <em>Generalized equations for predicting body density of women.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/7402053/" class="text-[#464feb] underline">Med Sci Sports Exerc 1980; 12(3):175-181. PMID: 7402053</a>.</li>
       </ul>
     `
     }
@@ -2325,7 +2325,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, Bahat G, Bauer J, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30312372/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">Sarcopenia: revised European consensus on definition and diagnosis.</a></em> Age Ageing 2019; 48(1):16-31. PMID: 30312372.</li>
-        <li>Volkert D, Beck AM, Cederholm T, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30352776/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition and hydration in geriatrics.</a></em> Clin Nutr 2019; 38(1):10-47. PMID: 30352776.</li>
+        <li>Volkert D, Beck AM, Cederholm T, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30005900/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition and hydration in geriatrics.</a></em> Clin Nutr 2019; 38(1):10-47. PMID: 30005900.</li>
       </ul>
 `,
       "es": `
@@ -2486,7 +2486,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       <h2>Références Scientifiques</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Winter JE, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; PMID: 24452240.</li>
-        <li>Volkert D, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30352776/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition in geriatrics.</a></em> Clin Nutr 2019; PMID: 30352776.</li>
+        <li>Volkert D, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30005900/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition in geriatrics.</a></em> Clin Nutr 2019; PMID: 30005900.</li>
       </ul>
 `,
       "de": `
@@ -2752,7 +2752,7 @@ export const bmiArticles: Record<string, BlogArticleData> = {
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Winter JE, MacInnis RJ, Wattanapenpaiboon N, Nowson CA. <em><a href="https://pubmed.ncbi.nlm.nih.gov/24452240/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">BMI and all-cause mortality in older adults: a meta-analysis.</a></em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, Bahat G, Bauer J, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30312372/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">Sarcopenia: revised European consensus on definition and diagnosis.</a></em> Age Ageing 2019; 48(1):16-31. PMID: 30312372.</li>
-        <li>Volkert D, Beck AM, Cederholm T, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30352776/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition and hydration in geriatrics.</a></em> Clin Nutr 2019; 38(1):10-47. PMID: 30352776.</li>
+        <li>Volkert D, Beck AM, Cederholm T, et al. <em><a href="https://pubmed.ncbi.nlm.nih.gov/30005900/" target="_blank" rel="noopener noreferrer" style="color: #464feb; text-decoration: none;">ESPEN guideline on clinical nutrition and hydration in geriatrics.</a></em> Clin Nutr 2019; 38(1):10-47. PMID: 30005900.</li>
       </ul>
 `
     }
@@ -3009,9 +3009,9 @@ export const bmiArticles: Record<string, BlogArticleData> = {
 
       <h2>वैज्ञानिक संदर्भ एवं साक्ष्य</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Kuczmarski RJ, et al. <em>CDC Growth Charts: United States.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/11183311/" class="text-[#464feb] underline">Adv Data 2000; (314):1-27. PMID: 11183311</a>.</li>
+        <li>Kuczmarski RJ, et al. <em>CDC Growth Charts: United States.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/11183293/" class="text-[#464feb] underline">Adv Data 2000; (314):1-27. PMID: 11183293</a>.</li>
         <li>Barlow SE; Expert Committee. <em>Expert committee recommendations regarding the prevention, assessment, and treatment of child and adolescent overweight and obesity.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/18055651/" class="text-[#464feb] underline">Pediatrics 2007; 120(Suppl 4):S164-S192. PMID: 18055651</a>.</li>
-        <li>Styne DM, et al. <em>Pediatric Obesity-Assessment, Treatment, and Prevention: An Endocrine Society Clinical Practice Guideline.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/28141951/" class="text-[#464feb] underline">J Clin Endocrinol Metab 2017; 102(3):709-757. PMID: 28141951</a>.</li>
+        <li>Styne DM, et al. <em>Pediatric Obesity-Assessment, Treatment, and Prevention: An Endocrine Society Clinical Practice Guideline.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/28359099/" class="text-[#464feb] underline">J Clin Endocrinol Metab 2017; 102(3):709-757. PMID: 28359099</a>.</li>
       </ul>
     `
     }

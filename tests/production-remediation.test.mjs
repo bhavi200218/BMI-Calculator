@@ -269,7 +269,7 @@ runTest('ToolSEOContent: Karvonen and 1RM have verified tool-specific citations,
   
   assert.ok(toolSeoContent.includes("'1rm-calculator'"), '1RM must have entry in toolSpecificReferences');
   assert.ok(toolSeoContent.includes('19204579'), '1RM entry must reference ACSM Position Stand (PMID 19204579)');
-  assert.ok(toolSeoContent.includes('9565931'), '1RM entry must reference LeSuer/Brzycki study (PMID 9565931)');
+  assert.ok(toolSeoContent.includes('10.1519/00124278-199711000-00001'), '1RM entry must reference LeSuer 1997 study DOI');
 });
 
 // 9. Blog Contextual CTAs and Curated Related Tools

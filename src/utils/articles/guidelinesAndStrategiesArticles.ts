@@ -989,7 +989,7 @@ export const guidelinesAndStrategiesArticles: Record<string, BlogArticleData> = 
 
       <h2>वैज्ञानिक संदर्भ</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Winter JE, et al. <em>BMI and all-cause mortality in older adults: a meta-analysis.</em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24452234.</li>
+        <li>Winter JE, et al. <em>BMI and all-cause mortality in older adults: a meta-analysis.</em> Am J Clin Nutr 2014; 99(4):875-890. PMID: 24452240.</li>
         <li>Cruz-Jentoft AJ, et al. <em>Sarcopenia: revised European consensus on definition and diagnosis (EWGSOP2).</em> Age Ageing 2019; 48(1):16-31. PMID: 30312372.</li>
       </ul>
       `
@@ -1367,7 +1367,7 @@ export const guidelinesAndStrategiesArticles: Record<string, BlogArticleData> = 
       <h2>वैज्ञानिक संदर्भ एवं साक्ष्य</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Fothergill E, et al. <em>Persistent metabolic adaptation 6 years after 'The Biggest Loser' competition.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/27136388/" class="text-[#464feb] underline">Obesity (Silver Spring) 2016; 24(8):1612-1619. PMID: 27136388</a>.</li>
-        <li>Byrne NM, et al. <em>Intermittent energy restriction improves weight loss efficiency in obese men: the MATADOR study.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/28816233/" class="text-[#464feb] underline">Int J Obes (Lond) 2018; 42(2):129-138. PMID: 28816233</a>.</li>
+        <li>Byrne NM, et al. <em>Intermittent energy restriction improves weight loss efficiency in obese men: the MATADOR study.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/28925405/" class="text-[#464feb] underline">Int J Obes (Lond) 2018; 42(2):129-138. PMID: 28925405</a>.</li>
         <li>Rosenbaum M, Leibel RL. <em>Adaptive thermogenesis in humans.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/20935667/" class="text-[#464feb] underline">Int J Obes (Lond) 2010; 34(Suppl 1):S47-S55. PMID: 20935667</a>.</li>
       </ul>
       `
@@ -1577,9 +1577,9 @@ export const guidelinesAndStrategiesArticles: Record<string, BlogArticleData> = 
 
       <h2>वैज्ञानिक संदर्भ एवं साक्ष्य</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Després JP. <em>Body fat distribution and risk of cardiovascular disease: an update.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/22949539/" class="text-[#464feb] underline">Circulation 2012; 126(10):1301-1313. PMID: 22949539</a>.</li>
-        <li>Neeland IJ, et al. <em>Visceral and ectopic adiposity, atherosclerosis, and cardiovascular disease.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/31303525/" class="text-[#464feb] underline">Lancet Diabetes Endocrinol 2019; 7(9):715-725. PMID: 31303525</a>.</li>
-        <li>Bjorntorp P. <em>"Portal" adipose tissue as a generator of risk factors for cardiovascular disease and diabetes.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/2179998/" class="text-[#464feb] underline">Arteriosclerosis 1990; 10(4):493-496. PMID: 2179998</a>.</li>
+        <li>Després JP. <em>Body fat distribution and risk of cardiovascular disease: an update.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/22949540/" class="text-[#464feb] underline">Circulation 2012; 126(10):1301-1313. PMID: 22949540</a>.</li>
+        <li>Neeland IJ, et al. <em>Visceral and ectopic adiposity, atherosclerosis, and cardiovascular disease.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/31301983/" class="text-[#464feb] underline">Lancet Diabetes Endocrinol 2019; 7(9):715-725. PMID: 31301983</a>.</li>
+        <li>Bjorntorp P. <em>"Portal" adipose tissue as a generator of risk factors for cardiovascular disease and diabetes.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/2196039/" class="text-[#464feb] underline">Arteriosclerosis 1990; 10(4):493-496. PMID: 2196039</a>.</li>
       </ul>
       `
     }
@@ -1836,9 +1836,9 @@ export const guidelinesAndStrategiesArticles: Record<string, BlogArticleData> = 
 
       <h2>वैज्ञानिक संदर्भ एवं साक्ष्य</h2>
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
-        <li>Aune D, et al. <em>Resting heart rate and the risk of cardiovascular disease, total cancer, and all-cause mortality: a systematic review and meta-analysis.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/29255018/" class="text-[#464feb] underline">CMAJ 2017; 189(50):E1525-E1537. PMID: 29255018</a>.</li>
+        <li>Aune D, et al. <em>Resting heart rate and the risk of cardiovascular disease, total cancer, and all-cause mortality: a systematic review and dose-response meta-analysis.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/28552551/" class="text-[#464feb] underline">Nutr Metab Cardiovasc Dis 2017; 27(6):504-517. PMID: 28552551</a>.</li>
         <li>Fox K, et al. <em>Resting heart rate in cardiovascular disease.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/17719466/" class="text-[#464feb] underline">J Am Coll Cardiol 2007; 50(9):823-830. PMID: 17719466</a>.</li>
-        <li>Palatini P, Julius S. <em>Heart rate and the cardiovascular risk.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/9312151/" class="text-[#464feb] underline">J Hypertens 1997; 15(1):3-17. PMID: 9312151</a>.</li>
+        <li>Palatini P, Julius S. <em>Association of tachycardia with morbidity and mortality: pathophysiological considerations.</em> <a href="https://pubmed.ncbi.nlm.nih.gov/9321736/" class="text-[#464feb] underline">J Hum Hypertens 1997; 11(Suppl 1):S19-S27. PMID: 9321736</a>.</li>
       </ul>
       `
     }

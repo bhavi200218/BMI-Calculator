@@ -21,30 +21,30 @@ export const landmarkCitations: ScientificCitation[] = [
   // Landmark CDC & NIH Guidelines
   { match: /About Adult BMI|CDC.*Adult BMI/i, url: 'https://www.cdc.gov/bmi/faq/' },
   { match: /2000 CDC Growth Charts|CDC Growth Charts/i, url: 'https://www.cdc.gov/growthcharts/' },
-  { match: /Clinical Guidelines on the Identification.*Overweight and Obesity in Adults|NIH.*Clinical Guidelines/i, url: 'https://www.nhlbi.nih.gov/health-topics/guidelines-for-obesity-treatment' },
-  { match: /Dietary Reference Intakes for Water.*NASEM|NASEM.*Water/i, url: 'https://www.nationalacademies.org/our-work/dietary-reference-intakes-for-water-potassium-sodium-chloride-and-sulfate' },
+  { match: /Clinical Guidelines on the Identification.*Overweight and Obesity in Adults|NIH.*Clinical Guidelines/i, url: 'https://www.nhlbi.nih.gov/files/docs/guidelines/ob_gdlns.pdf' },
+  { match: /Dietary Reference Intakes for Water.*NASEM|NASEM.*Water/i, url: 'https://www.ncbi.nlm.nih.gov/books/NBK225932/' },
   { match: /NICE guideline.*NG181|NG181.*overweight and obesity/i, url: 'https://www.nice.org.uk/guidance/ng181' },
   { match: /Nutrition Facts Label.*FDA|FDA.*Nutrition Facts/i, url: 'https://www.fda.gov/food/nutrition-facts-label/how-understand-and-use-nutrition-facts-label' },
 
   // Indian Council of Medical Research (ICMR) & South Asian Consensus
   { match: /Consensus statement for diagnosis of obesity.*Asian Indians|Misra A.*Consensus/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19582986/' },
-  { match: /Guidelines for Management of Type 2 Diabetes.*ICMR|ICMR.*Diabetes/i, url: 'https://main.icmr.nic.in/content/guidelines-0' },
+  { match: /Guidelines for Management of Type 2 Diabetes.*ICMR|ICMR.*Diabetes/i, url: 'https://www.icmr.gov.in/icmrobject/custom_data/pdf/resource-guidelines/ICMR_GuidelinesType2diabetes2018_0.pdf' },
   { match: /The Y-Y paradox|Yajnik.*Y-Y/i, url: 'https://pubmed.ncbi.nlm.nih.gov/14726172/' },
 
   // Foundational Anthropometric & BMI Papers
-  { match: /Indices of relative weight and obesity|Keys A.*Indices/i, url: 'https://pubmed.ncbi.nlm.nih.gov/4650629/' },
-  { match: /Body-mass index and all-cause mortality: individual-participant-data|Global BMI Mortality Collaboration/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27423423/' },
+  { match: /Indices of relative weight and obesity|Keys A.*Indices/i, url: 'https://pubmed.ncbi.nlm.nih.gov/4650929/' },
+  { match: /Body-mass index and all-cause mortality: individual-participant-data|Global BMI Mortality Collaboration/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27423262/' },
   { match: /Accuracy of body mass index in diagnosing obesity|Romero-Corral A.*Accuracy/i, url: 'https://pubmed.ncbi.nlm.nih.gov/18283284/' },
   { match: /Normal weight obesity.*Romero-Corral/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19933515/' },
   { match: /Waist-to-height ratio as an indicator of early health risk|Ashwell M.*Waist-to-height/i, url: 'https://pubmed.ncbi.nlm.nih.gov/26975935/' },
   { match: /Body mass index as a measure of body fatness.*Deurenberg/i, url: 'https://pubmed.ncbi.nlm.nih.gov/2043597/' },
-  { match: /all-cause mortality with overweight and obesity.*Flegal|Flegal.*mortality/i, url: 'https://pubmed.ncbi.nlm.nih.gov/23282859/' },
+  { match: /all-cause mortality with overweight and obesity.*Flegal|Flegal.*mortality/i, url: 'https://pubmed.ncbi.nlm.nih.gov/23280227/' },
   { match: /BMI and all-cause mortality in older adults.*Winter|Winter JE.*older adults/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24452240/' },
 
   // Ideal Body Weight & Body Surface Area Equations
-  { match: /Gentamicin therapy.*Devine|Devine BJ/i, url: 'https://pubmed.ncbi.nlm.nih.gov/4422203/' },
+  { match: /Gentamicin therapy.*Devine|Devine BJ/i, url: 'https://doi.org/10.1177/106002807400801104' },
   { match: /Determination of ideal body weight.*Robinson|Robinson JD/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6869387/' },
-  { match: /Comparative evaluation of ideal weight equations.*Miller|Miller PF/i, url: 'https://pubmed.ncbi.nlm.nih.gov/10265278/' },
+  { match: /Determining ideal body weight \(and mass\)|Am J Hosp Pharm 1983.*1622/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6638023/' },
   { match: /The origin of the.*ideal.*body weight|Pai MP.*Paloucek/i, url: 'https://pubmed.ncbi.nlm.nih.gov/10981254/' },
   { match: /Ventilation with lower tidal volumes|ARDS Network/i, url: 'https://pubmed.ncbi.nlm.nih.gov/10793162/' },
   { match: /Simplified calculation of body-surface area.*Mosteller|Mosteller RD/i, url: 'https://pubmed.ncbi.nlm.nih.gov/3657876/' },
@@ -52,7 +52,7 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /Estimated lean body mass as an index.*Boer|Boer P/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6496691/' },
   { match: /Prediction of lean body mass from height and weight|Hume R/i, url: 'https://pubmed.ncbi.nlm.nih.gov/5929341/' },
   { match: /predicting body density of men.*Jackson|Jackson AS.*Pollock/i, url: 'https://pubmed.ncbi.nlm.nih.gov/718832/' },
-  { match: /percent body fat.*U\.S\. Navy.*Hodgdon|Hodgdon JA/i, url: 'https://apps.dtic.mil/sti/citations/ADA148490' },
+  { match: /percent body fat.*U\.S\. Navy.*Hodgdon|Hodgdon JA/i, url: 'https://apps.dtic.mil/sti/citations/ADA143890' },
 
   // Metabolism, BMR, TDEE & Energy Expenditure
   { match: /predictive equation for resting energy expenditure.*Mifflin|Mifflin MD/i, url: 'https://pubmed.ncbi.nlm.nih.gov/2305711/' },
@@ -73,23 +73,23 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /Ultra-processed diets cause excess calorie intake.*Hall/i, url: 'https://pubmed.ncbi.nlm.nih.gov/31105044/' },
   { match: /Principles of Nutrition and Nutritive Value.*Atwater/i, url: 'https://naldc.nal.usda.gov/catalog/IND43894451' },
   { match: /natural bodybuilding contest preparation.*Helms/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24864135/' },
-  { match: /repetitions in reserve.*Helms/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27064287/' },
+  { match: /repetitions in reserve.*Helms/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27531969/' },
   { match: /resistance training volume and increases in muscle mass.*Schoenfeld/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27433992/' },
   { match: /exercise-induced muscular hypertrophy.*Phillips/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24791918/' },
   { match: /Age-predicted maximal heart rate revisited.*Tanaka/i, url: 'https://pubmed.ncbi.nlm.nih.gov/11153730/' },
   { match: /effects of training on heart rate.*Karvonen/i, url: 'https://pubmed.ncbi.nlm.nih.gov/13470504/' },
   { match: /cardiorespiratory fitness with long-term mortality.*Mandsager/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30646252/' },
   { match: /maximal oxygen intake.*Cooper|Cooper KH/i, url: 'https://pubmed.ncbi.nlm.nih.gov/5694044/' },
-  { match: /training intensity and duration distribution.*Seiler/i, url: 'https://pubmed.ncbi.nlm.nih.gov/20861526/' },
-  { match: /Metabolic Flexibility and Lactate Clearance.*San-Mill/i, url: 'https://pubmed.ncbi.nlm.nih.gov/29256133/' },
+  { match: /training intensity and duration distribution.*Seiler/i, url: 'https://doi.org/10.1123/ijspp.5.3.276' },
+  { match: /Metabolic Flexibility and Lactate Clearance.*San-Mill/i, url: 'https://pubmed.ncbi.nlm.nih.gov/28623613/' },
   { match: /Strength testing.*Brzycki|Brzycki M/i, url: 'https://www.tandfonline.com/doi/abs/10.1080/07303084.1993.10606684' },
   { match: /Harmonizing the metabolic syndrome.*Alberti/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19805654/' },
   { match: /Sarcopenia: revised European consensus.*Cruz-Jentoft/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30312372/' },
-  { match: /ESPEN guideline on clinical nutrition and hydration in geriatrics.*Volkert/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30352776/' },
+  { match: /ESPEN guideline on clinical nutrition and hydration in geriatrics.*Volkert/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30005900/' },
   { match: /2017 ACC\/AHA.*High Blood Pressure.*Whelton/i, url: 'https://pubmed.ncbi.nlm.nih.gov/29146535/' },
   { match: /Effects on blood pressure of reduced dietary sodium.*DASH.*Sacks/i, url: 'https://pubmed.ncbi.nlm.nih.gov/11136953/' },
   { match: /Obesity and the risk of myocardial infarction.*INTERHEART|Yusuf S.*myocardial infarction/i, url: 'https://pubmed.ncbi.nlm.nih.gov/16271645/' },
-  { match: /Biological differences in human adipose tissue.*Karastergiou/i, url: 'https://pubmed.ncbi.nlm.nih.gov/22657434/' },
+  { match: /Biological differences in human adipose tissue.*Karastergiou/i, url: 'https://pubmed.ncbi.nlm.nih.gov/22651247/' },
   { match: /Evaluation and Treatment of Children and Adolescents With Obesity.*Hampl/i, url: 'https://pubmed.ncbi.nlm.nih.gov/36622115/' }
 ];
 
@@ -128,7 +128,7 @@ const fallbackArticleCitations: Record<string, Array<{ text: string; url: string
   ],
   'healthy-weight-strategies': [
     { text: 'Hall KD, et al. Quantification of the effect of energy imbalance on bodyweight. The Lancet 2011; 378(9793):826-837.', url: 'https://pubmed.ncbi.nlm.nih.gov/21872751/' },
-    { text: 'National Institutes of Health. Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults. Obes Res 1998; 6(Suppl 2):51S-209S.', url: 'https://www.nhlbi.nih.gov/health-topics/guidelines-for-obesity-treatment' },
+    { text: 'National Institutes of Health. Clinical Guidelines on the Identification, Evaluation, and Treatment of Overweight and Obesity in Adults. Obes Res 1998; 6(Suppl 2):51S-209S.', url: 'https://www.nhlbi.nih.gov/files/docs/guidelines/ob_gdlns.pdf' },
     { text: 'Centers for Disease Control and Prevention. Steps for Losing Weight and Healthy Living. National Center for Chronic Disease Prevention and Health Promotion, 2023.', url: 'https://www.cdc.gov/healthy-weight-growth/losing-weight/' }
   ],
   'metabolic-adaptation-weight-loss': [
@@ -139,7 +139,7 @@ const fallbackArticleCitations: Record<string, Array<{ text: string; url: string
   'visceral-fat-vs-subcutaneous-fat': [
     { text: 'World Health Organization. Waist circumference and waist-hip ratio: report of a WHO expert consultation. Geneva: WHO, 2011.', url: 'https://www.who.int/publications/i/item/9789241501491' },
     { text: 'Despres JP, Lemieux I. Abdominal obesity and metabolic syndrome. Nature 2006; 444(7121):881-887.', url: 'https://pubmed.ncbi.nlm.nih.gov/17167477/' },
-    { text: 'Karastergiou K, Smith SR, Davis AS, Fried SK. Biological differences in human adipose tissue - the biology of gynoid and android fat. Biol Sex Differ 2012; 3:13.', url: 'https://pubmed.ncbi.nlm.nih.gov/22657434/' }
+    { text: 'Karastergiou K, Smith SR, Greenberg AS, Fried SK. Sex differences in human adipose tissues - the biology of pear shape. Biol Sex Differ 2012; 3(1):13.', url: 'https://pubmed.ncbi.nlm.nih.gov/22651247/' }
   ]
 };
 
