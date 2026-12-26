@@ -131,35 +131,7 @@ const checklist3DVisualizer: Record<string, string[]> = {
 
 const items3D = (calc.slug === '3d-bmi-calculator' ? checklist3DBmi[lang] : checklist3DVisualizer[lang]) || checklist3DBmi.en;
 
-// SoftwareApplication / WebApplication & MedicalWebPage Schemas for Structured Data
-const webAppSchema = {
-  "@context": "https://schema.org",
-  "@type": ["SoftwareApplication", "WebApplication"],
-  "name": calc.name[lang] || calc.name['en'],
-  "url": canonicalUrl,
-  "description": metaDesc,
-  "applicationCategory": "HealthApplication",
-  "browserRequirements": "Requires JavaScript. Requires HTML5.",
-  "operatingSystem": "All",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-};
-
-const medicalWebPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "MedicalWebPage",
-  "name": `${calc.name[lang] || calc.name['en']} — Reference Health Calculator`,
-  "url": canonicalUrl,
-  "description": metaDesc,
-  "aspect": "Health calculation, clinical guidelines, and reference screening",
-  "medicalAudience": {
-    "@type": "MedicalAudience",
-    "audienceType": "GeneralPublic"
-  }
-};
+// SoftwareApplication and MedicalWebPage JSON-LD are provided centrally by Layout.astro
 // Curated domain-relevant articles to eliminate generic repetitive article dumping
 const relevantArticlesBySlug: Record<string, string[]> = {
   'bmi-calculator': ['what-is-bmi', 'bmi-calculator-teens', 'bmi-vs-body-fat'],
@@ -420,10 +392,6 @@ const calcKeywords = calcKeywordsMap[calc.slug]?.[lang]
   keywords={calcKeywords}
   canonicalURL={canonicalUrl}
 >
-  <!-- Inject WebApplication and MedicalWebPage JSON-LD dynamically inside Layout context -->
-  <script type="application/ld+json" set:html={JSON.stringify(webAppSchema)} slot="json-ld"></script>
-  <script type="application/ld+json" set:html={JSON.stringify(medicalWebPageSchema)} slot="json-ld"></script>
-  
   <Navbar />
   
   <main class="pt-16 sm:pt-20 md:pt-22 pb-16 px-4 md:px-6 relative overflow-x-hidden">

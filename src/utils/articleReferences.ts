@@ -35,7 +35,7 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /Indices of relative weight and obesity|Keys A.*Indices/i, url: 'https://pubmed.ncbi.nlm.nih.gov/4650929/' },
   { match: /Body-mass index and all-cause mortality: individual-participant-data|Global BMI Mortality Collaboration/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27423262/' },
   { match: /Accuracy of body mass index in diagnosing obesity|Romero-Corral A.*Accuracy/i, url: 'https://pubmed.ncbi.nlm.nih.gov/18283284/' },
-  { match: /Normal weight obesity.*Romero-Corral/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19933515/' },
+  { match: /Normal weight obesity.*Romero-Corral|Romero-Corral.*Normal weight obesity/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19933515/' },
   { match: /Waist-to-height ratio as an indicator of early health risk|Ashwell M.*Waist-to-height/i, url: 'https://pubmed.ncbi.nlm.nih.gov/26975935/' },
   { match: /Body mass index as a measure of body fatness.*Deurenberg/i, url: 'https://pubmed.ncbi.nlm.nih.gov/2043597/' },
   { match: /all-cause mortality with overweight and obesity.*Flegal|Flegal.*mortality/i, url: 'https://pubmed.ncbi.nlm.nih.gov/23280227/' },
@@ -51,6 +51,7 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /approximate surface area.*Du Bois|Du Bois.*Du Bois/i, url: 'https://pubmed.ncbi.nlm.nih.gov/2520314/' },
   { match: /Estimated lean body mass as an index.*Boer|Boer P/i, url: 'https://pubmed.ncbi.nlm.nih.gov/6496691/' },
   { match: /Prediction of lean body mass from height and weight|Hume R/i, url: 'https://pubmed.ncbi.nlm.nih.gov/5929341/' },
+  { match: /Body composition from fluid spaces and density.*Siri|Siri WE.*Body composition from fluid spaces and density/i, url: 'https://pubmed.ncbi.nlm.nih.gov/8286893/' },
   { match: /predicting body density of men.*Jackson|Jackson AS.*Pollock/i, url: 'https://pubmed.ncbi.nlm.nih.gov/718832/' },
   { match: /percent body fat.*U\.S\. Navy.*Hodgdon|Hodgdon JA/i, url: 'https://apps.dtic.mil/sti/citations/ADA143890' },
 
@@ -73,24 +74,25 @@ export const landmarkCitations: ScientificCitation[] = [
   { match: /Ultra-processed diets cause excess calorie intake.*Hall/i, url: 'https://pubmed.ncbi.nlm.nih.gov/31105044/' },
   { match: /Principles of Nutrition and Nutritive Value.*Atwater/i, url: 'https://naldc.nal.usda.gov/catalog/IND43894451' },
   { match: /natural bodybuilding contest preparation.*Helms/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24864135/' },
-  { match: /repetitions in reserve.*Helms/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27531969/' },
+  { match: /repetitions in reserve.*Helms|Helms.*repetitions in reserve/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27531969/' },
   { match: /resistance training volume and increases in muscle mass.*Schoenfeld/i, url: 'https://pubmed.ncbi.nlm.nih.gov/27433992/' },
   { match: /exercise-induced muscular hypertrophy.*Phillips/i, url: 'https://pubmed.ncbi.nlm.nih.gov/24791918/' },
   { match: /Age-predicted maximal heart rate revisited.*Tanaka/i, url: 'https://pubmed.ncbi.nlm.nih.gov/11153730/' },
   { match: /effects of training on heart rate.*Karvonen/i, url: 'https://pubmed.ncbi.nlm.nih.gov/13470504/' },
   { match: /cardiorespiratory fitness with long-term mortality.*Mandsager/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30646252/' },
   { match: /maximal oxygen intake.*Cooper|Cooper KH/i, url: 'https://pubmed.ncbi.nlm.nih.gov/5694044/' },
-  { match: /training intensity and duration distribution.*Seiler/i, url: 'https://doi.org/10.1123/ijspp.5.3.276' },
-  { match: /Metabolic Flexibility and Lactate Clearance.*San-Mill/i, url: 'https://pubmed.ncbi.nlm.nih.gov/28623613/' },
+  { match: /training intensity.*duration distribution.*Seiler|Seiler.*training intensity.*distribution/i, url: 'https://pubmed.ncbi.nlm.nih.gov/20861519/' },
+  { match: /Assessment of Metabolic Flexibility.*San-Mill|San-Mill.*Assessment of Metabolic Flexibility/i, url: 'https://pubmed.ncbi.nlm.nih.gov/28623613/' },
+  { match: /Biological differences in human adipose tissue.*Karastergiou|Sex differences in human adipose tissues.*Karastergiou|Karastergiou.*(?:Sex differences in human adipose|pear shape)/i, url: 'https://pubmed.ncbi.nlm.nih.gov/22651247/' },
   { match: /Strength testing.*Brzycki|Brzycki M/i, url: 'https://www.tandfonline.com/doi/abs/10.1080/07303084.1993.10606684' },
-  { match: /Harmonizing the metabolic syndrome.*Alberti/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19805654/' },
+  { match: /Harmonizing the metabolic syndrome.*Alberti|Alberti.*Harmonizing the metabolic syndrome/i, url: 'https://pubmed.ncbi.nlm.nih.gov/19805654/' },
   { match: /Sarcopenia: revised European consensus.*Cruz-Jentoft/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30312372/' },
   { match: /ESPEN guideline on clinical nutrition and hydration in geriatrics.*Volkert/i, url: 'https://pubmed.ncbi.nlm.nih.gov/30005900/' },
   { match: /2017 ACC\/AHA.*High Blood Pressure.*Whelton/i, url: 'https://pubmed.ncbi.nlm.nih.gov/29146535/' },
   { match: /Effects on blood pressure of reduced dietary sodium.*DASH.*Sacks/i, url: 'https://pubmed.ncbi.nlm.nih.gov/11136953/' },
   { match: /Obesity and the risk of myocardial infarction.*INTERHEART|Yusuf S.*myocardial infarction/i, url: 'https://pubmed.ncbi.nlm.nih.gov/16271645/' },
   { match: /Biological differences in human adipose tissue.*Karastergiou/i, url: 'https://pubmed.ncbi.nlm.nih.gov/22651247/' },
-  { match: /Evaluation and Treatment of Children and Adolescents With Obesity.*Hampl/i, url: 'https://pubmed.ncbi.nlm.nih.gov/36622115/' }
+  { match: /Evaluation and Treatment of Children and Adolescents With Obesity.*Hampl|Hampl.*Evaluation and Treatment of Children and Adolescents With Obesity/i, url: 'https://pubmed.ncbi.nlm.nih.gov/36622115/' }
 ];
 
 export function getCitationUrl(text: string): string | null {
@@ -163,7 +165,7 @@ export function enhanceArticleReferences(slug: string, html: string, lang: strin
   let enhanced = html;
 
   // 1. If references section exists, enhance unlinked <li> tags inside it
-  const refSectionRegex = /(<h[23]>[^<]*(?:Scientific References|References|Literature|Standards|Sources|Fuentes|Références|Literatur|참고|संदर्भ)[^<]*<\/h[23]>)([\s\S]*?)(<\/ul>)/gi;
+  const refSectionRegex = /(<h[23][^>]*>[^<]*(?:Scientific References|References|Literature|Standards|Sources|Fuentes|Références|Literatur|참고|संदर्भ)[^<]*<\/h[23]>)([\s\S]*?)(<\/ul>)/gi;
 
   if (refSectionRegex.test(enhanced)) {
     enhanced = enhanced.replace(refSectionRegex, (match, hTag, listInner, closeUl) => {

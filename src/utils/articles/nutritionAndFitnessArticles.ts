@@ -945,8 +945,8 @@ export const nutritionAndFitnessArticles: Record<string, BlogArticleData> = {
       <ul class="text-xs text-[var(--muted-foreground)] space-y-1">
         <li>Tanaka H, Monahan KD, Seals DR. <em>Age-predicted maximal heart rate revisited.</em> J Am Coll Cardiol 2001; 37(1):153-156. PMID: 11153730.</li>
         <li>Karvonen MJ, Kentala E, Mustala O. <em>The effects of training on heart rate; a longitudinal study.</em> Ann Med Exp Biol Fenn 1957; 35(3):307-315. PMID: 13470504.</li>
-        <li>Seiler S. <em>What is best practice for training intensity and duration distribution in endurance athletes?</em> Int J Sports Physiol Perform 2010; 5(3):276-291.</li>
-        <li>San-Millán I, Brooks GA. <em>Assessment of Metabolic Flexibility and Lactate Clearance in Elite Cyclists.</em> Sports Med 2018; 48(2):467-479.</li>
+        <li>Seiler S. <em>What is best practice for training intensity and duration distribution in endurance athletes?</em> Int J Sports Physiol Perform 2010; 5(3):276-291. PMID: 20861519.</li>
+        <li>San-Millán I, Brooks GA. <em>Assessment of Metabolic Flexibility by Means of Measuring Blood Lactate, Fat, and Carbohydrate Oxidation Responses to Exercise in Professional Endurance Athletes and Less-Fit Individuals.</em> Sports Med 2018; 48(2):467-479. PMID: 28623613.</li>
       </ul>
 `,
       "hi": `

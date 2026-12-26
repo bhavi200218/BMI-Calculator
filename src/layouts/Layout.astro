@@ -309,7 +309,7 @@ const webSiteSchema = {
   "url": "https://realbmicalculator.com",
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://realbmicalculator.com/search?q={search_term_string}",
+    "target": "https://realbmicalculator.com/search/?q={search_term_string}",
     "query-input": "required name=search_term_string"
   }
 };
@@ -385,50 +385,64 @@ const softwareAppSchema = {
   }
 };
 
-// 3. WebPage & MedicalWebPage Schema for E-E-A-T Authority & Health Tool Intent
-const webPageSchema = {
-  "@context": "https://schema.org",
-  "@type": ["WebPage", "MedicalWebPage"],
-  "name": seoTitle,
-  "url": canonicalURL,
-  "description": seoDescription,
-  "medicalAudience": {
-    "@type": "MedicalAudience",
-    "audienceType": "GeneralPublic"
-  },
-  "aspect": "Health screening, body metrics, and mathematical calculations",
-  "datePublished": "2026-10-15T00:00:00Z",
-  "dateModified": "2026-11-25T00:00:00Z",
-  "author": {
-    "@type": "Person",
-    "name": "Bhawanshi Dosi",
-    "jobTitle": "Founder & Lead Developer",
-    "url": `https://realbmicalculator.com/${currentLocale || 'en'}/about/`,
-    "description": "Software engineer and creator of Real BMI, based in Banswara, Rajasthan, India. Specializes in client-side health calculation engines and WHO/CDC reference models.",
-    "sameAs": [
-      "https://www.linkedin.com/in/bhawanshi-dosi"
-    ]
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Real BMI",
-    "url": "https://realbmicalculator.com"
-  },
-  "citation": [
-    "https://www.cdc.gov/maternal-infant-health/pregnancy-weight/",
-    "https://pubmed.ncbi.nlm.nih.gov/8594834/",
-    "https://www.nejm.org/medical-research/cardiology",
-    "https://www.nhlbi.nih.gov/calculate-your-bmi",
-    "https://people.maths.ox.ac.uk/trefethen/bmi_calc.html",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC6538417/",
-    "https://www.nature.com/subjects/body-mass-index",
-    "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
-    "https://www.cdc.gov/bmi/faq/",
-    "https://pubmed.ncbi.nlm.nih.gov/14726171/",
-    "https://www.urmc.rochester.edu/news/publications/health-matters/is-bmi-accurate",
-    "https://www.heartfoundation.org.au/bmi-calculator"
-  ]
-};
+// 3. WebPage & MedicalWebPage Schema (scope medical attributes strictly to health/tool/editorial routes)
+const isNonMedicalUtilityPage = propIsErrorPage || /\/(about|contact|privacy-policy|terms-conditions|cookie-policy|dmca-policy|search|404|500)\/?$/i.test(Astro.url.pathname);
+const webPageSchema = isNonMedicalUtilityPage
+  ? {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": seoTitle,
+      "url": canonicalURL,
+      "description": seoDescription,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Real BMI",
+        "url": "https://realbmicalculator.com"
+      }
+    }
+  : {
+      "@context": "https://schema.org",
+      "@type": ["WebPage", "MedicalWebPage"],
+      "name": seoTitle,
+      "url": canonicalURL,
+      "description": seoDescription,
+      "medicalAudience": {
+        "@type": "MedicalAudience",
+        "audienceType": "GeneralPublic"
+      },
+      "aspect": "Health screening, body metrics, and mathematical calculations",
+      "datePublished": "2026-10-15T00:00:00Z",
+      "dateModified": "2026-11-25T00:00:00Z",
+      "author": {
+        "@type": "Person",
+        "name": "Bhawanshi Dosi",
+        "jobTitle": "Founder & Lead Developer",
+        "url": `https://realbmicalculator.com/${currentLocale || 'en'}/about/`,
+        "description": "Software engineer and creator of Real BMI, based in Banswara, Rajasthan, India. Specializes in client-side health calculation engines and WHO/CDC reference models.",
+        "sameAs": [
+          "https://www.linkedin.com/in/bhawanshi-dosi"
+        ]
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Real BMI",
+        "url": "https://realbmicalculator.com"
+      },
+      "citation": [
+        "https://www.cdc.gov/maternal-infant-health/pregnancy-weight/",
+        "https://pubmed.ncbi.nlm.nih.gov/8594834/",
+        "https://www.nejm.org/medical-research/cardiology",
+        "https://www.nhlbi.nih.gov/calculate-your-bmi",
+        "https://people.maths.ox.ac.uk/trefethen/bmi_calc.html",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6538417/",
+        "https://www.nature.com/subjects/body-mass-index",
+        "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+        "https://www.cdc.gov/bmi/faq/",
+        "https://pubmed.ncbi.nlm.nih.gov/14726171/",
+        "https://www.urmc.rochester.edu/news/publications/health-matters/is-bmi-accurate",
+        "https://www.heartfoundation.org.au/bmi-calculator"
+      ]
+    };
 
 const homeLabels: Record<string, string> = {
   en: 'Home',
