@@ -13,6 +13,15 @@ interface ContactPayload {
   _honey?: string;
 }
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export async function onRequestPost(context: { request: Request; env: Env }): Promise<Response> {
   const { request, env } = context;
 
@@ -94,6 +103,32 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
   const recipientEmail = env.CONTACT_EMAIL || 'support@realbmicalculator.com';
 
   // 4. Message delivery handling
+  // Option 0: Native Cloudflare Email Service binding (zero third-party apps)
+  if (env.SEND_EMAIL && typeof env.SEND_EMAIL.send === 'function' && env.CONTACT_EMAIL) {
+    try {
+      await env.SEND_EMAIL.send({
+        to: env.CONTACT_EMAIL,
+        from: {
+          email: 'contact@realbmicalculator.com',
+          name: 'Real BMI Contact Form'
+        },
+        replyTo: email,
+        subject: `[Contact Form] ${subject}`,
+        text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
+        html: `<p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Subject:</strong> ${escapeHtml(subject)}</p><hr><p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`
+      });
+      return new Response(JSON.stringify({
+        success: true,
+        message: 'Your message has been sent successfully. We will reply within 24–48 hours.'
+      }), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    } catch (e: any) {
+      console.error('Failed to send via Cloudflare SEND_EMAIL:', e);
+    }
+  }
+
   // Option A: Resend API Key configured
   if (env.RESEND_API_KEY) {
     try {
@@ -143,13 +178,14 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
     }
   }
 
-  // Option C: No third-party delivery service currently configured in environment
-  // Transparently inform client and prompt direct mailto client execution
+  // Option C: No email delivery binding/service currently available in environment
+  // Transparently inform client and prompt direct mailto client execution without exposing private inbox
+  const publicSupportEmail = 'support@realbmicalculator.com';
   return new Response(JSON.stringify({
     success: false,
     requiresConfig: true,
-    supportEmail: recipientEmail,
-    error: 'Automated email relay is awaiting Cloudflare email dispatch configuration. Please send your message directly via email to ' + recipientEmail + '.'
+    supportEmail: publicSupportEmail,
+    error: 'Automated email relay is awaiting Cloudflare email dispatch configuration. Please send your message directly via email to ' + publicSupportEmail + '.'
   }), {
     status: 503,
     headers: { 'Content-Type': 'application/json' }

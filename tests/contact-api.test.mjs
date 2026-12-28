@@ -154,3 +154,39 @@ test('ContactForm built HTML: renders interactive form posting to /api/contact a
   assert.ok(html.includes('data-delivered-title'), 'Must distinguish delivered confirmation');
   assert.ok(html.includes('data-fallback-title'), 'Must distinguish fallback email option');
 });
+
+test('Contact API: delivers natively via Cloudflare SEND_EMAIL binding when configured', async () => {
+  let sentPayload = null;
+  const mockSendEmail = {
+    send: async (payload) => {
+      sentPayload = payload;
+      return { messageId: 'cf-msg-001' };
+    }
+  };
+
+  const req = new Request('https://realbmicalculator.com/api/contact', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      name: 'Rohan Sharma',
+      email: 'rohan@example.com',
+      subject: '[Technical Support] Native Email Test',
+      message: 'Testing direct Cloudflare native email delivery without any third-party app.'
+    })
+  });
+
+  const res = await onRequestPost({
+    request: req,
+    env: {
+      SEND_EMAIL: mockSendEmail,
+      CONTACT_EMAIL: 'owner@example.com'
+    }
+  });
+  assert.strictEqual(res.status, 200);
+  const data = await res.json();
+  assert.strictEqual(data.success, true);
+  assert.strictEqual(sentPayload.to, 'owner@example.com');
+  assert.strictEqual(sentPayload.from.email, 'contact@realbmicalculator.com');
+  assert.strictEqual(sentPayload.replyTo, 'rohan@example.com');
+  assert.ok(sentPayload.html.includes('Rohan Sharma'));
+});
