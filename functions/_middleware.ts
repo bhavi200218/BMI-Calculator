@@ -56,6 +56,82 @@ export async function onRequest(context: EventContext): Promise<Response> {
     return Response.redirect(url.toString(), 301);
   }
 
+  // 2d. Redirect thin non-English blog stubs (<260 stripped words) to authoritative English guides
+  const THIN_BLOG_STUBS: Record<string, Set<string>> = {
+    es: new Set([
+      'is-bmi-accurate', 'bmi-chart', 'healthy-weight-chart', 'bmi-chart-for-men-women',
+      'bmi-calculator-teens', 'bmi-vs-body-fat', 'how-to-measure-body-fat-percentage',
+      'lean-body-mass-calculation-guide', 'waist-to-hip-ratio-guide', 'ideal-body-weight-formulas',
+      'bmi-interpretation-guidelines', 'age-specific-bmi-charts', 'healthy-weight-strategies',
+      'metabolic-adaptation-weight-loss', 'visceral-fat-vs-subcutaneous-fat',
+      'cardiovascular-fitness-resting-heart-rate', 'healthy-aging-and-sarcopenia',
+      'blood-pressure-and-weight', 'bmr-vs-tdee-calculator', 'how-to-calculate-tdee',
+      'bmr-formulas-mifflin-vs-harris-benedict', 'healthy-calorie-deficit-guide',
+      'sleep-and-metabolism', 'walking-calories-and-neat', 'daily-protein-intake-science',
+      'macro-split-calculator-guide', 'daily-water-intake-guide', 'body-surface-area-mosteller-guide',
+      'target-heart-rate-training-zones', 'one-rep-max-strength-guide',
+      'resistance-training-metabolism', 'vo2-max-and-cardio-health', 'understanding-nutrition-labels',
+    ]),
+    fr: new Set([
+      'bmi-calculator-india', 'healthy-bmi-range-indians', 'is-bmi-accurate', 'bmi-chart',
+      'healthy-weight-chart', 'bmi-chart-for-men-women', 'bmi-calculator-teens', 'bmi-vs-body-fat',
+      'how-to-measure-body-fat-percentage', 'lean-body-mass-calculation-guide',
+      'waist-to-hip-ratio-guide', 'ideal-body-weight-formulas', 'bmi-interpretation-guidelines',
+      'age-specific-bmi-charts', 'healthy-weight-strategies', 'metabolic-adaptation-weight-loss',
+      'visceral-fat-vs-subcutaneous-fat', 'cardiovascular-fitness-resting-heart-rate',
+      'healthy-aging-and-sarcopenia', 'blood-pressure-and-weight', 'bmr-vs-tdee-calculator',
+      'how-to-calculate-tdee', 'bmr-formulas-mifflin-vs-harris-benedict',
+      'healthy-calorie-deficit-guide', 'sleep-and-metabolism', 'walking-calories-and-neat',
+      'daily-protein-intake-science', 'macro-split-calculator-guide', 'daily-water-intake-guide',
+      'body-surface-area-mosteller-guide', 'target-heart-rate-training-zones',
+      'one-rep-max-strength-guide', 'resistance-training-metabolism', 'vo2-max-and-cardio-health',
+      'understanding-nutrition-labels',
+    ]),
+    de: new Set([
+      'healthy-bmi-range-indians', 'is-bmi-accurate', 'healthy-weight-chart', 'bmi-vs-body-fat',
+      'how-to-measure-body-fat-percentage', 'lean-body-mass-calculation-guide',
+      'waist-to-hip-ratio-guide', 'ideal-body-weight-formulas', 'healthy-weight-strategies',
+      'metabolic-adaptation-weight-loss', 'visceral-fat-vs-subcutaneous-fat',
+      'cardiovascular-fitness-resting-heart-rate', 'healthy-aging-and-sarcopenia',
+      'blood-pressure-and-weight', 'bmr-vs-tdee-calculator', 'how-to-calculate-tdee',
+      'bmr-formulas-mifflin-vs-harris-benedict', 'healthy-calorie-deficit-guide',
+      'sleep-and-metabolism', 'walking-calories-and-neat', 'daily-protein-intake-science',
+      'macro-split-calculator-guide', 'daily-water-intake-guide', 'body-surface-area-mosteller-guide',
+      'target-heart-rate-training-zones', 'one-rep-max-strength-guide',
+      'resistance-training-metabolism', 'vo2-max-and-cardio-health', 'understanding-nutrition-labels',
+    ]),
+    ko: new Set([
+      'bmi-calculator-india', 'healthy-bmi-range-indians', 'is-bmi-accurate', 'bmi-chart',
+      'healthy-weight-chart', 'bmi-chart-for-men-women', 'bmi-calculator-teens', 'bmi-vs-body-fat',
+      'how-to-measure-body-fat-percentage', 'lean-body-mass-calculation-guide',
+      'waist-to-hip-ratio-guide', 'ideal-body-weight-formulas', 'bmi-interpretation-guidelines',
+      'age-specific-bmi-charts', 'healthy-weight-strategies', 'metabolic-adaptation-weight-loss',
+      'visceral-fat-vs-subcutaneous-fat', 'cardiovascular-fitness-resting-heart-rate',
+      'healthy-aging-and-sarcopenia', 'blood-pressure-and-weight', 'bmr-vs-tdee-calculator',
+      'how-to-calculate-tdee', 'bmr-formulas-mifflin-vs-harris-benedict',
+      'healthy-calorie-deficit-guide', 'sleep-and-metabolism', 'walking-calories-and-neat',
+      'daily-protein-intake-science', 'macro-split-calculator-guide', 'daily-water-intake-guide',
+      'body-surface-area-mosteller-guide', 'target-heart-rate-training-zones',
+      'one-rep-max-strength-guide', 'resistance-training-metabolism', 'vo2-max-and-cardio-health',
+      'understanding-nutrition-labels',
+    ]),
+    hi: new Set([
+      'healthy-aging-and-sarcopenia', 'blood-pressure-and-weight',
+      'bmr-formulas-mifflin-vs-harris-benedict', 'healthy-calorie-deficit-guide',
+      'sleep-and-metabolism', 'walking-calories-and-neat', 'macro-split-calculator-guide',
+      'daily-water-intake-guide', 'body-surface-area-mosteller-guide',
+      'resistance-training-metabolism', 'vo2-max-and-cardio-health', 'understanding-nutrition-labels',
+    ]),
+  };
+  const blogStubMatch = url.pathname.match(/^\/(es|fr|de|ko|hi)\/blog\/([^/]+)\/?$/);
+  if (blogStubMatch) {
+    const [, stubLang, stubSlug] = blogStubMatch;
+    if (THIN_BLOG_STUBS[stubLang]?.has(stubSlug)) {
+      url.pathname = `/en/blog/${stubSlug}/`;
+      return Response.redirect(url.toString(), 301);
+    }
+  }
+
   const response = await context.next();
   const headers = new Headers(response.headers);
 
