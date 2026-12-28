@@ -40,7 +40,7 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 						Connaissez votre IMC et comprenez votre zone de poids santé.<span class="sr-only">. </span>
 					</p>
 					<p class="text-sm sm:text-base text-[var(--muted-foreground)] font-medium max-w-2xl mx-auto leading-relaxed">
-						Calculez votre IMC, votre fourchette de poids santé et vos besoins caloriques quotidiens avec nos calculateurs de santé gratuits. Les résultats s'appuient sur les recommandations de l'OMS et des CDC et sont calculés directement dans votre navigateur.
+						Calculez votre IMC, votre fourchette de poids santé et vos besoins caloriques quotidiens avec nos calculateurs gratuits. Chaque outil s'exécute dans votre navigateur selon des équations publiées et des repères de référence pertinents (OMS, CDC, ICMR selon le cas).
 					</p>
 				</div>
 
@@ -49,8 +49,8 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 					{[
 						'Gratuit',
 						'kg et lbs',
-						'Calculs confidentiels',
-						'Directives de l\'OMS et des CDC'
+						'Calcul dans le navigateur',
+						'Formules publiées'
 					].map(badge => (
 						<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] shadow-xs">
 							<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
@@ -102,9 +102,9 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					{[
 						{ title: 'Formules Mathématiques Claires', description: 'Chaque outil utilise des formules publiées telles que Mifflin-St Jeor, Devine et Karvonen.' },
-						{ title: 'Zéro Collecte de Données', description: 'Vos données de santé restent sur votre appareil. Nous ne stockons ni ne suivons vos saisies personnelles.' },
+						{ title: 'Calcul Local sur Appareil', description: 'Vos mesures restent dans votre navigateur et ne sont jamais envoyées sur nos serveurs ; le suivi optionnel reste en localStorage.' },
 						{ title: 'Évaluation Corporelle Complète', description: 'Comparez votre IMC avec votre pourcentage de graisse corporelle et votre tour de taille.' },
-						{ title: 'Seuils de Santé Officiels', description: 'Tous les résultats sont présentés avec les plages de référence standard de l’OMS et des CDC.' },
+						{ title: 'Repères de Référence Publiés', description: 'Selon l’outil, les résultats incluent les seuils de référence de l’OMS, des CDC, de l’ICMR ou de la littérature scientifique.' },
 					].map(item => (
 						<div class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1.5 transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-xs">
 							<h3 class="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">{item.title}</h3>

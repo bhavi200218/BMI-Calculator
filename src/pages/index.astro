@@ -40,7 +40,7 @@ import MedicalEEATBanner from '../components/MedicalEEATBanner.astro';
 						Know your BMI and understand your healthy weight range.<span class="sr-only">. </span>
 					</p>
 					<p class="text-sm sm:text-base text-[var(--muted-foreground)] font-medium max-w-2xl mx-auto leading-relaxed">
-						Find your BMI, ideal weight, and daily calories with our free tools. Every calculation uses WHO and CDC guidelines and runs directly in your browser.
+						Find your BMI, ideal weight, and daily calories with our free tools. Each calculator runs directly in your browser using published formulas and relevant reference ranges (WHO, CDC, ICMR, and peer-reviewed equations).
 					</p>
 				</div>
 
@@ -49,8 +49,8 @@ import MedicalEEATBanner from '../components/MedicalEEATBanner.astro';
 					{[
 						'Free to use',
 						'kg & lbs',
-						'Private calculations',
-						'WHO & CDC guidelines'
+						'In-browser calculations',
+						'Published formulas'
 					].map(badge => (
 						<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] shadow-xs">
 							<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
@@ -102,9 +102,9 @@ import MedicalEEATBanner from '../components/MedicalEEATBanner.astro';
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					{[
 						{ title: 'Clear Math Formulas', description: 'Every tool uses published formulas such as Mifflin-St Jeor, Devine, and Karvonen.' },
-						{ title: 'Zero Data Collection', description: 'Your health numbers stay on your device. We do not store or track your private inputs.' },
+						{ title: 'Local Browser Calculations', description: 'Your health inputs execute in your browser and are never stored on our servers; optional check-in history stays only in device localStorage.' },
 						{ title: 'Multiple Body Checks', description: 'Compare your BMI with your body fat percentage and waist size for a better view.' },
-						{ title: 'Official Health Cutoffs', description: 'All results are shown next to standard health ranges from the WHO and CDC.' },
+						{ title: 'Published Reference Ranges', description: 'Where applicable, results are shown next to reference ranges from the WHO, CDC, ICMR, and peer-reviewed sports science literature.' },
 					].map(item => (
 						<div class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1.5 transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-xs">
 							<h3 class="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">{item.title}<span class="sr-only">. </span></h3>

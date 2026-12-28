@@ -100,7 +100,7 @@ import PageShell from '../../components/PageShell.astro';
                 Peer-Reviewed Formula Fidelity
               </h4>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Formulas (Mifflin-St Jeor 1990, Mosteller 1987, Devine 1974, WHO TRS 854) are validated against clinical benchmark data sets to verify exact numerical outputs.
+                Formulas (Mifflin-St Jeor 1990, Mosteller 1987, Devine 1974, WHO TRS 854) are checked against published equations and documented reference test cases to verify numerical outputs.
               </p>
             </div>
             <div class="p-4 rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 space-y-1.5">
@@ -124,10 +124,10 @@ import PageShell from '../../components/PageShell.astro';
             <div class="p-4 rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 space-y-1.5">
               <h4 class="font-bold text-sm text-[var(--foreground)] flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                Zero-Retention Isolation Audit
+                Serverless Privacy Audit
               </h4>
               <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">
-                Automated architectural tests verify that no biometric inputs, calculations, or query parameters are ever transmitted over HTTP requests or stored in cookies.
+                Automated architectural tests verify that no biometric inputs or calculations are ever transmitted to remote servers. Optional Check-In History is strictly opt-in and stored solely in local browser storage.
               </p>
             </div>
           </div>
@@ -135,8 +135,8 @@ import PageShell from '../../components/PageShell.astro';
           <h2 class="text-2xl font-bold font-display text-[var(--foreground)] pt-2">Evidence-Based Mathematical Standards</h2>
           <p>Every algorithm on Real BMI is implemented directly from primary peer-reviewed literature and published public health guidelines: the World Health Organization (WHO Technical Report Series 854), the WHO Western Pacific Region Asian BMI consultation published in <em>The Lancet</em>, the Mifflin-St Jeor indirect calorimetry equation, the Mosteller body surface area formula, and the Devine ideal body weight standard.</p>
 
-          <h2 class="text-2xl font-bold font-display text-[var(--foreground)] pt-2">Zero-Retention Client-Side Architecture</h2>
-          <p>Unlike commercial wellness applications that collect and monetize biometric data, Real BMI executes all mathematical calculations locally in your device's web browser using client-side JavaScript. No height, weight, age, or health metrics are ever transmitted across external networks, stored in remote databases, or logged to disk.</p>
+          <h2 class="text-2xl font-bold font-display text-[var(--foreground)] pt-2">Client-Side Processing &amp; Zero Server Storage</h2>
+          <p>Unlike wellness applications that upload biometric profiles to remote databases, Real BMI executes all mathematical calculations locally in your device's web browser using client-side JavaScript. Your height, weight, age, or waist inputs are never sent to our servers; only optional browser-only preferences and opt-in Check-In History reside locally on your device until cleared.</p>
 
           <h2 class="text-2xl font-bold font-display text-[var(--foreground)] pt-2">Educational Scope &amp; Medical Disclaimer</h2>
           <p>Real BMI is an educational calculation and reference platform, not a medical clinic, hospital, or diagnostic service. The estimates provided are intended strictly to support personal wellness awareness and inform constructive discussions with qualified physicians, dietitians, or registered healthcare professionals.</p>

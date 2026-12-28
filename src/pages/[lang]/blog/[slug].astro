@@ -99,12 +99,12 @@ const bylineLabels: Record<string, { writtenBy: string; author: string; role: st
 const byline = bylineLabels[lang] || bylineLabels.en;
 
 const verificationBadges: Record<string, { algo: string; edu: string }> = {
-  en: { algo: "Algorithmic Verification (WHO & CDC Equations)", edu: "Independent Educational Guide • Not Medical Advice" },
-  es: { algo: "Verificación Algorítmica (Ecuaciones de la OMS y CDC)", edu: "Guía Educativa Independiente • No Es Consejo Médico" },
-  fr: { algo: "Vérification Algorithmique (Équations OMS & CDC)", edu: "Guide Éducatif Indépendant • Avis Non Médical" },
-  de: { algo: "Algorithmische Verifizierung (WHO- & CDC-Gleichungen)", edu: "Unabhängiger Leitfaden • Keine Medizinische Beratung" },
-  ko: { algo: "알고리즘 수식 검증 (WHO 및 CDC 표준 공식)", edu: "독립 교육 가이드 • 의학적 조언 아님" },
-  hi: { algo: "एल्गोरिदम सत्यापन (WHO एवं CDC मानक सूत्र)", edu: "स्वतंत्र शैक्षिक गाइड • चिकित्सा सलाह नहीं" }
+  en: { algo: "Algorithmic Verification (Published Equations & Standards)", edu: "Independent Educational Guide • Not Medical Advice" },
+  es: { algo: "Verificación Algorítmica (Ecuaciones Publicadas y Normas)", edu: "Guía Educativa Independiente • No Es Consejo Médico" },
+  fr: { algo: "Vérification Algorithmique (Équations Publiées & Normes)", edu: "Guide Éducatif Indépendant • Avis Non Médical" },
+  de: { algo: "Algorithmische Verifizierung (Publizierte Formeln & Standards)", edu: "Unabhängiger Leitfaden • Keine Medizinische Beratung" },
+  ko: { algo: "알고리즘 수식 검증 (공표된 공식 및 표준)", edu: "독립 교육 가이드 • 의학적 조언 아님" },
+  hi: { algo: "एल्गोरिदम सत्यापन (प्रकाशित सूत्र एवं संदर्भ मानक)", edu: "स्वतंत्र शैक्षिक गाइड • चिकित्सा सलाह नहीं" }
 };
 const badges = verificationBadges[lang] || verificationBadges.en;
 

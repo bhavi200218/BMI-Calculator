@@ -40,7 +40,7 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 						Conoce tu IMC y descubre tu rango de peso saludable.<span class="sr-only">. </span>
 					</p>
 					<p class="text-sm sm:text-base text-[var(--muted-foreground)] font-medium max-w-2xl mx-auto leading-relaxed">
-						Calcula tu IMC, rango de peso saludable y necesidades calóricas diarias con nuestras calculadoras de salud gratuitas. Los resultados se basan en las directrices de la OMS y los CDC y se calculan directamente en tu navegador.
+						Calcula tu IMC, rango de peso saludable y necesidades calóricas diarias con nuestras calculadoras de salud gratuitas. Cada herramienta se ejecuta en tu navegador con ecuaciones publicadas y rangos de referencia pertinentes (OMS, CDC e ICMR según corresponda).
 					</p>
 				</div>
 
@@ -49,8 +49,8 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 					{[
 						'Uso gratuito',
 						'kg y lbs',
-						'Cálculos privados',
-						'Directrices de la OMS y los CDC'
+						'Cálculo en tu navegador',
+						'Fórmulas publicadas'
 					].map(badge => (
 						<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] shadow-xs">
 							<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
@@ -102,9 +102,9 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					{[
 						{ title: 'Fórmulas Matemáticas Claras', description: 'Cada herramienta utiliza ecuaciones publicadas como Mifflin-St Jeor, Devine y Karvonen.' },
-						{ title: 'Cero Recopilación de Datos', description: 'Sus datos de salud permanecen en su dispositivo. No almacenamos ni rastreamos sus valores personales.' },
+						{ title: 'Cálculo Local en Navegador', description: 'Sus datos de salud se procesan en su navegador y no se guardan en servidores; el historial opcional permanece solo en su dispositivo.' },
 						{ title: 'Evaluación Corporal Múltiple', description: 'Compare su IMC con su porcentaje de grasa corporal y tamaño de cintura para una visión más completa.' },
-						{ title: 'Límites de Salud Oficiales', description: 'Todos los resultados se muestran junto a los rangos de referencia estándar de la OMS y los CDC.' },
+						{ title: 'Rangos de Referencia Publicados', description: 'Cuando aplica, los resultados se muestran junto a criterios de referencia de la OMS, CDC e ICMR o literatura científica.' },
 					].map(item => (
 						<div class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1.5 transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-xs">
 							<h3 class="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">{item.title}</h3>

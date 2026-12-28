@@ -40,7 +40,7 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 						Erfahren Sie Ihren BMI und verstehen Sie Ihr Normalgewicht.<span class="sr-only">. </span>
 					</p>
 					<p class="text-sm sm:text-base text-[var(--muted-foreground)] font-medium max-w-2xl mx-auto leading-relaxed">
-						Berechnen Sie Ihren BMI, Ihr Normalgewicht und Ihren täglichen Kalorienbedarf mit unseren kostenlosen Gesundheitsrechnern. Die Ergebnisse basieren auf den Richtlinien von WHO und CDC und werden direkt in Ihrem Browser berechnet.
+						Berechnen Sie Ihren BMI, Ihr Normalgewicht und Ihren täglichen Kalorienbedarf mit unseren kostenlosen Rechnern. Jedes Tool rechnet direkt in Ihrem Browser auf Basis publizierter Formeln und passender Referenzbereiche (u. a. WHO, CDC und ICMR, sofern zutreffend).
 					</p>
 				</div>
 
@@ -49,8 +49,8 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 					{[
 						'Kostenlos nutzbar',
 						'kg & lbs',
-						'Private Berechnungen',
-						'WHO- & CDC-Richtlinien'
+						'Berechnung im Browser',
+						'Publizierte Formeln'
 					].map(badge => (
 						<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] shadow-xs">
 							<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
@@ -102,9 +102,9 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					{[
 						{ title: 'Klare Mathematische Formeln', description: 'Jedes Tool verwendet publizierte Formeln wie Mifflin-St Jeor, Devine und Karvonen.' },
-						{ title: 'Keine Datenerfassung', description: 'Ihre Gesundheitsdaten verbleiben auf Ihrem Gerät. Wir speichern oder erfassen keine privaten Eingaben.' },
+						{ title: 'Lokale Browser-Verarbeitung', description: 'Ihre Eingaben verbleiben im Browser und werden nicht auf unseren Servern gespeichert; ein optionaler Verlauf bleibt nur lokal.' },
 						{ title: 'Mehrstufige Körperanalyse', description: 'Vergleichen Sie Ihren BMI mit Körperfettanteil und Taillenumfang für ein vollständiges Bild.' },
-						{ title: 'Offizielle Referenzbereiche', description: 'Alle Ergebnisse werden neben den offiziellen Referenzwerten der WHO und CDC dargestellt.' },
+						{ title: 'Publizierte Referenzbereiche', description: 'Soweit anwendbar werden Ergebnisse neben Referenzwerten von WHO, CDC, ICMR und der Fachliteratur gezeigt.' },
 					].map(item => (
 						<div class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1.5 transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-xs">
 							<h3 class="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">{item.title}</h3>

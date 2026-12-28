@@ -40,7 +40,7 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 						अपना बीएमआई जानें और स्वस्थ वजन की सही सीमा समझें।<span class="sr-only">. </span>
 					</p>
 					<p class="text-sm sm:text-base text-[var(--muted-foreground)] font-medium max-w-2xl mx-auto leading-relaxed">
-						हमारे मुफ़्त स्वास्थ्य कैलकुलेटर से अपना बीएमआई (BMI), स्वस्थ वजन सीमा और दैनिक कैलोरी ज़रूरतें निकालें। सभी परिणाम WHO और CDC के स्थापित दिशानिर्देशों पर आधारित हैं और सीधे आपके ब्राउज़र में सुरक्षित रूप से गिने जाते हैं।
+						हमारे मुफ़्त कैलकुलेटर से अपना बीएमआई (BMI), स्वस्थ वजन सीमा और दैनिक कैलोरी अनुमान निकालें। प्रत्येक टूल प्रकाशित वैज्ञानिक सूत्रों और संबंधित संदर्भ मानकों (जैसे WHO, CDC और ICMR) के अनुसार सीधे आपके ब्राउज़र में चलता है।
 					</p>
 				</div>
 
@@ -49,8 +49,8 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 					{[
 						'उपयोग के लिए मुफ़्त',
 						'kg एवं lbs',
-						'पूर्णतः निजी गणनाएं',
-						'WHO एवं CDC दिशानिर्देश'
+						'ब्राउज़र में स्थानीय गणना',
+						'प्रकाशित वैज्ञानिक सूत्र'
 					].map(badge => (
 						<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-xs font-display font-bold uppercase tracking-wider text-[var(--foreground)] shadow-xs">
 							<span class="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"></span>
@@ -102,9 +102,9 @@ import MedicalEEATBanner from '../../components/MedicalEEATBanner.astro';
 				<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 					{[
 						{ title: 'स्पष्ट गणितीय सूत्र', description: 'प्रत्येक उपकरण मिफ्लिन-सेंट जेओर, डिवाइन और कार्वोनेन जैसे प्रकाशित सूत्रों का उपयोग करता है।' },
-						{ title: 'शून्य डेटा संग्रह', description: 'आपके स्वास्थ्य आंकड़े आपके डिवाइस पर सुरक्षित रहते हैं। हम आपकी निजी जानकारी को कभी स्टोर या ट्रैक नहीं करते।' },
+						{ title: 'ब्राउज़र में स्थानीय गणना', description: 'आपके इनपुट आपके ब्राउज़र में चलते हैं और हमारे सर्वर पर कभी सहेजे नहीं जाते; वैकल्पिक इतिहास केवल डिवाइस पर रहता है।' },
 						{ title: 'एकाधिक शारीरिक जांच', description: 'बेहतर समझ के लिए अपने बीएमआई की तुलना शरीर में वसा प्रतिशत और कमर के माप से करें।' },
-						{ title: 'आधिकारिक स्वास्थ्य मानक', description: 'सभी परिणाम डब्ल्यूएचओ और सीडीसी के मानक संदर्भ श्रेणियों के साथ दिखाए जाते हैं।' },
+						{ title: 'प्रकाशित संदर्भ मानक', description: 'जहाँ लागू हो, परिणाम WHO, CDC, ICMR और शोध साहित्य की मानक संदर्भ श्रेणियों के साथ दिखाए जाते हैं।' },
 					].map(item => (
 						<div class="p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-1.5 transition-all duration-200 hover:border-[var(--accent)]/50 hover:shadow-xs">
 							<h3 class="text-sm sm:text-base font-display font-bold uppercase tracking-tight text-[var(--foreground)]">{item.title}</h3>
