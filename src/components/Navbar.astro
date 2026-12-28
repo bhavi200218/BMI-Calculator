@@ -1,4 +1,5 @@
 ---
+import { isSubstantialArticle } from '../utils/blogArticles';
 const { currentLocale } = Astro;
 const lang = currentLocale || 'en';
 
@@ -89,7 +90,12 @@ const faqUrl = lang === 'en' ? '/#faq-standards' : `/${lang}/#faq-standards`;
             } else if (cleanPath === '/blog' || cleanPath === '/blog/') {
               targetPath = `/${code}/blog/`;
             } else if (cleanPath.startsWith('/blog/')) {
-              targetPath = `/${code}${cleanPath}`.replace(/\/+/g, '/');
+              const blogSlug = cleanPath.replace(/^\/blog\//, '').replace(/\/+$/, '');
+              if (blogSlug && !isSubstantialArticle(blogSlug, code)) {
+                targetPath = `/${code}/blog/`;
+              } else {
+                targetPath = `/${code}${cleanPath}`.replace(/\/+/g, '/');
+              }
             }
 
             return (

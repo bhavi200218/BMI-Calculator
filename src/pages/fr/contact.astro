@@ -137,7 +137,7 @@ const contactSchema = {
                   3. Zéro Stockage de Données de Santé
                 </h3>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium">
-                  Toute la logique de calcul s'exécute exclusivement dans votre navigateur via JavaScript côté client. Vos mesures biologiques, poids ou tailles ne sont jamais envoyés à des serveurs ni conservés en base de données.
+                  Toute la logique de calcul s'exécute exclusivement dans votre navigateur via JavaScript côté client. Vos mesures biologiques, poids ou tailles ne sont jamais envoyés à des serveurs ni conservés en base de données (tout historique optionnel de suivi reste strictement enregistré dans le stockage local <code>localStorage</code> de votre navigateur).
                 </p>
               </div>
             </div>
@@ -175,7 +175,7 @@ const contactSchema = {
                   Mes paramètres de santé ou mon poids sont-ils stockés sur vos serveurs ?
                 </h3>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium">
-                  Non. Tous les calculs sont traités localement dans votre navigateur en JavaScript. Aucune mesure biométrique n'est transmise à nos serveurs ni stockée en base de données.
+                  Non. Tous les calculs sont traités localement dans votre navigateur en JavaScript. Aucune mesure biométrique n'est transmise à nos serveurs ni stockée en base de données (si vous activez le journal optionnel de suivi, il reste uniquement dans le <code>localStorage</code> de votre navigateur jusqu'à ce que vous l'effaciez).
                 </p>
               </div>
               <div class="rounded-xl border border-[var(--border)]/70 bg-[var(--card)]/60 p-5 space-y-1.5">

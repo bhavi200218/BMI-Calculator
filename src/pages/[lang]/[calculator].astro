@@ -583,14 +583,16 @@ const calcKeywords = calcKeywordsMap[calc.slug]?.[lang]
           </a>
         </div>
       ) : (
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch animate-in" style="animation-delay:100ms">
-          <UniversalCalculator calculator={calc} lang={lang} />
-          <CalculatorResult lang={lang} calculatorName={calc.name[lang] || calc.name.en} />
-        </div>
+        <section aria-label={calc.name[lang] || calc.name.en} class="my-2 sm:my-3 pb-6 border-b border-[var(--border)]/40">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch animate-in" style="animation-delay:100ms">
+            <UniversalCalculator calculator={calc} lang={lang} />
+            <CalculatorResult lang={lang} calculatorName={calc.name[lang] || calc.name.en} />
+          </div>
+        </section>
       )}
 
       <!-- Extended Content & Educational Reference Knowledge Base for Search Indexing -->
-      <div class="pt-2 space-y-8 sm:space-y-10">
+      <div class="pt-4 sm:pt-6 space-y-8 sm:space-y-10">
         <ToolSEOContent slug={calc.slug} lang={lang} calculator={calc} />
         {calc.slug === 'bmi-calculator' && <EmbedWidgetBox lang={lang} />}
         <LatestArticles 

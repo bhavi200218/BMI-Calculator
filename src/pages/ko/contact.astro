@@ -137,7 +137,7 @@ const contactSchema = {
                   3. 건강 데이터 서버 무저장 원칙
                 </h3>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium">
-                  모든 계산 로직은 자바스크립트를 통해 사용자의 브라우저 내에서만 실행됩니다. 신장, 체중, 체지방률 등 입력 수치는 서버로 전송되거나 데이터베이스에 저장되지 않습니다.
+                  모든 계산 로직은 자바스크립트를 통해 사용자의 브라우저 내에서만 실행됩니다. 신장, 체중, 체지방률 등 입력 수치는 서버로 전송되거나 데이터베이스에 저장되지 않으며, 선택적으로 활성화한 체크인 기록 역시 브라우저의 <code>localStorage</code>에만 보관됩니다.
                 </p>
               </div>
             </div>
@@ -175,7 +175,7 @@ const contactSchema = {
                   입력한 체중이나 신체 측정 정보가 서버에 저장되나요?
                 </h3>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium">
-                  아닙니다. 모든 계산은 100% 브라우저 로컬에서 자바스크립트로 처리됩니다. 탭을 닫거나 새로고침하면 입력된 모든 데이터는 즉시 소멸됩니다.
+                  아닙니다. 모든 계산은 브라우저 로컬에서 자바스크립트로 처리되며 서버로 전송되거나 데이터베이스에 저장되지 않습니다(선택 사항인 체크인 기록 기능을 켠 경우에만 브라우저 <code>localStorage</code>에 보관되며 사용자가 원할 때 언제든 삭제할 수 있습니다).
                 </p>
               </div>
               <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-1.5">

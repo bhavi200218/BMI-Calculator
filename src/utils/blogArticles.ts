@@ -25,8 +25,13 @@ export function isSubstantialArticle(slug: string, lang: string): boolean {
   if (lang === 'en') return true;
   const art = blogArticles[slug];
   if (!art || !art.contentHtml || !art.contentHtml[lang]) return false;
-  const len = art.contentHtml[lang].trim().length;
-  if (lang === 'hi') return len >= 500;
-  return len >= 800;
+  const strippedText = art.contentHtml[lang]
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&[a-zA-Z0-9#]+;/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!strippedText) return false;
+  const wordCount = strippedText.split(' ').length;
+  return wordCount >= 260;
 }
 

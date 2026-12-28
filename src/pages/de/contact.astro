@@ -137,7 +137,7 @@ const contactSchema = {
                   3. Keine Speicherung von Gesundheitsdaten
                 </h3>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium">
-                  Die gesamte Berechnungslogik läuft ausschließlich lokal in Ihrem Browser über JavaScript ab. Körpergrößen, Gewichtsangaben und biometrische Werte werden niemals an Server übertragen oder in Datenbanken gespeichert.
+                  Die gesamte Berechnungslogik läuft ausschließlich lokal in Ihrem Browser über JavaScript ab. Körpergrößen, Gewichtsangaben und biometrische Werte werden niemals an Server übertragen oder in Datenbanken gespeichert (ein optional aktivierter Check-In-Verlauf verbleibt ausschließlich im lokalen <code>localStorage</code> Ihres Browsers).
                 </p>
               </div>
             </div>
@@ -175,7 +175,7 @@ const contactSchema = {
                   Werden meine biometrischen Eingaben gespeichert oder getrackt?
                 </h3>
                 <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed font-medium">
-                  Nein. Alle Berechnungen erfolgen zu 100% lokal im Browser mittels JavaScript. Beim Schließen oder Neuladen des Tabs werden alle Eingaben rückstandslos gelöscht.
+                  Nein. Alle Berechnungen erfolgen vollständig lokal im Browser mittels JavaScript und werden niemals an unsere Server gesendet oder in Datenbanken gespeichert (falls Sie den optionalen Check-In-Verlauf aktivieren, wird dieser ausschließlich lokal im <code>localStorage</code> Ihres Browsers gespeichert, bis Sie ihn löschen).
                 </p>
               </div>
               <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-1.5">
