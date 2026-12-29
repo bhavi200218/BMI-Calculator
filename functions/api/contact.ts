@@ -1,5 +1,7 @@
 interface Env {
   SEND_EMAIL?: any;
+  CF_EMAIL_TOKEN?: string;
+  CF_ACCOUNT_ID?: string;
   RESEND_API_KEY?: string;
   CONTACT_WEBHOOK_URL?: string;
   CONTACT_EMAIL?: string;
@@ -126,6 +128,44 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       });
     } catch (e: any) {
       console.error('Failed to send via Cloudflare SEND_EMAIL:', e);
+    }
+  }
+
+  // Option 0b: Native Cloudflare Email Sending REST API (zero third-party apps)
+  if (env.CF_EMAIL_TOKEN && env.CF_ACCOUNT_ID && env.CONTACT_EMAIL) {
+    try {
+      const res = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${env.CF_EMAIL_TOKEN}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          to: env.CONTACT_EMAIL,
+          from: {
+            address: 'contact@realbmicalculator.com',
+            name: 'Real BMI Contact Form'
+          },
+          reply_to: email,
+          subject: `[Contact Form] ${subject}`,
+          text: `Name: ${name}\nEmail: ${email}\nSubject: ${subject}\n\nMessage:\n${message}`,
+          html: `<p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Subject:</strong> ${escapeHtml(subject)}</p><hr><p>${escapeHtml(message).replace(/\n/g, '<br>')}</p>`
+        })
+      });
+      if (res.ok) {
+        const cfData: any = await res.json();
+        if (cfData?.success) {
+          return new Response(JSON.stringify({
+            success: true,
+            message: 'Your message has been sent successfully. We will reply within 24–48 hours.'
+          }), {
+            status: 200,
+            headers: { 'Content-Type': 'application/json' }
+          });
+        }
+      }
+    } catch (e: any) {
+      console.error('Failed to send via Cloudflare Email Sending API:', e);
     }
   }
 

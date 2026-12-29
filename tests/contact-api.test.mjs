@@ -190,3 +190,47 @@ test('Contact API: delivers natively via Cloudflare SEND_EMAIL binding when conf
   assert.strictEqual(sentPayload.replyTo, 'rohan@example.com');
   assert.ok(sentPayload.html.includes('Rohan Sharma'));
 });
+
+test('Contact API: delivers natively via Cloudflare Email Sending REST API when CF_EMAIL_TOKEN is configured', async () => {
+  const origFetch = globalThis.fetch;
+  let capturedUrl = '';
+  let capturedOpts = null;
+  globalThis.fetch = async (url, opts) => {
+    capturedUrl = String(url);
+    capturedOpts = opts;
+    return new Response(JSON.stringify({
+      success: true,
+      result: { delivered: ['owner@example.com'], permanent_bounces: [], queued: [] }
+    }), { status: 200 });
+  };
+
+  try {
+    const req = new Request('https://realbmicalculator.com/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Ananya Verma',
+        email: 'ananya@example.com',
+        subject: '[Technical Support] REST Native Test',
+        message: 'Testing Cloudflare native Email Sending REST API delivery.'
+      })
+    });
+
+    const res = await onRequestPost({
+      request: req,
+      env: {
+        CF_EMAIL_TOKEN: 'cf_token_test',
+        CF_ACCOUNT_ID: 'acc_12345',
+        CONTACT_EMAIL: 'owner@example.com'
+      }
+    });
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(capturedUrl, 'https://api.cloudflare.com/client/v4/accounts/acc_12345/email/sending/send');
+    const body = JSON.parse(capturedOpts.body);
+    assert.strictEqual(body.to, 'owner@example.com');
+    assert.strictEqual(body.from.address, 'contact@realbmicalculator.com');
+    assert.strictEqual(body.reply_to, 'ananya@example.com');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+});
