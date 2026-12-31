@@ -19,6 +19,8 @@ test('Direct Email Contact Desk: all 6 built contact pages render direct email w
     assert.ok(html.includes('data-mailto-action'), `${lang}/contact must render direct mailto CTA`);
     assert.ok(html.includes('id="copyEmailBtn"'), `${lang}/contact must render copy email button`);
     assert.ok(html.includes('data-mailto-topic'), `${lang}/contact must render pre-filled topic mailto links`);
-    assert.ok(html.includes('realbmicalculator.com'), `${lang}/contact must contain support domain`);
+    assert.ok(html.includes('vecna312002') && html.includes('gmail.com'), `${lang}/contact must contain vecna312002@gmail.com`);
+    assert.strictEqual(html.includes('support@realbmicalculator.com'), false, `${lang}/contact must NOT contain support@realbmicalculator.com`);
+    assert.strictEqual(html.includes('support</span><span>&#64;</span><span>realbmicalculator.com'), false, `${lang}/contact must NOT contain obfuscated support@realbmicalculator.com`);
   }
 });
