@@ -77,6 +77,14 @@ import PageShell from '../../components/PageShell.astro';
             </div>
           </div>
 
+          <!-- Creator Origin & Engineering Notes -->
+          <div class="p-5 sm:p-6 rounded-2xl border border-[var(--border)]/60 bg-[var(--card)]/40 not-prose space-y-2.5">
+            <h2 class="text-base sm:text-lg font-display font-bold text-[var(--foreground)]">Why I Built Real BMI (Creator Note)</h2>
+            <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+              While testing popular online BMI and calorie pages, I kept running into two everyday problems: metric and imperial conversions frequently disagreed slightly due to rounded constants, and South Asian / Indian screening cutoffs (overweight risk beginning at 23.0 kg/m&sup2; rather than 25.0 kg/m&sup2;) were often missing behind generic Western charts and heavy popup forms. I built Real BMI in Banswara as a clean, browser-only reference workspace where every formula, cutoff table, and unit conversion works without signups or server storage—and is regression-tested against documented equations before every deployment.
+            </p>
+          </div>
+
           <!-- Non-Clinical Disclosure Banner -->
           <div class="p-5 rounded-xl border border-amber-500/20 bg-amber-500/5 text-amber-200/90 text-sm leading-relaxed space-y-2 not-prose">
             <div class="flex items-center gap-2 font-bold text-amber-400">

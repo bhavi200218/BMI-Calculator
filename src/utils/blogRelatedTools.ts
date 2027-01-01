@@ -1832,7 +1832,7 @@ export const blogArticleToolsMap: Record<string, BlogToolMeta> = {
     cta: {
       en: {
         title: "Calculate Your Heart Rate Reserve & Training Zones",
-        descPrefix: "Elevate your VO2 Max and cardiovascular stamina using individual heart rate reserve targets with our",
+        descPrefix: "Improve your VO2 Max and cardiovascular stamina using individual heart rate reserve targets with our",
         linkText: "Karvonen Heart Rate Calculator",
         descSuffix: "for precision endurance pacing.",
         btnText: "Determine Training Zones →",

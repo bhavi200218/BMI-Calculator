@@ -4,9 +4,10 @@ import { calculators, getCalculatorTranslations, type Locale } from '../utils/ca
 interface Props {
   lang: Locale;
   calculatorName?: string;
+  calculatorSlug?: string;
 }
 
-const { lang, calculatorName } = Astro.props;
+const { lang, calculatorName, calculatorSlug = '' } = Astro.props;
 const t = getCalculatorTranslations(lang, calculatorName);
 
 const toolNamesMap: Record<string, string> = {};
@@ -32,14 +33,78 @@ const resultEyebrow = {
   hi: 'गणना की गई माप'
 }[lang];
 
-const defaultResultHeader = {
-  en: 'Calculation Assessment',
-  es: 'Evaluación del Cálculo',
-  fr: 'Évaluation du Calcul',
-  de: 'Berechnungsauswertung',
-  ko: '계산 평가 결과',
-  hi: 'गणना मूल्यांकन'
-}[lang];
+const headerGroupBySlug: Record<string, 'bmi' | 'body' | 'energy' | 'training'> = {
+  'bmi-calculator': 'bmi',
+  '3d-bmi-calculator': 'bmi',
+  'bmi-chart': 'bmi',
+  'bmi-calculator-for-indians': 'bmi',
+  'asian-bmi-calculator': 'bmi',
+  'diabetes-risk-calculator': 'bmi',
+  'healthy-weight-by-height': 'body',
+  'ideal-weight-calculator': 'body',
+  'body-fat-calculator': 'body',
+  'lean-body-mass-calculator': 'body',
+  'waist-to-hip-ratio-calculator': 'body',
+  'body-surface-area-calculator': 'body',
+  'pregnancy-weight-gain-calculator': 'body',
+  'bmr-calculator': 'energy',
+  'tdee-calculator': 'energy',
+  'maintenance-calorie-calculator': 'energy',
+  'calorie-calculator': 'energy',
+  'protein-intake-calculator': 'energy',
+  'macro-calculator': 'energy',
+  'water-intake-calculator': 'energy',
+  'heart-rate-zone-calculator': 'training',
+  'karvonen-heart-rate-calculator': 'training',
+  '1rm-calculator': 'training'
+};
+
+const groupedResultHeaders: Record<string, Record<string, string>> = {
+  bmi: {
+    en: 'BMI & Screening Result',
+    es: 'Resultado de IMC y Cribado',
+    fr: 'Résultat IMC et Dépistage',
+    de: 'BMI- & Screening-Ergebnis',
+    ko: 'BMI 및 선별 결과',
+    hi: 'बीएमआई और स्क्रीनिंग परिणाम'
+  },
+  body: {
+    en: 'Body Metrics & Weight Summary',
+    es: 'Resumen Corporal y de Peso',
+    fr: 'Synthèse Corporelle et Poids',
+    de: 'Körper- & Gewichtsauswertung',
+    ko: '체성분 및 체중 요약',
+    hi: 'शारीरिक माप और वजन सारांश'
+  },
+  energy: {
+    en: 'Daily Energy & Intake Summary',
+    es: 'Resumen de Energía e Ingesta',
+    fr: 'Synthèse Énergie et Apports',
+    de: 'Energie- & Nährwertauswertung',
+    ko: '일일 에너지 및 섭취량 요약',
+    hi: 'दैनिक ऊर्जा और पोषण सारांश'
+  },
+  training: {
+    en: 'Training & Performance Result',
+    es: 'Resultado de Entrenamiento y Fuerza',
+    fr: 'Résultat Entraînement et Force',
+    de: 'Trainings- & Leistungsauswertung',
+    ko: '훈련 및 퍼포먼스 결과',
+    hi: 'प्रशिक्षण और क्षमता परिणाम'
+  }
+};
+
+const headerGroup = headerGroupBySlug[calculatorSlug];
+const defaultResultHeader = headerGroup
+  ? (groupedResultHeaders[headerGroup][lang] || groupedResultHeaders[headerGroup].en)
+  : ({
+      en: 'Calculation Assessment',
+      es: 'Evaluación del Cálculo',
+      fr: 'Évaluation du Calcul',
+      de: 'Berechnungsauswertung',
+      ko: '계산 평가 결과',
+      hi: 'गणना मूल्यांकन'
+    }[lang]);
 
 const resultDescription = {
   en: 'Category analysis and personalized health reference metrics.',

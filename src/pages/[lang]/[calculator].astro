@@ -162,14 +162,69 @@ const relevantArticlesBySlug: Record<string, string[]> = {
   'diabetes-risk-calculator': ['healthy-bmi-range-indians', 'waist-to-hip-ratio-guide', 'visceral-fat-vs-subcutaneous-fat']
 };
 
-const relatedGuidesTitle: Record<string, string> = {
-  en: 'Related Evidence-Based Guides',
-  es: 'Guías Basadas en Evidencia Relacionadas',
-  fr: 'Guides Basés sur des Preuves Associés',
-  de: 'Verwandte Evidenzbasierte Leitfäden',
-  ko: '관련 증거 기반 건강 가이드',
-  hi: 'संबंधित साक्ष्य-आधारित गाइड'
+const calcGroupMap: Record<string, 'bmi' | 'body' | 'energy' | 'training'> = {
+  'bmi-calculator': 'bmi',
+  '3d-bmi-calculator': 'bmi',
+  'bmi-chart': 'bmi',
+  'bmi-calculator-for-indians': 'bmi',
+  'asian-bmi-calculator': 'bmi',
+  'diabetes-risk-calculator': 'bmi',
+  'healthy-weight-by-height': 'body',
+  'ideal-weight-calculator': 'body',
+  'body-fat-calculator': 'body',
+  'lean-body-mass-calculator': 'body',
+  'waist-to-hip-ratio-calculator': 'body',
+  'body-surface-area-calculator': 'body',
+  'pregnancy-weight-gain-calculator': 'body',
+  'bmr-calculator': 'energy',
+  'tdee-calculator': 'energy',
+  'maintenance-calorie-calculator': 'energy',
+  'calorie-calculator': 'energy',
+  'protein-intake-calculator': 'energy',
+  'macro-calculator': 'energy',
+  'water-intake-calculator': 'energy',
+  'heart-rate-zone-calculator': 'training',
+  'karvonen-heart-rate-calculator': 'training',
+  '1rm-calculator': 'training'
 };
+
+const groupedRelatedTitles: Record<string, Record<string, string>> = {
+  bmi: {
+    en: 'BMI & Cutoff Reference Guides',
+    es: 'Guías de Referencia de IMC y Umbrales',
+    fr: 'Guides de Référence IMC et Seuils',
+    de: 'BMI- & Grenzwert-Ratgeber',
+    ko: 'BMI 및 기준치 참고 가이드',
+    hi: 'बीएमआई और कटऑफ संदर्भ गाइड'
+  },
+  body: {
+    en: 'Body Composition & Weight Guides',
+    es: 'Guías de Composición Corporal y Peso',
+    fr: 'Guides Composition Corporelle et Poids',
+    de: 'Ratgeber zu Körperwerten & Gewicht',
+    ko: '체성분 및 적정 체중 가이드',
+    hi: 'शारीरिक संरचना और वजन गाइड'
+  },
+  energy: {
+    en: 'Calorie, Metabolism & Nutrition Guides',
+    es: 'Guías de Calorías, Metabolismo y Nutrición',
+    fr: 'Guides Calories, Métabolisme et Nutrition',
+    de: 'Ratgeber zu Kalorien, Stoffwechsel & Ernährung',
+    ko: '칼로리, 대사량 및 영양 가이드',
+    hi: 'कैलोरी, मेटाबॉलिज्म और पोषण गाइड'
+  },
+  training: {
+    en: 'Cardio Zone & Strength Guides',
+    es: 'Guías de Zonas Cardíacas y Fuerza',
+    fr: 'Guides Zones Cardiaques et Force',
+    de: 'Ratgeber zu Herzfrequenz & Krafttraining',
+    ko: '심박 구간 및 근력 훈련 가이드',
+    hi: 'कार्डियो ज़ोन और शक्ति गाइड'
+  }
+};
+
+const activeGroup = calcGroupMap[calc.slug] || 'bmi';
+const relatedGuidesTitle = groupedRelatedTitles[activeGroup];
 
 const relatedGuidesSubtitle: Record<string, string> = {
   en: 'Helpful health guides and clear tips to learn more about your results.',
@@ -586,7 +641,7 @@ const calcKeywords = calcKeywordsMap[calc.slug]?.[lang]
         <section aria-label={calc.name[lang] || calc.name.en} class="my-2 sm:my-3 pb-6 border-b border-[var(--border)]/40">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch animate-in" style="animation-delay:100ms">
             <UniversalCalculator calculator={calc} lang={lang} />
-            <CalculatorResult lang={lang} calculatorName={calc.name[lang] || calc.name.en} />
+            <CalculatorResult lang={lang} calculatorName={calc.name[lang] || calc.name.en} calculatorSlug={calc.slug} />
           </div>
         </section>
       )}
